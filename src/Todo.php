@@ -1,6 +1,6 @@
 <?php
 /**
- * Optional link-up with To-do Hub: Where to Buy adds tasks to your to-do list when something
+ * Optional link-up with To-do Hub: PickShelf adds tasks to your to-do list when something
  * needs your attention, and marks them done when it's fixed.
  *
  * - "Fix store links on <item>" for each published item with a store link that doesn't show
@@ -13,24 +13,24 @@
  * task actually changes, so a connected site doesn't call its hub on every page load.
  * Works with To-do Hub as the hub on this site or as a connector to a hub elsewhere.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Todo {
 
-	public const SOURCE    = 'where-to-buy';
-	public const CRON_HOOK = 'wtb_todo_check';
-	public const CATEGORY  = 'Where to Buy';
+	public const SOURCE    = 'where-to-buy'; // To-do Hub's id for these tasks; kept from before PickShelf so existing tasks stay linked.
+	public const CRON_HOOK = 'pickshelf_todo_check';
+	public const CATEGORY  = 'PickShelf';
 
 	/** On each item: fingerprint of the problems last sent, so unchanged problems aren't resent. */
-	public const META_SENT = '_wtb_todo_sent';
+	public const META_SENT = '_pickshelf_todo_sent';
 
 	/** Pending-review count last sent. */
-	public const REVIEW_OPTION = 'wtb_todo_review_count';
+	public const REVIEW_OPTION = 'pickshelf_todo_review_count';
 
 	/** @var array<int, true> Items to re-check at the end of this request. */
 	private static array $dirty = array();
@@ -144,7 +144,7 @@ final class Todo {
 			}
 		}
 		if ( ! Items::buttons( $item_id ) ) {
-			$problems[] = __( 'No store button shows, so visitors can’t buy it from this page.', 'where-to-buy' );
+			$problems[] = __( 'No store button shows, so visitors can’t buy it from this page.', 'pickshelf' );
 		}
 		return $problems;
 	}
@@ -184,7 +184,7 @@ final class Todo {
 		$result    = todo_hub_add(
 			array(
 				/* translators: %s: item title. */
-				'title'    => sprintf( __( 'Fix store links on “%s”', 'where-to-buy' ), $title ),
+				'title'    => sprintf( __( 'Fix store links on “%s”', 'pickshelf' ), $title ),
 				'notes'    => '<ul><li>' . implode( '</li><li>', array_map( 'esc_html', $problems ) ) . '</li></ul>',
 				'category' => self::CATEGORY,
 				'priority' => $none_show ? 'high' : 'normal',
@@ -217,7 +217,7 @@ final class Todo {
 			$result = todo_hub_add(
 				array(
 					/* translators: %s: number of items. */
-					'title'    => sprintf( _n( 'Review %s Where to Buy item waiting for approval', 'Review %s Where to Buy items waiting for approval', $count, 'where-to-buy' ), number_format_i18n( $count ) ),
+					'title'    => sprintf( _n( 'Review %s PickShelf item waiting for approval', 'Review %s PickShelf items waiting for approval', $count, 'pickshelf' ), number_format_i18n( $count ) ),
 					'category' => self::CATEGORY,
 					'source'   => self::SOURCE,
 					'key'      => self::reviewKey(),

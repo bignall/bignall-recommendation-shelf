@@ -3,22 +3,22 @@
  * Social posts stored with each item: a short post (Bluesky, X, Threads, Mastodon), a longer one
  * (Facebook, LinkedIn, Pinterest), hashtags, and whether it has been reviewed.
  *
- * Other plugins read them with WhereToBuy\Social::get( $id ) or the REST fields, and should only
+ * Other plugins read them with PickShelf\Social::get( $id ) or the REST fields, and should only
  * post items where Social::isReady( $id ) is true (reviewed, with a short post).
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Social {
 
-	public const SHORT  = '_wtb_social_short';
-	public const LONG   = '_wtb_social_long';
-	public const TAGS   = '_wtb_social_tags';
-	public const STATUS = '_wtb_social_status';
+	public const SHORT  = '_pickshelf_social_short';
+	public const LONG   = '_pickshelf_social_long';
+	public const TAGS   = '_pickshelf_social_tags';
+	public const STATUS = '_pickshelf_social_status';
 
 	public const REVIEWED     = 'reviewed';
 	public const NEEDS_REVIEW = 'needs_review';

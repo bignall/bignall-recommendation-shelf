@@ -1,12 +1,36 @@
-/* Item editor: Where to buy box */
-.wtb-links { margin-top: 8px; }
-.wtb-links td { vertical-align: middle; }
-.wtb-links__store { width: 120px; }
-.wtb-links__store img { display: block; max-width: 96px; max-height: 32px; margin-bottom: 4px; object-fit: contain; }
-.wtb-links__status { width: 150px; }
+/* Item editor: the Links tab */
+.wtb-links { margin: 12px 0; padding: 0; list-style: none; }
+.wtb-links.is-empty::before { content: attr(data-empty); display: block; padding: 12px; color: #646970; border: 1px dashed #c3c4c7; border-radius: 4px; }
+.wtb-link { display: grid; grid-template-columns: 24px 120px minmax(0, 1fr) 150px auto; gap: 12px; align-items: start; margin: 0 0 8px; padding: 10px 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
+.wtb-link.ui-sortable-helper { box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.wtb-link.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border-style: dashed; }
+.wtb-link__handle { cursor: move; color: #8c8f94; padding-top: 5px; }
+.wtb-link__source img { display: block; max-width: 96px; max-height: 32px; margin-bottom: 4px; object-fit: contain; }
+.wtb-link__source strong { display: block; padding-top: 5px; }
+.wtb-link--off .wtb-link__source { opacity: .55; }
+.wtb-link__status { padding-top: 4px; }
+.wtb-link__actions { display: flex; gap: 4px; align-items: center; padding-top: 4px; white-space: nowrap; }
+.wtb-link__actions .button-link { text-decoration: none; }
+.wtb-link:first-child .wtb-link__up, .wtb-link:last-child .wtb-link__down { visibility: hidden; }
+.wtb-link input[type="url"] { width: 100%; }
 .wtb-links__cloaked { display: flex; gap: 6px; align-items: center; margin-top: 6px; color: #50575e; }
-.wtb-links__cloaked select { max-width: 320px; }
-.wtb-links--off .wtb-links__store { opacity: .55; }
+.wtb-links__cloaked select { max-width: 320px; min-width: 0; }
+.wtb-links__picker { margin-top: 8px; padding: 12px 16px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.wtb-links__picker p:first-child { margin-top: 0; }
+.wtb-links__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.wtb-links__choice-off { color: #646970; font-size: 12px; }
+/* Narrow editor column: source and actions on one line, then the link, then its status. */
+.wtb-links { container-type: inline-size; }
+@container (max-width: 700px) {
+	.wtb-link { grid-template-columns: 24px minmax(0, 1fr) auto; grid-template-areas: "handle source actions" "handle fields fields" "handle status status"; gap: 6px 10px; }
+	.wtb-link__handle { grid-area: handle; }
+	.wtb-link__source { grid-area: source; }
+	.wtb-link__source img { display: inline-block; vertical-align: middle; margin: 0 6px 0 0; max-height: 24px; }
+	.wtb-link__source strong { display: inline; }
+	.wtb-link__actions { grid-area: actions; }
+	.wtb-link__fields { grid-area: fields; }
+	.wtb-link__status { grid-area: status; padding-top: 0; }
+}
 .wtb-status { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #f0f0f1; color: #50575e; }
 .wtb-status--ok { background: #d1f0dc; color: #0a5e2b; }
 .wtb-status--bad { background: #fbe0e0; color: #8a1f1f; }
@@ -36,13 +60,10 @@
 .wtb-field__short { width: 7em; }
 .wtb-slug { width: 16em; margin: 0 2px; }
 
-/* Classic item editor: boxes under the title, then the notes editor */
-.wtb-top { margin-top: 16px; }
-.wtb-top .postbox { margin-bottom: 16px; }
+/* Classic item editor: tabs under the title, then the notes editor */
+#wtb-item { margin: 16px 0; }
 .wtb-notes-heading { margin: 8px 0 8px; padding: 0 !important; font-size: 14px; font-weight: 600; }
 .wtb-notes-heading span { font-weight: 400; color: #646970; }
-.wtb-links input[type="url"] { min-width: 16em; width: 100%; }
-.wtb-links__cloaked select { min-width: 0; }
 
 /* Store picker (Add store) and logo uploads. */
 .wtb-store-picker { max-width: 1100px; box-sizing: border-box; margin: 0 0 16px; padding: 12px 16px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
@@ -73,3 +94,8 @@
 .column-wtb_social {
 	width: 9rem;
 }
+
+/* Link sources: the tag and extra disclosure only matter for affiliate links. */
+.wtb-store-row:has(.wtb-store-row__affiliate input:not(:checked)) .wtb-store-row__more,
+.wtb-store-row:has(.wtb-store-row__affiliate input:not(:checked)) .wtb-store-row__affiliate-help { display: none; }
+.wtb-store-row__affiliate-help { margin: 2px 0 6px 24px !important; }

@@ -15,7 +15,7 @@
 
 	function ItemSelect( props ) {
 		var items = useSelect( function ( select ) {
-			return select( 'core' ).getEntityRecords( 'postType', 'wtb_item', {
+			return select( 'core' ).getEntityRecords( 'postType', 'pickshelf_item', {
 				per_page: 100,
 				status: 'publish',
 				orderby: 'title',
@@ -27,13 +27,13 @@
 		if ( ! items ) {
 			return el( Spinner );
 		}
-		var options = [ { value: 0, label: __( '— Choose an item —', 'where-to-buy' ) } ].concat(
+		var options = [ { value: 0, label: __( '— Choose an item —', 'pickshelf' ) } ].concat(
 			items.map( function ( p ) {
 				return { value: p.id, label: ( p.title && p.title.rendered ) || '#' + p.id };
 			} )
 		);
 		return el( SelectControl, {
-			label: __( 'Where to Buy', 'where-to-buy' ),
+			label: __( 'PickShelf', 'pickshelf' ),
 			value: props.value,
 			options: options,
 			onChange: function ( v ) {
@@ -43,7 +43,7 @@
 		} );
 	}
 
-	wp.blocks.registerBlockType( 'where-to-buy/item', {
+	wp.blocks.registerBlockType( 'pickshelf/item', {
 		edit: function ( props ) {
 			var a = props.attributes;
 			var set = props.setAttributes;
@@ -54,14 +54,14 @@
 				null,
 				el(
 					PanelBody,
-					{ title: __( 'Where to Buy', 'where-to-buy' ) },
+					{ title: __( 'PickShelf', 'pickshelf' ) },
 					el( ItemSelect, { value: a.itemId, onChange: function ( v ) { set( { itemId: v } ); } } ),
 					el( SelectControl, {
-						label: __( 'Show', 'where-to-buy' ),
+						label: __( 'Show', 'pickshelf' ),
 						value: a.show,
 						options: [
-							{ value: 'card', label: __( 'Photo, description and buttons', 'where-to-buy' ) },
-							{ value: 'buttons', label: __( 'Just the buttons', 'where-to-buy' ) },
+							{ value: 'card', label: __( 'Photo, description and buttons', 'pickshelf' ) },
+							{ value: 'buttons', label: __( 'Just the buttons', 'pickshelf' ) },
 						],
 						onChange: function ( v ) { set( { show: v } ); },
 						__nextHasNoMarginBottom: true,
@@ -71,19 +71,19 @@
 
 			var body = a.itemId
 				? el( ServerSideRender, {
-					block: 'where-to-buy/item',
+					block: 'pickshelf/item',
 					attributes: a,
 					EmptyResponsePlaceholder: function () {
 						return el( Placeholder, {
 							icon: 'cart',
-							label: __( 'Where to Buy', 'where-to-buy' ),
-							instructions: __( 'Nothing to show yet: the item isn’t published, or none of its stores has a valid link.', 'where-to-buy' ),
+							label: __( 'PickShelf', 'pickshelf' ),
+							instructions: __( 'Nothing to show yet: the item isn’t published, or none of its stores has a valid link.', 'pickshelf' ),
 						} );
 					},
 				} )
 				: el(
 					Placeholder,
-					{ icon: 'cart', label: __( 'Where to Buy', 'where-to-buy' ), instructions: __( 'Choose which item to show.', 'where-to-buy' ) },
+					{ icon: 'cart', label: __( 'PickShelf', 'pickshelf' ), instructions: __( 'Choose which item to show.', 'pickshelf' ) },
 					el( ItemSelect, { value: a.itemId, onChange: function ( v ) { set( { itemId: v } ); } } )
 				);
 

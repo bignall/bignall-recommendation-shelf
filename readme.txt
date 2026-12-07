@@ -1,102 +1,131 @@
-=== Where to Buy ===
+=== PickShelf ===
 Contributors: bignall
-Donate link: https://rbcreativesolutions.net/support/?plugin=where-to-buy
-Tags: affiliate, where to buy, amazon, product, recommendations
+Donate link: https://rbcreativesolutions.net/support/?plugin=pickshelf
+Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.14.1
+Stable tag: 0.15.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Show where to buy the things you recommend: a photo, a short description and a button for each store, with the affiliate disclosure built in.
+A shelf of the things you recommend: each with a photo, a short description and buttons to where to get it, with affiliate disclosures built in.
 
 == Description ==
 
-Website and guide: https://bignall.github.io/where-to-buy/
+Website and guide: https://bignall.github.io/pickshelf/
 
-* A Where to Buy menu with its own items at /where-to-buy/your-item/, a list page at /where-to-buy/ and categories at /where-to-buy/category/name/. The slug can be changed in settings. Each item has a title, your photo (featured image), a short description (excerpt) and optional longer notes.
-* Stores are set up once in Where to Buy → Store Settings: name, button image, the domains its links must go to, an optional affiliate tag (e.g. Amazon's tag=you-20, added to links that don't have it) and an optional extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in). Drag to set the button order; switch a store off to hide it everywhere.
-* On each item, paste a link per store. A store's button only shows when its link is a full https address on one of that store's domains. The editor says which links show and why the others don't.
-* Buttons use the store's image. Stores without one use the default image with the store name, or a text button when there's no default image either.
-* The disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons, plus each shown store's extra disclosure. Links carry rel="sponsored nofollow noopener".
-* Works with Offer Link Cloaker: any store can use one of its cloaked /go/ links instead of a pasted URL. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
+PickShelf keeps your recommendations in one place: the books, gear and tools you'd point a friend to. Each pick has its own page, they're listed together on a list page, and you can place any of them in a post.
+
+* A PickShelf menu with its own items at /picks/your-item/, a list page at /picks/ and categories at /picks/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
+* Link sources are set up once in PickShelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
+* On each item, choose Add a link, pick where it goes, and paste the link. Drag the links into the order they should show. A link only shows when it's a full web address on one of its source's domains, and the editor says which links show and why the others don't.
+* The item editor is in tabs: Links, Short description and Social posts, with add-ons adding their own.
+* Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
+* Affiliate links carry rel="sponsored nofollow noopener", and the disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons whenever at least one of them is an affiliate link, plus each shown source's extra disclosure.
+* Works with Offer Link Cloaker: any link can use one of its cloaked /go/ links instead of a pasted address. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
 * Social posts on each item: a short post (Bluesky, X, Threads, Mastodon), a longer post (Facebook, LinkedIn, Pinterest) and hashtags, with a "Reviewed" tick. Other plugins (such as RB Site Kit) post only reviewed items. The Items list has a Social column and filter.
-* Built on WP Foundation (activation, upgrades, uninstall, multisite, deactivation survey).
+* Password-protected items keep their links hidden until the password is entered.
+* Move or back up: export everything to one file and import it on another site.
+
+PickShelf was called Where to Buy before version 0.15.0. Updating moves everything over: see the changelog.
 
 == Installation ==
 
 1. Install from Plugins → Add New, or upload the zip.
-2. Where to Buy → Store Settings: check the stores and add your affiliate tags (for example Amazon's tag).
-3. Where to Buy → Add Item: add a photo, a short description and a link for each store.
-4. Put the item on a page with the "Where to Buy" block or a shortcode, or link to its own page.
+2. PickShelf → Link Sources: check the sources, mark the affiliate ones and add your affiliate tags (for example Amazon's tag).
+3. PickShelf → Add Item: add a photo, a short description, and a link for each place that has it.
+4. Put the item on a page with the "PickShelf item" block or a shortcode, or link to its own page.
+
+== Frequently Asked Questions ==
+
+= Do I need affiliate links? =
+
+No. A link source can be any site. Only sources marked as affiliate links get the sponsored marking, your tag and the disclosure note.
+
+= I used Where to Buy. What happens when I install PickShelf? =
+
+PickShelf moves your items, categories, link sources, settings and saved templates to its own names, keeps your item addresses, and turns Where to Buy off. The old shortcodes, blocks and hooks keep working.
 
 == Add-ons ==
 
-Two free add-ons from RB Creative Solutions. Where to Buy is complete without them.
+Two free add-ons from RB Creative Solutions. PickShelf is complete without them.
 
-* [Where to Buy Pro](https://rbcreativesolutions.net/where-to-buy-pro/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying. Needs Offer Link Cloaker.
-* [Where to Buy Templates](https://rbcreativesolutions.net/where-to-buy-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
+* [PickShelf Affiliate Tools](https://rbcreativesolutions.net/pickshelf-affiliate-tools/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks links from the item screen, counts clicks for each item and link, and emails you when a link stops paying. Needs Offer Link Cloaker.
+* [PickShelf Templates](https://rbcreativesolutions.net/pickshelf-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
 
 == Placing items ==
 
 On an item's own page the buy box is added after the content (turn this off in settings if your template places it).
 
-Blocks: "Where to Buy" (choose an item; show the full card or just the buttons) and "Where to Buy: Store buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
+Blocks: "PickShelf item" (choose an item; show the full card or just the buttons) and "PickShelf: Buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
 
-Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `where_to_buy_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
+Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `pickshelf_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
 
 Shortcodes:
 
-    [where_to_buy id="12"]                                       card: photo, title, description, buttons
-    [where_to_buy slug="everyday-harness" show="buttons"]        just the buy box
-    [where_to_buy_buttons]                                       buy box for the current item (for templates)
-    [where_to_buy_buttons heading="" notes="0"]                  just the buttons, no heading or notes
-    [where_to_buy_list category="service-dog-gear" count="6"]   grid of cards; orderby, order, buttons="0"
-    [where_to_buy_intro]                                         list page introduction (not on category pages)
-    [where_to_buy_disclosure]                                    list page disclosure, link and store disclosures
-    [where_to_buy_back label="← All items"]                     link back to the list page
-    [where_to_buy_categories all="Everything"]                   links to the list page and each category
+    [pickshelf id="12"]                                        card: photo, title, description, buttons
+    [pickshelf slug="everyday-harness" show="buttons"]         just the buy box
+    [pickshelf_buttons]                                        buy box for the current item (for templates)
+    [pickshelf_buttons heading="" notes="0"]                   just the buttons, no heading or notes
+    [pickshelf_list category="service-dog-gear" count="6"]    grid of cards; orderby, order, buttons="0"
+    [pickshelf_intro]                                          list page introduction (not on category pages)
+    [pickshelf_disclosure]                                     list page disclosure, link and source disclosures
+    [pickshelf_back label="← All items"]                      link back to the list page
+    [pickshelf_categories all="Everything"]                    links to the list page and each category
 
-REST: items are at /wp-json/wp/v2/wtb_item with a read-only `wtb_buttons` field (store, name, url, image).
+The shortcodes from before 0.15.0 ([where_to_buy …]) still work.
+
+REST: items are at /wp-json/wp/v2/pickshelf_item with a read-only `pickshelf_buttons` field (store, name, url, image).
 
 == Styling ==
 
-Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when present. Override --wtb-ink, --wtb-accent, --wtb-accent-ink, --wtb-surface, --wtb-line, --wtb-radius and --wtb-button-height on .wtb-box / .wtb-item to restyle. Classes: .wtb-box, .wtb-box__heading, .wtb-box__stores, .wtb-store (--image, --default, --text, --{store-id}), .wtb-box__note, .wtb-item, .wtb-item__photo, .wtb-item__title, .wtb-item__desc, .wtb-items.
+Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when present. Override --wtb-ink, --wtb-accent, --wtb-accent-ink, --wtb-surface, --wtb-line, --wtb-radius and --wtb-button-height on .wtb-box / .wtb-item to restyle. Classes: .wtb-box, .wtb-box__heading, .wtb-box__stores, .wtb-store (--image, --default, --text, --{source-id}), .wtb-box__note, .wtb-item, .wtb-item__photo, .wtb-item__title, .wtb-item__desc, .wtb-items. The class names are unchanged from Where to Buy, so existing styles keep working.
 
 == Hooks ==
 
-* `where_to_buy_item_slug` (default: the slug from settings, "where-to-buy"): URL base.
-* `where_to_buy_buttons( $buttons, $item_id )`: filter the buttons that show.
-* `where_to_buy_item_link_fields( $store, $entry, $post )`: print extra fields under a store's link in the item editor.
-* `where_to_buy_item_links_saved( $post_id, $links, $raw )`: runs after the item editor saves the links.
-* `where_to_buy_box_html( $html, $item_id )`, `where_to_buy_card_html( $html, $item_id )`, `where_to_buy_disclosure_html( $html )`: filter the output.
-* `where_to_buy_block_templates` (default true): register the basic block theme templates.
-* `where_to_buy_social_box_top( $post )`, `where_to_buy_social_box_saved( $post_id, $raw )`: add fields to the Social posts box and save them.
-* `where_to_buy_normalize_store_url( $url, $pasted_url, $store )`, `where_to_buy_resolve_amazon_short_links` (default true), `where_to_buy_item_block_editor` (default false).
+* `pickshelf_item_slug` (default: the slug from settings): URL base.
+* `pickshelf_buttons( $buttons, $item_id )`: filter the buttons that show.
+* `pickshelf_item_tabs( $tabs, $post )`: add tabs to the item editor. Each tab is an array with `id`, `label` and `render` (called with the item), and optional `badge` and `attention`.
+* `pickshelf_item_link_fields( $source, $entry, $post )`: print extra fields under a link in the item editor.
+* `pickshelf_item_links_saved( $post_id, $links, $submitted )`: runs after the item editor saves the links. `$submitted` holds the posted rows, each value already sanitized as plain text.
+* `pickshelf_box_html( $html, $item_id )`, `pickshelf_card_html( $html, $item_id )`, `pickshelf_disclosure_html( $html )`: filter the output.
+* `pickshelf_block_templates` (default true): register the basic block theme templates.
+* `pickshelf_social_box_top( $post )`, `pickshelf_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
+* `pickshelf_normalize_store_url( $url, $pasted_url, $source )`, `pickshelf_resolve_amazon_short_links` (default true), `pickshelf_item_block_editor` (default false).
 
-Before 0.14.0 these hooks started with `wtb_`. The old names still work but are deprecated.
+The names from before 0.15.0 (`where_to_buy_…`, and before 0.14.0 `wtb_…`) still work but are deprecated.
 
 == Notes ==
 
 * Use your own photos. Amazon's Associates agreement doesn't allow downloading and re-hosting its product images.
-* Store logos for the default stores are a separate download: https://github.com/bignall/where-to-buy/releases/latest/download/where-to-buy-store-logos.zip (public domain files from Wikimedia Commons). They are trademarks; check each store's brand rules before using theirs.
+* Logos for the common stores are a separate download: https://github.com/bignall/pickshelf/releases/latest/download/pickshelf-store-logos.zip (public domain files from Wikimedia Commons). They are trademarks; check each store's brand rules before using theirs.
 
 == External services ==
 
-Where to Buy makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `where_to_buy_resolve_amazon_short_links` filter.
+PickShelf makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `pickshelf_resolve_amazon_short_links` filter.
 
-If you choose to register (free, optional, from the box on the settings screens), Where to Buy sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
+If you choose to register (free, optional, from the box on the settings screens), PickShelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
 == Screenshots ==
 
-1. An item on a post: your photo, a short description, a button for each store and the disclosure note.
-2. Editing an item: paste a link for each store, and see which links will show and why the others won't.
-3. Store Settings: each store's domains, affiliate tag and extra disclosure. Drag to set the button order.
+1. An item on a post: your photo, a short description, a button for each link and the disclosure note.
+2. Editing an item: add a link from a link source, put the links in order, and see which will show and why the others won't.
+3. Link Sources: each source's domains, whether its links are affiliate links, its affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.15.0 =
+* Where to Buy is now PickShelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`pickshelf_…`); the old ones keep working.
+* Stores are now link sources, and each one says whether its links are affiliate links. Only affiliate links are marked sponsored, get your tag, and bring up the disclosure note.
+* The item editor is in tabs: Links, Short description and Social posts. Links: choose Add a link and pick where it goes, instead of a row for every store, and drag the links into the order they show.
+* General Settings is in tabs too, with Move or back up and the add-ons in their own tabs.
+* Password-protected items keep their links hidden (buy box, block, shortcodes and REST) until the password is entered.
+* A link may start with http:// as well as https://, and the editor now says so.
+* Add-ons get the submitted link and social fields already sanitized.
+* Built on WP Foundation 0.1.11.
 
 = 0.14.1 =
 * Where to Buy Pro and Where to Buy Templates are now free. The Add-ons box and readme say so, and mention Pro's Write with AI.

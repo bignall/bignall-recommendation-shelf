@@ -1,25 +1,25 @@
 {
-	"name": "arbe/where-to-buy",
-	"description": "Picks: an item, a photo, a short description and the stores you can buy it from, with affiliate disclosures built in.",
+	"name": "arbe/pickshelf",
+	"description": "PickShelf: a shelf of the things you recommend, each with a photo, a short description and links to where to get it, with affiliate disclosures built in.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=8.1",
-		"bignall/wp-foundation": "^0.1.10"
+		"bignall/wp-foundation": "^0.1.11"
 	},
 	"require-dev": {
 		"phpunit/phpunit": "^10.5"
 	},
 	"autoload": {
 		"psr-4": {
-			"WhereToBuy\\": "src/"
+			"PickShelf\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "WhereToBuy\\Vendor\\",
-			"classmap_prefix": "WhereToBuy_Vendor_",
+			"namespace_prefix": "PickShelf\\Vendor\\",
+			"classmap_prefix": "PickShelf_Vendor_",
 			"packages": [
 				"bignall/wp-foundation"
 			],

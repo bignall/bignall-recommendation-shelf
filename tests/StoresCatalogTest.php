@@ -2,15 +2,15 @@
 /**
  * The known-store catalog and the defaults drawn from it.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy\Tests;
+namespace PickShelf\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuy\Stores;
+use PickShelf\Stores;
 
 final class StoresCatalogTest extends TestCase {
 

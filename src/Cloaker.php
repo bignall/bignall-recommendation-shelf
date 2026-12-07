@@ -4,12 +4,12 @@
  * /go/ links instead of a pasted URL. Clicks are then counted by the cloaker, with the item's
  * slug as the sub-ID, and links the cloaker marks as dead are hidden.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Cloaker {
 
@@ -28,13 +28,13 @@ final class Cloaker {
 
 		$post = get_post( $link_id );
 		if ( ! $post || $cls::POST_TYPE !== $post->post_type ) {
-			return $fail( __( 'The cloaked link it uses was deleted.', 'where-to-buy' ) );
+			return $fail( __( 'The cloaked link it uses was deleted.', 'pickshelf' ) );
 		}
 		if ( 'publish' !== $post->post_status ) {
-			return $fail( __( 'The cloaked link it uses isn’t published.', 'where-to-buy' ) );
+			return $fail( __( 'The cloaked link it uses isn’t published.', 'pickshelf' ) );
 		}
 		if ( $cls::isDead( $link_id ) ) {
-			return $fail( __( 'The cloaker says this offer no longer pays (paused, banned or ended).', 'where-to-buy' ) );
+			return $fail( __( 'The cloaker says this offer no longer pays (paused, banned or ended).', 'pickshelf' ) );
 		}
 
 		$subid = $item_id > 0 ? (string) get_post_field( 'post_name', $item_id ) : '';

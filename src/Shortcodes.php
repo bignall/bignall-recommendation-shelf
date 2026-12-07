@@ -1,33 +1,47 @@
 <?php
 /**
  * Shortcodes:
- *   [where_to_buy id="12"] or [where_to_buy slug="my-harness"]       the item as a card (photo, title, description, buttons)
- *   [where_to_buy id="12" show="buttons"]                    just the buy box
- *   [where_to_buy_buttons]                                   the buy box for the current item (for templates)
- *   [where_to_buy_buttons notes="0" heading=""]               just the buttons (for list templates)
- *   [where_to_buy_list category="service-dog-gear" count="6"]    a grid of item cards
- *   [where_to_buy_intro]                                     the list page introduction from settings
- *   [where_to_buy_disclosure]                                the list page disclosure from settings
- *   [where_to_buy_back label="← All items"]                 a link back to the list page
- *   [where_to_buy_categories all="Everything"]               links to the list page and each category
+ *   [pickshelf id="12"] or [pickshelf slug="my-harness"]       the item as a card (photo, title, description, buttons)
+ *   [pickshelf id="12" show="buttons"]                    just the buy box
+ *   [pickshelf_buttons]                                   the buy box for the current item (for templates)
+ *   [pickshelf_buttons notes="0" heading=""]               just the buttons (for list templates)
+ *   [pickshelf_list category="service-dog-gear" count="6"]    a grid of item cards
+ *   [pickshelf_intro]                                     the list page introduction from settings
+ *   [pickshelf_disclosure]                                the list page disclosure from settings
+ *   [pickshelf_back label="← All items"]                 a link back to the list page
+ *   [pickshelf_categories all="Everything"]               links to the list page and each category
  *
- * @package WhereToBuy
+ * The names from before PickShelf ([where_to_buy …]) keep working.
+ *
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Shortcodes {
 
 	public static function init(): void {
-		add_shortcode( 'where_to_buy', array( self::class, 'item' ) );
-		add_shortcode( 'where_to_buy_buttons', array( self::class, 'buttons' ) );
-		add_shortcode( 'where_to_buy_list', array( self::class, 'grid' ) );
-		add_shortcode( 'where_to_buy_intro', array( Render::class, 'intro' ) );
-		add_shortcode( 'where_to_buy_disclosure', array( Render::class, 'disclosure' ) );
-		add_shortcode( 'where_to_buy_back', array( self::class, 'back' ) );
-		add_shortcode( 'where_to_buy_categories', array( self::class, 'categories' ) );
+		$codes = array(
+			''            => array( self::class, 'item' ),
+			'_buttons'    => array( self::class, 'buttons' ),
+			'_list'       => array( self::class, 'grid' ),
+			'_intro'      => array( Render::class, 'intro' ),
+			'_disclosure' => array( Render::class, 'disclosure' ),
+			'_back'       => array( self::class, 'back' ),
+			'_categories' => array( self::class, 'categories' ),
+		);
+		foreach ( $codes as $suffix => $callback ) {
+			add_shortcode( 'pickshelf' . $suffix, $callback );
+			// The name from before PickShelf, still in posts and templates.
+			add_shortcode( 'where_to_buy' . $suffix, $callback );
+		}
+	}
+
+	/** Whether content places the buy box itself, under either name. */
+	public static function placesButtons( string $content ): bool {
+		return has_shortcode( $content, 'pickshelf_buttons' ) || has_shortcode( $content, 'where_to_buy_buttons' );
 	}
 
 	/** Find an item by id or slug. */
@@ -54,7 +68,7 @@ final class Shortcodes {
 				'heading_level' => '3',
 			),
 			(array) $atts,
-			'where_to_buy'
+			'pickshelf'
 		);
 		$id = self::findId( $atts );
 		if ( ! $id ) {
@@ -76,7 +90,7 @@ final class Shortcodes {
 				'notes'   => '1',
 			),
 			(array) $atts,
-			'where_to_buy_buttons'
+			'pickshelf_buttons'
 		);
 		$id = self::findId( $atts );
 		if ( ! $id ) {
@@ -95,13 +109,13 @@ final class Shortcodes {
 
 	/** @param array<string, string>|string $atts */
 	public static function back( $atts ): string {
-		$atts = shortcode_atts( array( 'label' => '' ), (array) $atts, 'where_to_buy_back' );
+		$atts = shortcode_atts( array( 'label' => '' ), (array) $atts, 'pickshelf_back' );
 		return Render::backLink( (string) $atts['label'] );
 	}
 
 	/** @param array<string, string>|string $atts */
 	public static function categories( $atts ): string {
-		$atts = shortcode_atts( array( 'all' => '' ), (array) $atts, 'where_to_buy_categories' );
+		$atts = shortcode_atts( array( 'all' => '' ), (array) $atts, 'pickshelf_categories' );
 		return Render::categories( (string) $atts['all'] );
 	}
 
@@ -117,7 +131,7 @@ final class Shortcodes {
 				'heading_level' => '3',
 			),
 			(array) $atts,
-			'where_to_buy_list'
+			'pickshelf_list'
 		);
 
 		$query = array(

@@ -4,14 +4,14 @@
  * short Add-ons box at the bottom of General Settings. Each one disappears once that add-on is
  * active. Nothing else in the plugin mentions them.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy\Admin;
+namespace PickShelf\Admin;
 
-use WhereToBuy\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelf\Vendor\Bignall\WPFoundation\Plugin;
 
 final class AddOns {
 
@@ -29,17 +29,17 @@ final class AddOns {
 	 */
 	public static function all(): array {
 		return array(
-			'where-to-buy-pro/where-to-buy-pro.php'             => array(
-				'name'  => __( 'Where to Buy Pro', 'where-to-buy' ),
-				'link'  => __( 'Pro add-on', 'where-to-buy' ),
-				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'where-to-buy' ),
-				'url'   => 'https://rbcreativesolutions.net/where-to-buy-pro/',
+			'pickshelf-affiliate-tools/pickshelf-affiliate-tools.php' => array(
+				'name'  => __( 'PickShelf Affiliate Tools', 'pickshelf' ),
+				'link'  => __( 'Affiliate Tools add-on', 'pickshelf' ),
+				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'pickshelf' ),
+				'url'   => 'https://rbcreativesolutions.net/pickshelf-affiliate-tools/',
 			),
-			'where-to-buy-templates/where-to-buy-templates.php' => array(
-				'name'  => __( 'Where to Buy Templates', 'where-to-buy' ),
-				'link'  => __( 'Templates', 'where-to-buy' ),
-				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'where-to-buy' ),
-				'url'   => 'https://rbcreativesolutions.net/where-to-buy-templates/',
+			'pickshelf-templates/pickshelf-templates.php' => array(
+				'name'  => __( 'PickShelf Templates', 'pickshelf' ),
+				'link'  => __( 'Templates', 'pickshelf' ),
+				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'pickshelf' ),
+				'url'   => 'https://rbcreativesolutions.net/pickshelf-templates/',
 			),
 		);
 	}
@@ -73,7 +73,7 @@ final class AddOns {
 		return $meta;
 	}
 
-	/** The Add-ons box at the bottom of General Settings. Shows nothing when both are active. */
+	/** The Add-ons tab of General Settings. Shows nothing when both are active. */
 	public static function render(): void {
 		$missing = self::missing();
 		if ( array() === $missing ) {
@@ -81,13 +81,12 @@ final class AddOns {
 		}
 		?>
 		<div class="wtb-addons">
-			<h2><?php esc_html_e( 'Add-ons', 'where-to-buy' ); ?></h2>
 			<ul>
 				<?php foreach ( $missing as $addon ) : ?>
 					<li>
 						<strong><?php echo esc_html( $addon['name'] ); ?></strong>:
 						<?php echo esc_html( $addon['about'] ); ?>
-						<?php echo self::link( $addon['url'], __( 'Learn more', 'where-to-buy' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in link(). ?>
+						<?php echo self::link( $addon['url'], __( 'Learn more', 'pickshelf' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in link(). ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -100,7 +99,7 @@ final class AddOns {
 			'<a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
 			esc_url( $url ),
 			esc_html( $text ),
-			esc_html__( '(opens in a new tab)', 'where-to-buy' )
+			esc_html__( '(opens in a new tab)', 'pickshelf' )
 		);
 	}
 }

@@ -3,12 +3,12 @@
  * Front-end output: the buy box (store buttons + disclosure) and the item card used when a
  * item is placed in a post or listed.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Render {
 
@@ -22,14 +22,14 @@ final class Render {
 	}
 
 	public static function registerStyle(): void {
-		if ( ! wp_style_is( 'wtb-public', 'registered' ) ) {
-			wp_register_style( 'wtb-public', App::url( 'assets/public.css' ), array(), App::version() );
+		if ( ! wp_style_is( 'pickshelf-public', 'registered' ) ) {
+			wp_register_style( 'pickshelf-public', App::url( 'assets/public.css' ), array(), App::version() );
 		}
 	}
 
 	private static function useStyle(): void {
 		self::registerStyle();
-		wp_enqueue_style( 'wtb-public' );
+		wp_enqueue_style( 'pickshelf-public' );
 	}
 
 	/** Image URL for a store button: its own image, else the default image, else ''. */
@@ -49,6 +49,10 @@ final class Render {
 	 *                                                         (for lists that show the disclosure once).
 	 */
 	public static function box( int $item_id, array $args = array() ): string {
+		// A password-protected item keeps its links hidden until the password is entered.
+		if ( post_password_required( $item_id ) ) {
+			return '';
+		}
 		$buttons = Items::buttons( $item_id );
 		if ( ! $buttons ) {
 			return '';
@@ -60,33 +64,38 @@ final class Render {
 		$new_tab = (bool) Settings::get( 'new_tab' );
 		$notes   = array();
 		$items   = '';
+		$paid    = false;
 
 		foreach ( $buttons as $button ) {
 			$store = $button['store'];
 			$name  = (string) $store['name'];
 			$own   = (int) $store['image_id'] > 0;
 			$img   = self::storeImageUrl( $store );
-			$label = sprintf( /* translators: %s: store name */ __( 'Buy at %s', 'where-to-buy' ), $name );
-			$tab   = $new_tab ? '<span class="wtb-sr">' . esc_html__( '(opens in a new tab)', 'where-to-buy' ) . '</span>' : '';
+			$label = sprintf( /* translators: %s: store name */ __( 'Buy at %s', 'pickshelf' ), $name );
+			$tab   = $new_tab ? '<span class="wtb-sr">' . esc_html__( '(opens in a new tab)', 'pickshelf' ) . '</span>' : '';
 
 			if ( '' !== $img && $own ) {
 				$kind  = 'image';
 				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="' . esc_attr( $label ) . '" loading="lazy" decoding="async" />' . $tab;
 			} elseif ( '' !== $img ) {
 				$kind  = 'default';
-				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="" loading="lazy" decoding="async" /><span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'where-to-buy' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
+				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="" loading="lazy" decoding="async" /><span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'pickshelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
 			} else {
 				$kind  = 'text';
-				$inner = '<span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'where-to-buy' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
+				$inner = '<span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'pickshelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
 			}
 
-			$items .= sprintf(
-				'<li><a class="wtb-store wtb-store--%1$s wtb-store--%2$s" href="%3$s" rel="sponsored nofollow noopener"%4$s>%5$s</a></li>',
+			// Affiliate links are marked sponsored, as Google asks; other links are ordinary links.
+			$affiliate = ! empty( $store['affiliate'] );
+			$paid      = $paid || $affiliate;
+			$items    .= sprintf(
+				'<li><a class="wtb-store wtb-store--%1$s wtb-store--%2$s" href="%3$s" rel="%6$s"%4$s>%5$s</a></li>',
 				esc_attr( $kind ),
 				esc_attr( (string) $store['id'] ),
 				esc_url( $button['href'] ),
 				$new_tab ? ' target="_blank"' : '',
-				$inner
+				$inner,
+				$affiliate ? 'sponsored nofollow noopener' : 'noopener'
 			);
 
 			$note = trim( (string) $store['note'] );
@@ -95,7 +104,8 @@ final class Render {
 			}
 		}
 
-		$main = trim( (string) Settings::get( 'note' ) );
+		// The disclosure note is only needed when at least one button is an affiliate link.
+		$main = $paid ? trim( (string) Settings::get( 'note' ) ) : '';
 		$html = '<div class="wtb-box">';
 		if ( '' !== $heading ) {
 			$html .= '<p class="wtb-box__heading">' . esc_html( $heading ) . '</p>';
@@ -123,8 +133,9 @@ final class Render {
 		 * @param string $html    Markup.
 		 * @param int    $item_id Item ID.
 		 */
-		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'where_to_buy_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		return (string) apply_filters( 'where_to_buy_box_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'pickshelf_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_box_html', array( $html, $item_id ), '0.15.0', 'pickshelf_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		return (string) apply_filters( 'pickshelf_box_html', $html, $item_id );
 	}
 
 	/**
@@ -160,8 +171,9 @@ final class Render {
 		}
 		$html .= $box . '</div></article>';
 
-		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'where_to_buy_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		return (string) apply_filters( 'where_to_buy_card_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'pickshelf_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_card_html', array( $html, $item_id ), '0.15.0', 'pickshelf_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		return (string) apply_filters( 'pickshelf_card_html', $html, $item_id );
 	}
 
 	/** List page title: the setting, else the post type's name. */
@@ -171,7 +183,7 @@ final class Render {
 			return $title;
 		}
 		$type = get_post_type_object( Items::POST_TYPE );
-		return $type ? (string) $type->labels->name : __( 'Where to Buy', 'where-to-buy' );
+		return $type ? (string) $type->labels->name : __( 'Picks', 'pickshelf' );
 	}
 
 	/** List page introduction as paragraphs, or ''. Not shown on category pages, which have their own description. */
@@ -193,7 +205,7 @@ final class Render {
 			$parts[] = esc_html( $main );
 		}
 		if ( '' !== $link ) {
-			$parts[] = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Read the disclosure', 'where-to-buy' ) . '</a>.';
+			$parts[] = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Read the disclosure', 'pickshelf' ) . '</a>.';
 		}
 		$seen = array();
 		foreach ( Stores::enabled() as $store ) {
@@ -214,8 +226,9 @@ final class Render {
 		 *
 		 * @param string $html Markup.
 		 */
-		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'where_to_buy_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		return (string) apply_filters( 'where_to_buy_disclosure_html', $html );
+		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'pickshelf_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_disclosure_html', array( $html ), '0.15.0', 'pickshelf_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		return (string) apply_filters( 'pickshelf_disclosure_html', $html );
 	}
 
 	/**
@@ -238,14 +251,14 @@ final class Render {
 		$current = is_tax( Items::TAXONOMY ) ? (int) get_queried_object_id() : 0;
 		$link    = static fn ( string $url, string $label, bool $on ): string => '<li><a class="wtb-category" href="' . esc_url( $url ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
 
-		$html = $link( $list, '' !== $all_label ? $all_label : __( 'All', 'where-to-buy' ), 0 === $current && is_post_type_archive( Items::POST_TYPE ) );
+		$html = $link( $list, '' !== $all_label ? $all_label : __( 'All', 'pickshelf' ), 0 === $current && is_post_type_archive( Items::POST_TYPE ) );
 		foreach ( $terms as $term ) {
 			$url = get_term_link( $term );
 			if ( is_string( $url ) ) {
 				$html .= $link( $url, $term->name, $current === (int) $term->term_id );
 			}
 		}
-		return '<nav class="wtb-categories" aria-label="' . esc_attr__( 'Categories', 'where-to-buy' ) . '"><ul class="wtb-categories__list">' . $html . '</ul></nav>';
+		return '<nav class="wtb-categories" aria-label="' . esc_attr__( 'Categories', 'pickshelf' ) . '"><ul class="wtb-categories__list">' . $html . '</ul></nav>';
 	}
 
 	/** A link back to the list page. */
@@ -265,11 +278,11 @@ final class Render {
 			return $content;
 		}
 		$post = get_post();
-		if ( ! $post || Items::POST_TYPE !== $post->post_type || ! is_singular( Items::POST_TYPE ) || (int) get_queried_object_id() !== $post->ID ) {
+		if ( ! $post || Items::POST_TYPE !== $post->post_type || ! is_singular( Items::POST_TYPE ) || (int) get_queried_object_id() !== $post->ID || post_password_required( $post ) ) {
 			return $content;
 		}
 		// Skip when the content places the box itself, or a template already printed it above.
-		if ( isset( self::$shown[ $post->ID ] ) || has_shortcode( $post->post_content, 'where_to_buy_buttons' ) || has_block( Block::NAME, $post ) || str_contains( $content, 'class="wtb-box"' ) ) {
+		if ( isset( self::$shown[ $post->ID ] ) || Shortcodes::placesButtons( $post->post_content ) || has_block( Block::NAME, $post ) || str_contains( $content, 'class="wtb-box"' ) ) {
 			return $content;
 		}
 		return $content . self::box( $post->ID );

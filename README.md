@@ -1,31 +1,32 @@
-# Where to Buy
+# PickShelf
 
-**Website and guide: https://bignall.github.io/where-to-buy/**
+**Website and guide: https://bignall.github.io/pickshelf/**
 
-A WordPress plugin for the things you recommend: a photo, a short description and a button for each store that sells it. Only links that work are shown, and the affiliate disclosure is added for you.
+A WordPress plugin for the things you recommend: a shelf of picks, each with a photo, a short description and buttons to where to get it. Only links that work are shown, and affiliate links get their disclosure added for you. PickShelf was called Where to Buy before 0.15.0.
 
-![An item in a blog post: photo, title, description, store buttons and disclosure notes](site/assets/img/item-card.png)
+![An item in a blog post: photo, title, description, buttons and disclosure notes](site/assets/img/item-card.png)
 
-- **Stores, set up once:** name, button image, allowed domains, affiliate tag and extra disclosure, in the order you choose.
-- **Only working links show:** each link must go to that store's own site, and the editor says why any link is hidden.
-- **Disclosures built in:** your note under the buttons, plus Amazon's required Associates sentence whenever an Amazon button shows.
-- **Place items anywhere:** item pages, a list page, the Where to Buy block, and shortcodes.
+- **Link sources, set up once:** the stores and sites your links go to, each with a button image, allowed domains and, for affiliate links, your tag and extra disclosure.
+- **Add a link, pick where it goes:** each item lists only its own links, in the order you drag them into.
+- **Only working links show:** each link must go to its source's own site, and the editor says why any link is hidden.
+- **Disclosures built in:** your note under the buttons whenever an affiliate link shows, plus Amazon's required Associates sentence whenever an Amazon button shows.
+- **Place items anywhere:** item pages, a list page, the PickShelf blocks, and shortcodes.
 - **Works with [Offer Link Cloaker](https://bignall.github.io/offer-link-cloaker/)** for counted, cloaked links.
 - **Move to another site:** export everything to one file (images included) and import it elsewhere; the old site then redirects to the new one.
-- **Works with [To-do Hub](https://github.com/bignall/todo-hub):** adds a task when an item's store links don't show or items are waiting for review, and marks it done when fixed.
+- **Works with [To-do Hub](https://github.com/bignall/todo-hub):** adds a task when an item's links don't show or items are waiting for review, and marks it done when fixed.
 
 ## Install
 
-Download `where-to-buy-x.y.z.zip` from the [latest release](https://github.com/bignall/where-to-buy/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**. Requires PHP 8.1+ and WordPress 6.4+.
+Download `pickshelf-x.y.z.zip` from the [latest release](https://github.com/bignall/pickshelf/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**. Requires PHP 8.1+ and WordPress 6.4+.
 
 ## Build from source
 
 ```bash
 composer install      # installs WP Foundation and prefixes it with Strauss
 composer test         # runs the unit tests (PHPUnit)
-bin/build-zip.sh      # writes dist/where-to-buy-<version>.zip
+bin/build-zip.sh      # writes dist/pickshelf-<version>.zip
 ```
 
-Pushing a tag such as `v0.3.1` that matches the `Version:` header builds the zip and publishes a GitHub release. Notes come from `release-notes/<tag>.md`.
+Pushing a tag such as `v0.15.0` that matches the `Version:` header builds the zip and publishes a GitHub release. Notes come from `release-notes/<tag>.md`.
 
 Built on [WP Foundation](https://bignall.github.io/wp-foundation/). GPL-2.0-or-later.

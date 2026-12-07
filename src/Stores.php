@@ -3,18 +3,18 @@
  * The stores an item can link to: name, image, allowed domains, affiliate tag and extra
  * disclosure. Stored in order as one option; each store has a stable id that items use.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Stores {
 
-	public const OPTION               = 'wtb_stores';
-	public const GROUP                = 'wtb-stores';
-	public const DEFAULT_IMAGE_OPTION = 'wtb_default_image_id';
+	public const OPTION               = 'pickshelf_sources';
+	public const GROUP                = 'pickshelf-sources';
+	public const DEFAULT_IMAGE_OPTION = 'pickshelf_default_image_id';
 
 	/** Image used for stores that don't have their own (0 = none: text buttons). */
 	public static function defaultImageId(): int {
@@ -27,6 +27,7 @@ final class Stores {
 			'id'        => '',
 			'name'      => '',
 			'enabled'   => 1,
+			'affiliate' => 1,
 			'image_id'  => 0,
 			'domains'   => '',
 			'tag_param' => '',
@@ -224,6 +225,7 @@ final class Stores {
 				'id'        => $id,
 				'name'      => $name,
 				'enabled'   => empty( $row['enabled'] ) ? 0 : 1,
+				'affiliate' => empty( $row['affiliate'] ) ? 0 : 1,
 				'image_id'  => absint( $row['image_id'] ?? 0 ),
 				'domains'   => implode( ', ', $domains ),
 				'tag_param' => preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $row['tag_param'] ?? '' ) ) ?? '',

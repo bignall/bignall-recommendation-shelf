@@ -2,21 +2,21 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
-use WhereToBuy\Admin\SettingsPage;
-use WhereToBuy\Vendor\Bignall\WPFoundation\Plugin;
-use WhereToBuy\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
-use WhereToBuy\Vendor\Bignall\WPFoundation\Support\Support;
+use PickShelf\Admin\SettingsPage;
+use PickShelf\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelf\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
+use PickShelf\Vendor\Bignall\WPFoundation\Support\Support;
 
 final class Bootstrap {
 
-	public const PREFIX = 'wtb';
+	public const PREFIX = 'pickshelf';
 
 	public const SUPPORT_URL = 'https://rbcreativesolutions.net/support/';
 
@@ -35,9 +35,9 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'where-to-buy' ),
-					__( 'Early access to new versions', 'where-to-buy' ),
-					__( 'Setup tips for Where to Buy', 'where-to-buy' ),
+					__( 'Priority email support', 'pickshelf' ),
+					__( 'Early access to new versions', 'pickshelf' ),
+					__( 'Setup tips for PickShelf', 'pickshelf' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true

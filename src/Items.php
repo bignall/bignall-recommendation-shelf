@@ -5,18 +5,18 @@
  * An item's links are saved as one meta array: store id => [ 'url' => '', 'alc' => 0 ], where
  * `alc` is an Offer Link Cloaker link id used instead of a pasted URL.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Items {
 
-	public const POST_TYPE = 'wtb_item';
-	public const TAXONOMY  = 'wtb_item_category';
-	public const META      = '_wtb_links';
+	public const POST_TYPE = 'pickshelf_item';
+	public const TAXONOMY  = 'pickshelf_category';
+	public const META      = '_pickshelf_links';
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ) );
@@ -33,9 +33,9 @@ final class Items {
 			self::POST_TYPE,
 			array(
 				'labels'            => array(
-					'name'          => __( 'Item Categories', 'where-to-buy' ),
-					'singular_name' => __( 'Item Category', 'where-to-buy' ),
-					'menu_name'     => __( 'Categories', 'where-to-buy' ),
+					'name'          => __( 'Item Categories', 'pickshelf' ),
+					'singular_name' => __( 'Item Category', 'pickshelf' ),
+					'menu_name'     => __( 'Categories', 'pickshelf' ),
 				),
 				'public'            => true,
 				'hierarchical'      => true,
@@ -49,23 +49,23 @@ final class Items {
 			self::POST_TYPE,
 			array(
 				'labels'        => array(
-					'name'               => __( 'Where to Buy', 'where-to-buy' ),
-					'singular_name'      => __( 'Item', 'where-to-buy' ),
-					'add_new_item'       => __( 'Add Item', 'where-to-buy' ),
-					'edit_item'          => __( 'Edit Item', 'where-to-buy' ),
-					'new_item'           => __( 'New Item', 'where-to-buy' ),
-					'view_item'          => __( 'View Item', 'where-to-buy' ),
-					'view_items'         => __( 'View Items', 'where-to-buy' ),
-					'search_items'       => __( 'Search Items', 'where-to-buy' ),
-					'not_found'          => __( 'No items found.', 'where-to-buy' ),
-					'all_items'          => __( 'All Items', 'where-to-buy' ),
-					'archives'           => __( 'Where to Buy', 'where-to-buy' ),
-					'featured_image'     => __( 'Item photo', 'where-to-buy' ),
-					'set_featured_image' => __( 'Set item photo', 'where-to-buy' ),
-					'menu_name'          => __( 'Where to Buy', 'where-to-buy' ),
-					'name_admin_bar'     => __( 'Where to Buy item', 'where-to-buy' ),
+					'name'               => __( 'Picks', 'pickshelf' ),
+					'singular_name'      => __( 'Item', 'pickshelf' ),
+					'add_new_item'       => __( 'Add Item', 'pickshelf' ),
+					'edit_item'          => __( 'Edit Item', 'pickshelf' ),
+					'new_item'           => __( 'New Item', 'pickshelf' ),
+					'view_item'          => __( 'View Item', 'pickshelf' ),
+					'view_items'         => __( 'View Items', 'pickshelf' ),
+					'search_items'       => __( 'Search Items', 'pickshelf' ),
+					'not_found'          => __( 'No items found.', 'pickshelf' ),
+					'all_items'          => __( 'All Items', 'pickshelf' ),
+					'archives'           => __( 'Picks', 'pickshelf' ),
+					'featured_image'     => __( 'Item photo', 'pickshelf' ),
+					'set_featured_image' => __( 'Set item photo', 'pickshelf' ),
+					'menu_name'          => __( 'PickShelf', 'pickshelf' ),
+					'name_admin_bar'     => __( 'PickShelf item', 'pickshelf' ),
 				),
-				'description'   => __( 'Things I recommend, and where to buy them.', 'where-to-buy' ),
+				'description'   => __( 'Things I recommend, and where to buy them.', 'pickshelf' ),
 				'public'        => true,
 				'has_archive'   => self::slug(),
 				'rewrite'       => array( 'slug' => self::slug(), 'with_front' => false ),
@@ -81,7 +81,7 @@ final class Items {
 	/**
 	 * Category pages use the item list page's template when the theme has no category template.
 	 * Without this, themes with no taxonomy template (such as Etch) fall back to a bare default.
-	 * A taxonomy-wtb_item_category template, if the theme has one, still wins.
+	 * A taxonomy-pickshelf_category template, if the theme has one, still wins.
 	 *
 	 * @param list<string> $templates Template candidates, most specific first.
 	 * @return list<string>
@@ -109,8 +109,9 @@ final class Items {
 		 * @param string $slug From settings; default "where-to-buy".
 		 */
 		$slug = '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
-		$slug = apply_filters_deprecated( 'wtb_item_slug', array( $slug ), '0.14.0', 'where_to_buy_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$slug = sanitize_title( (string) apply_filters( 'where_to_buy_item_slug', $slug ) );
+		$slug = apply_filters_deprecated( 'wtb_item_slug', array( $slug ), '0.14.0', 'pickshelf_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$slug = apply_filters_deprecated( 'where_to_buy_item_slug', array( $slug ), '0.15.0', 'pickshelf_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		$slug = sanitize_title( (string) apply_filters( 'pickshelf_item_slug', $slug ) );
 		return '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
 	}
 
@@ -153,7 +154,7 @@ final class Items {
 
 		if ( $entry['alc'] > 0 ) {
 			if ( ! Cloaker::active() ) {
-				return $no( __( 'Uses a cloaked link, but Offer Link Cloaker is not active.', 'where-to-buy' ) );
+				return $no( __( 'Uses a cloaked link, but Offer Link Cloaker is not active.', 'pickshelf' ) );
 			}
 			$cloaked = Cloaker::resolve( $entry['alc'], $item_id );
 			if ( '' !== $cloaked['reason'] ) {
@@ -165,17 +166,17 @@ final class Items {
 			$target = $entry['url'];
 			$href   = self::withTag( $store, $entry['url'] );
 		} else {
-			return $no( __( 'No link.', 'where-to-buy' ) );
+			return $no( __( 'No link.', 'pickshelf' ) );
 		}
 
 		if ( ! self::isUrl( $target ) ) {
-			return $no( __( 'Not a full web address (it must start with https://).', 'where-to-buy' ) );
+			return $no( __( 'Not a full web address (it must start with http:// or https://).', 'pickshelf' ) );
 		}
 		if ( ! self::hostAllowed( $store, $target ) ) {
 			return $no(
 				sprintf(
 					/* translators: 1: store name, 2: domain list */
-					__( 'Doesn’t go to %1$s (allowed: %2$s). Add the domain in Where to Buy → Store Settings if it’s right.', 'where-to-buy' ),
+					__( 'Doesn’t go to %1$s (allowed: %2$s). Add the domain in PickShelf → Link Sources if it’s right.', 'pickshelf' ),
 					(string) $store['name'],
 					implode( ', ', Stores::domains( $store ) )
 				)
@@ -190,11 +191,12 @@ final class Items {
 	 * @return list<array{store: array<string, string|int>, href: string}>
 	 */
 	public static function buttons( int $item_id ): array {
-		$links = self::links( $item_id );
-		$out   = array();
-		foreach ( Stores::enabled() as $store ) {
-			$entry = $links[ (string) $store['id'] ] ?? null;
-			if ( null === $entry ) {
+		// In the item's own order, as listed in its Links tab.
+		$stores = array_column( Stores::enabled(), null, 'id' );
+		$out    = array();
+		foreach ( self::links( $item_id ) as $id => $entry ) {
+			$store = $stores[ (string) $id ] ?? null;
+			if ( null === $store ) {
 				continue;
 			}
 			$result = self::check( $store, $entry, $item_id );
@@ -209,8 +211,9 @@ final class Items {
 		 * @param list<array{store: array, href: string}> $out     Buttons.
 		 * @param int                                     $item_id Item ID.
 		 */
-		$out = apply_filters_deprecated( 'wtb_buttons', array( $out, $item_id ), '0.14.0', 'where_to_buy_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		return apply_filters( 'where_to_buy_buttons', $out, $item_id );
+		$out = apply_filters_deprecated( 'wtb_buttons', array( $out, $item_id ), '0.14.0', 'pickshelf_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$out = apply_filters_deprecated( 'where_to_buy_buttons', array( $out, $item_id ), '0.15.0', 'pickshelf_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		return apply_filters( 'pickshelf_buttons', $out, $item_id );
 	}
 
 	/** Absolute http(s) URL with a real-looking host and nothing that could break out of an attribute. */
@@ -255,8 +258,9 @@ final class Items {
 			 *
 			 * @param bool $resolve Default true.
 			 */
-			$resolve    = apply_filters_deprecated( 'wtb_resolve_amazon_short_links', array( true ), '0.14.0', 'where_to_buy_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-			$resolve    = apply_filters( 'where_to_buy_resolve_amazon_short_links', $resolve ) ? array( self::class, 'resolveRedirect' ) : null;
+			$resolve    = apply_filters_deprecated( 'wtb_resolve_amazon_short_links', array( true ), '0.14.0', 'pickshelf_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+			$resolve = apply_filters_deprecated( 'where_to_buy_resolve_amazon_short_links', array( $resolve ), '0.15.0', 'pickshelf_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+			$resolve    = apply_filters( 'pickshelf_resolve_amazon_short_links', $resolve ) ? array( self::class, 'resolveRedirect' ) : null;
 			$normalized = AmazonLinks::shorten( $url, (string) $store['tag_value'], (string) $store['tag_param'], $resolve );
 		}
 
@@ -267,8 +271,9 @@ final class Items {
 		 * @param string $url        Link as pasted.
 		 * @param array  $store      Store the link is for.
 		 */
-		$normalized = apply_filters_deprecated( 'wtb_normalize_store_url', array( $normalized, $url, $store ), '0.14.0', 'where_to_buy_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		return (string) apply_filters( 'where_to_buy_normalize_store_url', $normalized, $url, $store );
+		$normalized = apply_filters_deprecated( 'wtb_normalize_store_url', array( $normalized, $url, $store ), '0.14.0', 'pickshelf_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$normalized = apply_filters_deprecated( 'where_to_buy_normalize_store_url', array( $normalized, $url, $store ), '0.15.0', 'pickshelf_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		return (string) apply_filters( 'pickshelf_normalize_store_url', $normalized, $url, $store );
 	}
 
 	/** Follow a short link's redirects (up to 5) to the Amazon page it points at. '' on failure. */
@@ -284,8 +289,11 @@ final class Items {
 		return AmazonLinks::isShortLink( $url ) ? '' : $url;
 	}
 
-	/** Add the store's affiliate tag (e.g. Amazon's tag=you-20) unless the link already has one. */
+	/** Add an affiliate source's tag (e.g. Amazon's tag=you-20) unless the link already has one. */
 	public static function withTag( array $store, string $url ): string {
+		if ( empty( $store['affiliate'] ) ) {
+			return $url;
+		}
 		$param = (string) $store['tag_param'];
 		$value = (string) $store['tag_value'];
 		if ( '' === $param || '' === $value ) {
@@ -303,9 +311,13 @@ final class Items {
 	public static function restFields(): void {
 		register_rest_field(
 			self::POST_TYPE,
-			'wtb_buttons',
+			'pickshelf_buttons',
 			array(
 				'get_callback' => static function ( array $post ): array {
+					$id = (int) $post['id'];
+					if ( post_password_required( $id ) && ! current_user_can( 'edit_post', $id ) ) {
+						return array();
+					}
 					return array_map(
 						static fn ( array $b ): array => array(
 							'store' => (string) $b['store']['id'],
@@ -313,11 +325,11 @@ final class Items {
 							'url'   => $b['href'],
 							'image' => Render::storeImageUrl( $b['store'] ),
 						),
-						self::buttons( (int) $post['id'] )
+						self::buttons( $id )
 					);
 				},
 				'schema'       => array(
-					'description' => __( 'Store buttons that show for this item.', 'where-to-buy' ),
+					'description' => __( 'Store buttons that show for this item.', 'pickshelf' ),
 					'type'        => 'array',
 					'context'     => array( 'view', 'edit' ),
 					'readonly'    => true,

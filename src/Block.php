@@ -1,20 +1,20 @@
 <?php
 /**
  * Blocks, both rendered on the server:
- *   where-to-buy/item     a chosen item as a card or buy box
- *   where-to-buy/buttons  the buy box for the current item (templates and Query Loops)
+ *   pickshelf/item     a chosen item as a card or buy box
+ *   pickshelf/buttons  the buy box for the current item (templates and Query Loops)
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Block {
 
-	public const NAME    = 'where-to-buy/item';
-	public const BUTTONS = 'where-to-buy/buttons';
+	public const NAME    = 'pickshelf/item';
+	public const BUTTONS = 'pickshelf/buttons';
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ) );
@@ -29,6 +29,32 @@ final class Block {
 		register_block_type(
 			App::path( 'blocks/buttons' ),
 			array( 'render_callback' => array( self::class, 'renderButtons' ) )
+		);
+
+		// The names from before PickShelf, for blocks saved somewhere the update couldn't reach
+		// (such as a theme's own template files). They render as before; they can't be inserted.
+		register_block_type(
+			'where-to-buy/item',
+			array(
+				'render_callback' => array( self::class, 'render' ),
+				'attributes'      => array(
+					'itemId' => array( 'type' => 'number' ),
+					'show'   => array( 'type' => 'string', 'default' => 'card' ),
+				),
+				'supports'        => array( 'inserter' => false ),
+			)
+		);
+		register_block_type(
+			'where-to-buy/buttons',
+			array(
+				'render_callback' => array( self::class, 'renderButtons' ),
+				'uses_context'    => array( 'postId', 'postType' ),
+				'attributes'      => array(
+					'showHeading' => array( 'type' => 'boolean', 'default' => true ),
+					'showNotes'   => array( 'type' => 'boolean', 'default' => true ),
+				),
+				'supports'        => array( 'inserter' => false ),
+			)
 		);
 	}
 

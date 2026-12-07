@@ -2,14 +2,14 @@
 /**
  * Wires the plugin's runtime services once WP Foundation says it's ready.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
-use WhereToBuy\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelf\Vendor\Bignall\WPFoundation\Plugin;
 
 final class App {
 
@@ -40,17 +40,17 @@ final class App {
 
 	public static function plugin(): Plugin {
 		if ( null === self::$plugin ) {
-			throw new \LogicException( 'Where to Buy is not ready yet.' );
+			throw new \LogicException( 'PickShelf is not ready yet.' );
 		}
 		return self::$plugin;
 	}
 
 	public static function url( string $path = '' ): string {
-		return plugins_url( $path, WTB_FILE );
+		return plugins_url( $path, PICKSHELF_FILE );
 	}
 
 	public static function path( string $path = '' ): string {
-		return plugin_dir_path( WTB_FILE ) . ltrim( $path, '/' );
+		return plugin_dir_path( PICKSHELF_FILE ) . ltrim( $path, '/' );
 	}
 
 	public static function version(): string {

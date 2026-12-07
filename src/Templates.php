@@ -8,16 +8,16 @@
  *
  * Also gives the list page its title and introduction from settings.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Templates {
 
-	public const NAMESPACE = 'where-to-buy';
+	public const NAMESPACE = 'pickshelf';
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ), 20 );
@@ -34,15 +34,16 @@ final class Templates {
 		 *
 		 * @param bool $register Default true.
 		 */
-		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'where_to_buy_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		if ( ! apply_filters( 'where_to_buy_block_templates', $register ) ) {
+		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'pickshelf_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$register = apply_filters_deprecated( 'where_to_buy_block_templates', array( $register ), '0.15.0', 'pickshelf_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		if ( ! apply_filters( 'pickshelf_block_templates', $register ) ) {
 			return;
 		}
 		register_block_template(
 			self::NAMESPACE . '//single-' . Items::POST_TYPE,
 			array(
-				'title'       => __( 'Where to Buy item', 'where-to-buy' ),
-				'description' => __( 'An item’s own page: photo, title, short description, store buttons and notes.', 'where-to-buy' ),
+				'title'       => __( 'PickShelf item', 'pickshelf' ),
+				'description' => __( 'An item’s own page: photo, title, short description, store buttons and notes.', 'pickshelf' ),
 				'content'     => self::single(),
 				'post_types'  => array( Items::POST_TYPE ),
 			)
@@ -50,8 +51,8 @@ final class Templates {
 		register_block_template(
 			self::NAMESPACE . '//archive-' . Items::POST_TYPE,
 			array(
-				'title'       => __( 'Where to Buy list', 'where-to-buy' ),
-				'description' => __( 'The list of items, also used for item categories.', 'where-to-buy' ),
+				'title'       => __( 'PickShelf list', 'pickshelf' ),
+				'description' => __( 'The list of items, also used for item categories.', 'pickshelf' ),
 				'content'     => self::archive(),
 			)
 		);
@@ -70,14 +71,14 @@ final class Templates {
 
 <!-- wp:column {"width":"60%"} -->
 <div class="wp-block-column" style="flex-basis:60%"><!-- wp:shortcode -->
-[where_to_buy_back]
+[pickshelf_back]
 <!-- /wp:shortcode -->
 
 <!-- wp:post-title {"level":1} /-->
 
 <!-- wp:post-excerpt {"className":"wtb-template__excerpt"} /-->
 
-<!-- wp:where-to-buy/buttons /--></div>
+<!-- wp:pickshelf/buttons /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
@@ -90,7 +91,7 @@ HTML;
 
 	/** Block markup for the list page and item categories. */
 	public static function archive(): string {
-		$none = esc_html__( 'Nothing here yet.', 'where-to-buy' );
+		$none = esc_html__( 'Nothing here yet.', 'pickshelf' );
 		$html = <<<'HTML'
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
@@ -100,18 +101,18 @@ HTML;
 <!-- wp:term-description /-->
 
 <!-- wp:shortcode -->
-[where_to_buy_intro]
+[pickshelf_intro]
 <!-- /wp:shortcode -->
 
 <!-- wp:shortcode -->
-[where_to_buy_disclosure]
+[pickshelf_disclosure]
 <!-- /wp:shortcode -->
 
 <!-- wp:shortcode -->
-[where_to_buy_categories]
+[pickshelf_categories]
 <!-- /wp:shortcode -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"wtb_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"wtb-template__list"} -->
+<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"pickshelf_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"wtb-template__list"} -->
 <div class="wp-block-query alignwide wtb-template__list"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","scale":"contain","className":"wtb-template__photo"} /-->
 
@@ -119,7 +120,7 @@ HTML;
 
 <!-- wp:post-excerpt /-->
 
-<!-- wp:where-to-buy/buttons {"showHeading":false,"showNotes":false} /-->
+<!-- wp:pickshelf/buttons {"showHeading":false,"showNotes":false} /-->
 <!-- /wp:post-template -->
 
 <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->

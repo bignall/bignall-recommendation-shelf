@@ -2,18 +2,18 @@
 /**
  * Display settings, stored in one option. Stores live in their own option (see Stores).
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Settings {
 
-	public const OPTION       = 'wtb_settings';
-	public const GROUP        = 'wtb-settings';
-	public const DEFAULT_SLUG = 'where-to-buy';
+	public const OPTION       = 'pickshelf_settings';
+	public const GROUP        = 'pickshelf-settings';
+	public const DEFAULT_SLUG = 'picks';
 
 	/**
 	 * Defaults. Plain strings, not translated: this runs when the plugin file loads (to seed the
@@ -95,10 +95,10 @@ final class Settings {
 		if ( $out['slug'] !== self::get( 'slug' ) && get_page_by_path( $out['slug'] ) ) {
 			add_settings_error(
 				self::OPTION,
-				'wtb_slug_clash',
+				'pickshelf_slug_clash',
 				sprintf(
 					/* translators: %s: URL slug */
-					__( 'A page already uses /%s/. The Where to Buy list page will take over that address, so consider a different slug.', 'where-to-buy' ),
+					__( 'A page already uses /%s/. The PickShelf list page will take over that address, so consider a different slug.', 'pickshelf' ),
 					$out['slug']
 				),
 				'warning'

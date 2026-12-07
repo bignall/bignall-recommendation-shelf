@@ -1,18 +1,18 @@
 <?php
 /**
- * After moving Where to Buy to another site: send visitors from this site's item pages, list
+ * After moving PickShelf to another site: send visitors from this site's item pages, list
  * page and category pages to the same place on the new site, with a permanent (301) redirect,
  * so old links and search results keep working.
  *
  * Set under General Settings → Web address → Moved to. Items keep their names (slugs) when
  * imported, so /where-to-buy/blue-harness/ here goes to <new address>/blue-harness/.
  *
- * @package WhereToBuy
+ * @package PickShelf
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuy;
+namespace PickShelf;
 
 final class Moved {
 
@@ -43,14 +43,14 @@ final class Moved {
 		}
 		if ( '' !== $to ) {
 			// phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the address the owner set.
-			wp_redirect( $to, 301, 'Where to Buy' );
+			wp_redirect( $to, 301, 'PickShelf' );
 			exit;
 		}
 	}
 
 	public static function notice(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( '' === self::target() || ! $screen || ! str_contains( (string) $screen->id, 'wtb' ) && Items::POST_TYPE !== $screen->post_type ) {
+		if ( '' === self::target() || ! $screen || ! str_contains( (string) $screen->id, 'pickshelf' ) && Items::POST_TYPE !== $screen->post_type ) {
 			return;
 		}
 		printf(
@@ -58,7 +58,7 @@ final class Moved {
 			esc_html(
 				sprintf(
 					/* translators: %s: new address. */
-					__( 'Where to Buy has moved: visitors to item pages here are sent to %s.', 'where-to-buy' ),
+					__( 'PickShelf has moved: visitors to item pages here are sent to %s.', 'pickshelf' ),
 					self::target()
 				)
 			)
