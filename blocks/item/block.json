@@ -1,18 +1,18 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "pickshelf/item",
-	"title": "PickShelf item",
+	"name": "bignall-recommendation-shelf/item",
+	"title": "Recommendation Shelf item",
 	"category": "widgets",
 	"icon": "cart",
-	"description": "Show a PickShelf item: its photo, short description and buttons.",
-	"keywords": [ "pickshelf", "where to buy", "recommendation", "affiliate", "product" ],
-	"textdomain": "pickshelf",
+	"description": "Show a Recommendation Shelf item: its photo, short description and buttons.",
+	"keywords": [ "bignall-recommendation-shelf", "where to buy", "recommendation", "affiliate", "product" ],
+	"textdomain": "bignall-recommendation-shelf",
 	"attributes": {
 		"itemId": { "type": "number", "default": 0 },
 		"show": { "type": "string", "enum": [ "card", "buttons" ], "default": "card" }
 	},
 	"supports": { "html": false, "align": [ "wide" ] },
 	"editorScript": "file:./editor.js",
-	"style": "pickshelf-public"
+	"style": "bignall-rs-public"
 }

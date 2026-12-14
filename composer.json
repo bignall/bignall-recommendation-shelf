@@ -1,6 +1,6 @@
 {
-	"name": "arbe/pickshelf",
-	"description": "PickShelf: a shelf of the things you recommend, each with a photo, a short description and links to where to get it, with affiliate disclosures built in.",
+	"name": "arbe/bignall-recommendation-shelf",
+	"description": "Recommendation Shelf: a shelf of the things you recommend, each with a photo, a short description and links to where to get it, with affiliate disclosures built in.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
@@ -12,14 +12,14 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"PickShelf\\": "src/"
+			"BignallRS\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "PickShelf\\Vendor\\",
-			"classmap_prefix": "PickShelf_Vendor_",
+			"namespace_prefix": "BignallRS\\Vendor\\",
+			"classmap_prefix": "BignallRS_Vendor_",
 			"packages": [
 				"bignall/wp-foundation"
 			],

@@ -1,8 +1,8 @@
-# PickShelf
+# Recommendation Shelf
 
-**Website and guide: https://bignall.github.io/pickshelf/**
+**Website and guide: https://bignall.github.io/bignall-recommendation-shelf/**
 
-A WordPress plugin for the things you recommend: a shelf of picks, each with a photo, a short description and buttons to where to get it. Only links that work are shown, and affiliate links get their disclosure added for you. PickShelf was called Where to Buy before 0.15.0.
+A WordPress plugin for the things you recommend: a shelf of picks, each with a photo, a short description and buttons to where to get it. Only links that work are shown, and affiliate links get their disclosure added for you. Recommendation Shelf was called Where to Buy before 0.15.0.
 
 ![An item in a blog post: photo, title, description, buttons and disclosure notes](site/assets/img/item-card.png)
 
@@ -10,21 +10,21 @@ A WordPress plugin for the things you recommend: a shelf of picks, each with a p
 - **Add a link, pick where it goes:** each item lists only its own links, in the order you drag them into.
 - **Only working links show:** each link must go to its source's own site, and the editor says why any link is hidden.
 - **Disclosures built in:** your note under the buttons whenever an affiliate link shows, plus Amazon's required Associates sentence whenever an Amazon button shows.
-- **Place items anywhere:** item pages, a list page, the PickShelf blocks, and shortcodes.
+- **Place items anywhere:** item pages, a list page, the Recommendation Shelf blocks, and shortcodes.
 - **Works with [Offer Link Cloaker](https://bignall.github.io/offer-link-cloaker/)** for counted, cloaked links.
 - **Move to another site:** export everything to one file (images included) and import it elsewhere; the old site then redirects to the new one.
 - **Works with [To-do Hub](https://github.com/bignall/todo-hub):** adds a task when an item's links don't show or items are waiting for review, and marks it done when fixed.
 
 ## Install
 
-Download `pickshelf-x.y.z.zip` from the [latest release](https://github.com/bignall/pickshelf/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**. Requires PHP 8.1+ and WordPress 6.4+.
+Download `bignall-recommendation-shelf-x.y.z.zip` from the [latest release](https://github.com/bignall/bignall-recommendation-shelf/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**. Requires PHP 8.1+ and WordPress 6.4+.
 
 ## Build from source
 
 ```bash
 composer install      # installs WP Foundation and prefixes it with Strauss
 composer test         # runs the unit tests (PHPUnit)
-bin/build-zip.sh      # writes dist/pickshelf-<version>.zip
+bin/build-zip.sh      # writes dist/bignall-recommendation-shelf-<version>.zip
 ```
 
 Pushing a tag such as `v0.15.0` that matches the `Version:` header builds the zip and publishes a GitHub release. Notes come from `release-notes/<tag>.md`.

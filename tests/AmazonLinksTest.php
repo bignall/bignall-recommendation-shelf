@@ -2,16 +2,16 @@
 /**
  * Unit tests for AmazonLinks (plain PHP, no WordPress needed).
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf\Tests;
+namespace BignallRS\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use PickShelf\AmazonLinks;
+use BignallRS\AmazonLinks;
 
 final class AmazonLinksTest extends TestCase {
 

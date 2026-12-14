@@ -2,7 +2,7 @@
 /**
  * Test bootstrap: Composer's autoloader plus the few WordPress functions plain-PHP tests reach.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);

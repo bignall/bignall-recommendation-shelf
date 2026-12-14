@@ -1,24 +1,24 @@
 <?php
 /**
  * Shortcodes:
- *   [pickshelf id="12"] or [pickshelf slug="my-harness"]       the item as a card (photo, title, description, buttons)
- *   [pickshelf id="12" show="buttons"]                    just the buy box
- *   [pickshelf_buttons]                                   the buy box for the current item (for templates)
- *   [pickshelf_buttons notes="0" heading=""]               just the buttons (for list templates)
- *   [pickshelf_list category="service-dog-gear" count="6"]    a grid of item cards
- *   [pickshelf_intro]                                     the list page introduction from settings
- *   [pickshelf_disclosure]                                the list page disclosure from settings
- *   [pickshelf_back label="← All items"]                 a link back to the list page
- *   [pickshelf_categories all="Everything"]               links to the list page and each category
+ *   [bignall-recommendation-shelf id="12"] or [bignall-recommendation-shelf slug="my-harness"]       the item as a card (photo, title, description, buttons)
+ *   [bignall-recommendation-shelf id="12" show="buttons"]                    just the buy box
+ *   [bignall_rs_buttons]                                   the buy box for the current item (for templates)
+ *   [bignall_rs_buttons notes="0" heading=""]               just the buttons (for list templates)
+ *   [bignall_rs_list category="service-dog-gear" count="6"]    a grid of item cards
+ *   [bignall_rs_intro]                                     the list page introduction from settings
+ *   [bignall_rs_disclosure]                                the list page disclosure from settings
+ *   [bignall_rs_back label="← All items"]                 a link back to the list page
+ *   [bignall_rs_categories all="Everything"]               links to the list page and each category
  *
- * The names from before PickShelf ([where_to_buy …]) keep working.
+ * The names from before Recommendation Shelf ([where_to_buy …]) keep working.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Shortcodes {
 
@@ -33,15 +33,15 @@ final class Shortcodes {
 			'_categories' => array( self::class, 'categories' ),
 		);
 		foreach ( $codes as $suffix => $callback ) {
-			add_shortcode( 'pickshelf' . $suffix, $callback );
-			// The name from before PickShelf, still in posts and templates.
+			add_shortcode( 'bignall_rs' . $suffix, $callback );
+			// The name from before Recommendation Shelf, still in posts and templates.
 			add_shortcode( 'where_to_buy' . $suffix, $callback );
 		}
 	}
 
 	/** Whether content places the buy box itself, under either name. */
 	public static function placesButtons( string $content ): bool {
-		return has_shortcode( $content, 'pickshelf_buttons' ) || has_shortcode( $content, 'where_to_buy_buttons' );
+		return has_shortcode( $content, 'bignall_rs_buttons' ) || has_shortcode( $content, 'where_to_buy_buttons' );
 	}
 
 	/** Find an item by id or slug. */
@@ -68,7 +68,7 @@ final class Shortcodes {
 				'heading_level' => '3',
 			),
 			(array) $atts,
-			'pickshelf'
+			'bignall_rs'
 		);
 		$id = self::findId( $atts );
 		if ( ! $id ) {
@@ -90,7 +90,7 @@ final class Shortcodes {
 				'notes'   => '1',
 			),
 			(array) $atts,
-			'pickshelf_buttons'
+			'bignall_rs_buttons'
 		);
 		$id = self::findId( $atts );
 		if ( ! $id ) {
@@ -109,13 +109,13 @@ final class Shortcodes {
 
 	/** @param array<string, string>|string $atts */
 	public static function back( $atts ): string {
-		$atts = shortcode_atts( array( 'label' => '' ), (array) $atts, 'pickshelf_back' );
+		$atts = shortcode_atts( array( 'label' => '' ), (array) $atts, 'bignall_rs_back' );
 		return Render::backLink( (string) $atts['label'] );
 	}
 
 	/** @param array<string, string>|string $atts */
 	public static function categories( $atts ): string {
-		$atts = shortcode_atts( array( 'all' => '' ), (array) $atts, 'pickshelf_categories' );
+		$atts = shortcode_atts( array( 'all' => '' ), (array) $atts, 'bignall_rs_categories' );
 		return Render::categories( (string) $atts['all'] );
 	}
 
@@ -131,7 +131,7 @@ final class Shortcodes {
 				'heading_level' => '3',
 			),
 			(array) $atts,
-			'pickshelf_list'
+			'bignall_rs_list'
 		);
 
 		$query = array(

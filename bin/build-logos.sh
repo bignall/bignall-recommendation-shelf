@@ -5,12 +5,12 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(cd "${1:-$ROOT}" && pwd)"; [ -z "${1:-}" ] && OUT="$ROOT/dist"
-ZIP="$OUT/pickshelf-store-logos.zip"
+ZIP="$OUT/bignall-recommendation-shelf-store-logos.zip"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 
 mkdir -p "$OUT"
-cp -r "$ROOT/store-logos" "$WORK/pickshelf-store-logos"
+cp -r "$ROOT/store-logos" "$WORK/bignall-recommendation-shelf-store-logos"
 find "$WORK" -name '.DS_Store' -delete
 rm -f "$ZIP"
-(cd "$WORK" && zip -qr "$ZIP" pickshelf-store-logos)
+(cd "$WORK" && zip -qr "$ZIP" bignall-recommendation-shelf-store-logos)
 echo "$ZIP"

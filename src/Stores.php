@@ -3,18 +3,18 @@
  * The stores an item can link to: name, image, allowed domains, affiliate tag and extra
  * disclosure. Stored in order as one option; each store has a stable id that items use.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Stores {
 
-	public const OPTION               = 'pickshelf_sources';
-	public const GROUP                = 'pickshelf-sources';
-	public const DEFAULT_IMAGE_OPTION = 'pickshelf_default_image_id';
+	public const OPTION               = 'bignall_rs_sources';
+	public const GROUP                = 'bignall-rs-sources';
+	public const DEFAULT_IMAGE_OPTION = 'bignall_rs_default_image_id';
 
 	/** Image used for stores that don't have their own (0 = none: text buttons). */
 	public static function defaultImageId(): int {

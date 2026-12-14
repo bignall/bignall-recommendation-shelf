@@ -1,13 +1,13 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "pickshelf/buttons",
-	"title": "PickShelf: Buttons",
+	"name": "bignall-recommendation-shelf/buttons",
+	"title": "Recommendation Shelf: Buttons",
 	"category": "theme",
 	"icon": "cart",
 	"description": "The buttons for the current item. For item templates and Query Loops of items.",
-	"keywords": [ "pickshelf", "where to buy", "buy box", "affiliate" ],
-	"textdomain": "pickshelf",
+	"keywords": [ "bignall-recommendation-shelf", "where to buy", "buy box", "affiliate" ],
+	"textdomain": "bignall-recommendation-shelf",
 	"usesContext": [ "postId", "postType" ],
 	"attributes": {
 		"showHeading": { "type": "boolean", "default": true },
@@ -15,5 +15,5 @@
 	},
 	"supports": { "html": false },
 	"editorScript": "file:./editor.js",
-	"style": "pickshelf-public"
+	"style": "bignall-rs-public"
 }

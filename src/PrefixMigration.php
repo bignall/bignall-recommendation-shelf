@@ -1,20 +1,20 @@
 <?php
 /**
- * Moves a site's data from Where to Buy, as PickShelf was called before 0.15.0 (prefix wtb_), to
- * PickShelf's names (prefix pickshelf_), as wordpress.org asks plugins to use prefixes of at
+ * Moves a site's data from Where to Buy, as Recommendation Shelf was called before 0.15.0 (prefix wtb_), to
+ * Recommendation Shelf's names (prefix bignall_rs_), as wordpress.org asks plugins to use prefixes of at
  * least four letters.
  *
- * Runs once per site, the first time PickShelf loads there, before WP Foundation starts (it keeps
+ * Runs once per site, the first time Recommendation Shelf loads there, before WP Foundation starts (it keeps
  * its own version in a prefixed option, so that has to move first or the site would look like a
  * new install). Each step only moves what's still under the old name, so a second run does
  * nothing and an interrupted run finishes on the next request.
  *
- *   options    wtb_settings → pickshelf_settings, wtb_stores → pickshelf_sources, and the rest,
+ *   options    wtb_settings → bignall_rs_settings, wtb_stores → bignall_rs_sources, and the rest,
  *              WP Foundation's included (not the Affiliate Tools add-on's wtb_ai*: it moves its own)
- *   meta       _wtb_links → _pickshelf_links, the social posts and to-do meta, and user meta
- *   content    post type wtb_item → pickshelf_item, taxonomy wtb_item_category →
- *              pickshelf_category, saved block templates, menu items, blocks saved in posts
- *              (where-to-buy/item → pickshelf/item)
+ *   meta       _wtb_links → _bignall_rs_links, the social posts and to-do meta, and user meta
+ *   content    post type wtb_item → bignall_rs_item, taxonomy wtb_item_category →
+ *              bignall_rs_category, saved block templates, menu items, blocks saved in posts
+ *              (where-to-buy/item → bignall-recommendation-shelf/item)
  *   scheduled  the daily to-do check, keeping its time
  *
  * The list page title stays as it was: without one set, the list page was called "Where to Buy",
@@ -23,16 +23,16 @@
  * Old names in queries (post_type wtb_item, the wtb_item_category taxonomy) keep working: see
  * oldQueryNames().
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class PrefixMigration {
 
-	private const LOCK = 'pickshelf_migrating';
+	private const LOCK = 'bignall_rs_migrating';
 
 	public const OLD_PLUGIN = 'where-to-buy/where-to-buy.php';
 
@@ -40,21 +40,21 @@ final class PrefixMigration {
 
 	public const OLD_TAXONOMY = 'wtb_item_category';
 
-	/** Options whose new name isn't simply pickshelf_ + the rest. */
+	/** Options whose new name isn't simply bignall_rs_ + the rest. */
 	private const OPTIONS = array(
-		'wtb_stores' => 'pickshelf_sources',
+		'wtb_stores' => 'bignall_rs_sources',
 	);
 
-	/** Old post meta keys. Each becomes _pickshelf_ + the rest. */
+	/** Old post meta keys. Each becomes _bignall_rs_ + the rest. */
 	private const POST_META = array( '_wtb_links', '_wtb_social_short', '_wtb_social_long', '_wtb_social_tags', '_wtb_social_status', '_wtb_todo_sent' );
 
-	private const CRON = array( 'wtb_todo_check' => 'pickshelf_todo_check' );
+	private const CRON = array( 'wtb_todo_check' => 'bignall_rs_todo_check' );
 
 	/** Saved block templates: old slug => new slug. */
 	private const TEMPLATES = array(
-		'single-wtb_item'               => 'single-pickshelf_item',
-		'archive-wtb_item'              => 'archive-pickshelf_item',
-		'taxonomy-wtb_item_category'    => 'taxonomy-pickshelf_category',
+		'single-wtb_item'               => 'single-bignall_rs_item',
+		'archive-wtb_item'              => 'archive-bignall_rs_item',
+		'taxonomy-wtb_item_category'    => 'taxonomy-bignall_rs_category',
 	);
 
 	/** Run if this site still has data under the old names. */
@@ -81,8 +81,8 @@ final class PrefixMigration {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- a one-time rename of the plugin's own data.
 
 		// Content first, while the old version option still marks the migration as unfinished.
-		$wpdb->update( $wpdb->posts, array( 'post_type' => 'pickshelf_item' ), array( 'post_type' => self::OLD_POST_TYPE ) );
-		$wpdb->update( $wpdb->term_taxonomy, array( 'taxonomy' => 'pickshelf_category' ), array( 'taxonomy' => self::OLD_TAXONOMY ) );
+		$wpdb->update( $wpdb->posts, array( 'post_type' => 'bignall_rs_item' ), array( 'post_type' => self::OLD_POST_TYPE ) );
+		$wpdb->update( $wpdb->term_taxonomy, array( 'taxonomy' => 'bignall_rs_category' ), array( 'taxonomy' => self::OLD_TAXONOMY ) );
 		foreach ( self::TEMPLATES as $old => $new ) {
 			foreach ( array( 'wp_template', 'wp_template_part' ) as $type ) {
 				$wpdb->update(
@@ -95,7 +95,7 @@ final class PrefixMigration {
 				);
 			}
 		}
-		foreach ( array( self::OLD_POST_TYPE => 'pickshelf_item', self::OLD_TAXONOMY => 'pickshelf_category' ) as $old => $new ) {
+		foreach ( array( self::OLD_POST_TYPE => 'bignall_rs_item', self::OLD_TAXONOMY => 'bignall_rs_category' ) as $old => $new ) {
 			$wpdb->update(
 				$wpdb->postmeta,
 				array( 'meta_value' => $new ),
@@ -108,7 +108,7 @@ final class PrefixMigration {
 		self::updateContent();
 
 		foreach ( self::POST_META as $old ) {
-			$wpdb->update( $wpdb->postmeta, array( 'meta_key' => '_pickshelf_' . substr( $old, 5 ) ), array( 'meta_key' => $old ) );
+			$wpdb->update( $wpdb->postmeta, array( 'meta_key' => '_bignall_rs_' . substr( $old, 5 ) ), array( 'meta_key' => $old ) );
 		}
 		// User meta, such as WP Foundation's "hide the support box" (not the add-on's wtb_ai*).
 		$keys = (array) $wpdb->get_col(
@@ -121,7 +121,7 @@ final class PrefixMigration {
 		);
 		foreach ( $keys as $old ) {
 			$old = (string) $old;
-			$new = str_starts_with( $old, '_' ) ? '_pickshelf_' . substr( $old, 5 ) : 'pickshelf_' . substr( $old, 4 );
+			$new = str_starts_with( $old, '_' ) ? '_bignall_rs_' . substr( $old, 5 ) : 'bignall_rs_' . substr( $old, 4 );
 			$wpdb->update( $wpdb->usermeta, array( 'meta_key' => $new ), array( 'meta_key' => $old ) );
 		}
 
@@ -161,7 +161,7 @@ final class PrefixMigration {
 		$names = array_diff( $names, array( self::OLD_TAXONOMY . '_children' ) );
 		foreach ( $names as $old ) {
 			$old = (string) $old;
-			self::renameOption( $old, self::OPTIONS[ $old ] ?? 'pickshelf_' . substr( $old, 4 ) );
+			self::renameOption( $old, self::OPTIONS[ $old ] ?? 'bignall_rs_' . substr( $old, 4 ) );
 		}
 		$wpdb->query(
 			$wpdb->prepare(
@@ -194,9 +194,9 @@ final class PrefixMigration {
 			if ( ! $post ) {
 				continue;
 			}
-			$content = str_replace( array( '<!-- wp:where-to-buy/', '<!-- /wp:where-to-buy/' ), array( '<!-- wp:pickshelf/', '<!-- /wp:pickshelf/' ), (string) $post->post_content );
+			$content = str_replace( array( '<!-- wp:where-to-buy/', '<!-- /wp:where-to-buy/' ), array( '<!-- wp:bignall-recommendation-shelf/', '<!-- /wp:bignall-recommendation-shelf/' ), (string) $post->post_content );
 			if ( in_array( $post->post_type, array( 'wp_template', 'wp_template_part', 'wp_block' ), true ) ) {
-				$content = str_replace( array( self::OLD_TAXONOMY, self::OLD_POST_TYPE ), array( 'pickshelf_category', 'pickshelf_item' ), $content );
+				$content = str_replace( array( self::OLD_TAXONOMY, self::OLD_POST_TYPE ), array( 'bignall_rs_category', 'bignall_rs_item' ), $content );
 			}
 			if ( $content !== $post->post_content ) {
 				$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => (int) $post->ID ) );
@@ -224,10 +224,10 @@ final class PrefixMigration {
 	}
 
 	/**
-	 * Turn Where to Buy off when PickShelf is active, since PickShelf replaces it, and say so on
+	 * Turn Where to Buy off when Recommendation Shelf is active, since Recommendation Shelf replaces it, and say so on
 	 * the Plugins screen.
 	 *
-	 * @param string $file PickShelf's main plugin file.
+	 * @param string $file Recommendation Shelf's main plugin file.
 	 */
 	public static function replaceOldPlugin( string $file ): void {
 		register_activation_hook( $file, array( self::class, 'deactivateOld' ) );
@@ -237,11 +237,11 @@ final class PrefixMigration {
 			'admin_notices',
 			static function (): void {
 				$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-				if ( ! $screen || 'plugins' !== $screen->id || ! get_transient( 'pickshelf_replaced_old' ) ) {
+				if ( ! $screen || 'plugins' !== $screen->id || ! get_transient( 'bignall_rs_replaced_old' ) ) {
 					return;
 				}
-				delete_transient( 'pickshelf_replaced_old' );
-				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'Where to Buy is now PickShelf. Your items, link sources and settings are in PickShelf, and Where to Buy has been deactivated. You can delete it.', 'pickshelf' ) . '</p></div>';
+				delete_transient( 'bignall_rs_replaced_old' );
+				echo '<div class="notice notice-info is-dismissible"><p>' . esc_html__( 'Where to Buy is now Bignall Recommendation Shelf. Your items, link sources and settings are in Recommendation Shelf, and Where to Buy has been deactivated. You can delete it.', 'bignall-recommendation-shelf' ) . '</p></div>';
 			}
 		);
 	}
@@ -254,7 +254,7 @@ final class PrefixMigration {
 			return;
 		}
 		deactivate_plugins( self::OLD_PLUGIN, true );
-		set_transient( 'pickshelf_replaced_old', 1, HOUR_IN_SECONDS );
+		set_transient( 'bignall_rs_replaced_old', 1, HOUR_IN_SECONDS );
 		// Anything the old plugin saved again in this request moves on the next one.
 		self::maybeRun();
 	}

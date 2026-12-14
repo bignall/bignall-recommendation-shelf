@@ -8,16 +8,16 @@
  *
  * Also gives the list page its title and introduction from settings.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Templates {
 
-	public const NAMESPACE = 'pickshelf';
+	public const NAMESPACE = 'bignall-recommendation-shelf';
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ), 20 );
@@ -34,16 +34,16 @@ final class Templates {
 		 *
 		 * @param bool $register Default true.
 		 */
-		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'pickshelf_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$register = apply_filters_deprecated( 'where_to_buy_block_templates', array( $register ), '0.15.0', 'pickshelf_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
-		if ( ! apply_filters( 'pickshelf_block_templates', $register ) ) {
+		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'bignall_rs_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$register = apply_filters_deprecated( 'where_to_buy_block_templates', array( $register ), '0.15.0', 'bignall_rs_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		if ( ! apply_filters( 'bignall_rs_block_templates', $register ) ) {
 			return;
 		}
 		register_block_template(
 			self::NAMESPACE . '//single-' . Items::POST_TYPE,
 			array(
-				'title'       => __( 'PickShelf item', 'pickshelf' ),
-				'description' => __( 'An item’s own page: photo, title, short description, store buttons and notes.', 'pickshelf' ),
+				'title'       => __( 'Recommendation Shelf item', 'bignall-recommendation-shelf' ),
+				'description' => __( 'An item’s own page: photo, title, short description, store buttons and notes.', 'bignall-recommendation-shelf' ),
 				'content'     => self::single(),
 				'post_types'  => array( Items::POST_TYPE ),
 			)
@@ -51,8 +51,8 @@ final class Templates {
 		register_block_template(
 			self::NAMESPACE . '//archive-' . Items::POST_TYPE,
 			array(
-				'title'       => __( 'PickShelf list', 'pickshelf' ),
-				'description' => __( 'The list of items, also used for item categories.', 'pickshelf' ),
+				'title'       => __( 'Recommendation Shelf list', 'bignall-recommendation-shelf' ),
+				'description' => __( 'The list of items, also used for item categories.', 'bignall-recommendation-shelf' ),
 				'content'     => self::archive(),
 			)
 		);
@@ -71,14 +71,14 @@ final class Templates {
 
 <!-- wp:column {"width":"60%"} -->
 <div class="wp-block-column" style="flex-basis:60%"><!-- wp:shortcode -->
-[pickshelf_back]
+[bignall_rs_back]
 <!-- /wp:shortcode -->
 
 <!-- wp:post-title {"level":1} /-->
 
 <!-- wp:post-excerpt {"className":"wtb-template__excerpt"} /-->
 
-<!-- wp:pickshelf/buttons /--></div>
+<!-- wp:bignall-recommendation-shelf/buttons /--></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns -->
 
@@ -91,7 +91,7 @@ HTML;
 
 	/** Block markup for the list page and item categories. */
 	public static function archive(): string {
-		$none = esc_html__( 'Nothing here yet.', 'pickshelf' );
+		$none = esc_html__( 'Nothing here yet.', 'bignall-recommendation-shelf' );
 		$html = <<<'HTML'
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
@@ -101,18 +101,18 @@ HTML;
 <!-- wp:term-description /-->
 
 <!-- wp:shortcode -->
-[pickshelf_intro]
+[bignall_rs_intro]
 <!-- /wp:shortcode -->
 
 <!-- wp:shortcode -->
-[pickshelf_disclosure]
+[bignall_rs_disclosure]
 <!-- /wp:shortcode -->
 
 <!-- wp:shortcode -->
-[pickshelf_categories]
+[bignall_rs_categories]
 <!-- /wp:shortcode -->
 
-<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"pickshelf_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"wtb-template__list"} -->
+<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"bignall_rs_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"wtb-template__list"} -->
 <div class="wp-block-query alignwide wtb-template__list"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","scale":"contain","className":"wtb-template__photo"} /-->
 
@@ -120,7 +120,7 @@ HTML;
 
 <!-- wp:post-excerpt /-->
 
-<!-- wp:pickshelf/buttons {"showHeading":false,"showNotes":false} /-->
+<!-- wp:bignall-recommendation-shelf/buttons {"showHeading":false,"showNotes":false} /-->
 <!-- /wp:post-template -->
 
 <!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->

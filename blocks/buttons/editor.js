@@ -9,7 +9,7 @@
 	var PanelBody = wp.components.PanelBody;
 	var ToggleControl = wp.components.ToggleControl;
 
-	wp.blocks.registerBlockType( 'pickshelf/buttons', {
+	wp.blocks.registerBlockType( 'bignall-recommendation-shelf/buttons', {
 		edit: function ( props ) {
 			var a = props.attributes;
 			return el(
@@ -20,28 +20,28 @@
 					null,
 					el(
 						PanelBody,
-						{ title: __( 'Show', 'pickshelf' ) },
+						{ title: __( 'Show', 'bignall-recommendation-shelf' ) },
 						el( ToggleControl, {
-							label: __( 'Heading', 'pickshelf' ),
+							label: __( 'Heading', 'bignall-recommendation-shelf' ),
 							checked: a.showHeading,
 							onChange: function ( v ) { props.setAttributes( { showHeading: v } ); },
 						} ),
 						el( ToggleControl, {
-							label: __( 'Disclosure notes', 'pickshelf' ),
-							help: __( 'Turn off in lists that show the disclosure once at the top.', 'pickshelf' ),
+							label: __( 'Disclosure notes', 'bignall-recommendation-shelf' ),
+							help: __( 'Turn off in lists that show the disclosure once at the top.', 'bignall-recommendation-shelf' ),
 							checked: a.showNotes,
 							onChange: function ( v ) { props.setAttributes( { showNotes: v } ); },
 						} )
 					)
 				),
-				a.showHeading ? el( 'p', { className: 'wtb-box__heading' }, __( 'Where to buy', 'pickshelf' ) ) : null,
+				a.showHeading ? el( 'p', { className: 'wtb-box__heading' }, __( 'Where to buy', 'bignall-recommendation-shelf' ) ) : null,
 				el(
 					'ul',
 					{ className: 'wtb-box__stores' },
-					el( 'li', null, el( 'span', { className: 'wtb-store' }, __( 'Store', 'pickshelf' ) ) ),
-					el( 'li', null, el( 'span', { className: 'wtb-store' }, __( 'Store', 'pickshelf' ) ) )
+					el( 'li', null, el( 'span', { className: 'wtb-store' }, __( 'Store', 'bignall-recommendation-shelf' ) ) ),
+					el( 'li', null, el( 'span', { className: 'wtb-store' }, __( 'Store', 'bignall-recommendation-shelf' ) ) )
 				),
-				a.showNotes ? el( 'p', { className: 'wtb-box__note' }, __( 'Disclosure notes', 'pickshelf' ) ) : null
+				a.showNotes ? el( 'p', { className: 'wtb-box__note' }, __( 'Disclosure notes', 'bignall-recommendation-shelf' ) ) : null
 			);
 		},
 		save: function () {

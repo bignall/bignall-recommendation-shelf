@@ -1,6 +1,6 @@
 <?php
 /**
- * Move PickShelf to another site, or keep a backup: export everything to one file, and import
+ * Move Recommendation Shelf to another site, or keep a backup: export everything to one file, and import
  * that file on the other site.
  *
  * The file holds the stores (with their affiliate tags, disclosures and button images), the
@@ -13,16 +13,16 @@
  * links (Offer Link Cloaker) are matched by their /go/ name on the new site, or replaced by
  * the address they lead to.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Transfer {
 
-	public const FORMAT = 'where-to-buy-export'; // The file format's id, kept from before PickShelf so older exports still import.
+	public const FORMAT = 'where-to-buy-export'; // The file format's id, kept from before Recommendation Shelf so older exports still import.
 	public const VERSION = 1;
 
 	/** Images larger than this aren't embedded (they're listed as skipped instead). */
@@ -147,7 +147,7 @@ final class Transfer {
 		$size = (int) filesize( $path );
 		if ( $size > self::MAX_IMAGE_BYTES ) {
 			/* translators: %s: file name. */
-			self::$warnings[] = sprintf( __( '%s is over 8 MB, so it was left out. Add it again on the new site.', 'pickshelf' ), wp_basename( $path ) );
+			self::$warnings[] = sprintf( __( '%s is over 8 MB, so it was left out. Add it again on the new site.', 'bignall-recommendation-shelf' ), wp_basename( $path ) );
 			return '';
 		}
 		$type = wp_check_filetype( $path );
@@ -202,11 +202,11 @@ final class Transfer {
 			'error'      => '',
 		);
 		if ( self::FORMAT !== ( $data['format'] ?? '' ) || (int) ( $data['version'] ?? 0 ) < 1 ) {
-			$report['error'] = __( 'That isn\'t a PickShelf export file.', 'pickshelf' );
+			$report['error'] = __( 'That isn\'t a Recommendation Shelf export file.', 'bignall-recommendation-shelf' );
 			return $report;
 		}
 		if ( (int) $data['version'] > self::VERSION ) {
-			$report['error'] = __( 'That file was made by a newer version of PickShelf. Update the plugin on this site first.', 'pickshelf' );
+			$report['error'] = __( 'That file was made by a newer version of Recommendation Shelf. Update the plugin on this site first.', 'bignall-recommendation-shelf' );
 			return $report;
 		}
 		if ( function_exists( 'set_time_limit' ) ) {
@@ -214,7 +214,7 @@ final class Transfer {
 		}
 		// Import runs from admin-post.php, where WordPress has already loaded media_handle_sideload().
 		if ( ! function_exists( 'media_handle_sideload' ) ) {
-			$report['error'] = __( 'Importing only works from the Transfer page in the dashboard.', 'pickshelf' );
+			$report['error'] = __( 'Importing only works from the Transfer page in the dashboard.', 'bignall-recommendation-shelf' );
 			return $report;
 		}
 
@@ -233,7 +233,7 @@ final class Transfer {
 				++$report['images'];
 			} else {
 				/* translators: %s: file name. */
-				$report['warnings'][] = sprintf( __( 'Couldn\'t add the image %s.', 'pickshelf' ), (string) ( $media[ $key ]['name'] ?? $key ) );
+				$report['warnings'][] = sprintf( __( 'Couldn\'t add the image %s.', 'bignall-recommendation-shelf' ), (string) ( $media[ $key ]['name'] ?? $key ) );
 			}
 			return $id;
 		};
@@ -245,7 +245,7 @@ final class Transfer {
 			update_option( Settings::OPTION, Settings::sanitize( $new ) );
 			if ( '' !== (string) ( $data['disclosure_page'] ?? '' ) && ! Settings::get( 'disclosure_page' ) ) {
 				/* translators: %s: page title. */
-				$report['warnings'][] = sprintf( __( 'Choose the disclosure page again under General Settings (it was "%s" on the old site).', 'pickshelf' ), (string) $data['disclosure_page'] );
+				$report['warnings'][] = sprintf( __( 'Choose the disclosure page again under General Settings (it was "%s" on the old site).', 'bignall-recommendation-shelf' ), (string) $data['disclosure_page'] );
 			}
 		}
 
@@ -350,7 +350,7 @@ final class Transfer {
 			);
 			if ( is_wp_error( $id ) ) {
 				/* translators: 1: item title, 2: error. */
-				$report['warnings'][] = sprintf( __( 'Couldn\'t add "%1$s": %2$s', 'pickshelf' ), (string) $row['title'], $id->get_error_message() );
+				$report['warnings'][] = sprintf( __( 'Couldn\'t add "%1$s": %2$s', 'bignall-recommendation-shelf' ), (string) $row['title'], $id->get_error_message() );
 				continue;
 			}
 			// The description, with its images added here first.
@@ -392,7 +392,7 @@ final class Transfer {
 					} elseif ( '' === $entry['url'] && '' !== (string) $link['cloaked']['target'] ) {
 						$entry['url'] = esc_url_raw( (string) $link['cloaked']['target'] );
 						/* translators: 1: cloaked link name, 2: item title. */
-						$report['warnings'][] = sprintf( __( 'No cloaked link /%1$s/ here, so "%2$s" links straight to the store instead.', 'pickshelf' ), (string) $link['cloaked']['slug'], (string) $row['title'] );
+						$report['warnings'][] = sprintf( __( 'No cloaked link /%1$s/ here, so "%2$s" links straight to the store instead.', 'bignall-recommendation-shelf' ), (string) $link['cloaked']['slug'], (string) $row['title'] );
 					}
 				}
 				$links[ $store ] = $entry;

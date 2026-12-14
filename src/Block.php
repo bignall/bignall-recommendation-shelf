@@ -1,20 +1,20 @@
 <?php
 /**
  * Blocks, both rendered on the server:
- *   pickshelf/item     a chosen item as a card or buy box
- *   pickshelf/buttons  the buy box for the current item (templates and Query Loops)
+ *   bignall-recommendation-shelf/item     a chosen item as a card or buy box
+ *   bignall-recommendation-shelf/buttons  the buy box for the current item (templates and Query Loops)
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Block {
 
-	public const NAME    = 'pickshelf/item';
-	public const BUTTONS = 'pickshelf/buttons';
+	public const NAME    = 'bignall-recommendation-shelf/item';
+	public const BUTTONS = 'bignall-recommendation-shelf/buttons';
 
 	public static function init(): void {
 		add_action( 'init', array( self::class, 'register' ) );
@@ -31,7 +31,7 @@ final class Block {
 			array( 'render_callback' => array( self::class, 'renderButtons' ) )
 		);
 
-		// The names from before PickShelf, for blocks saved somewhere the update couldn't reach
+		// The names from before Recommendation Shelf, for blocks saved somewhere the update couldn't reach
 		// (such as a theme's own template files). They render as before; they can't be inserted.
 		register_block_type(
 			'where-to-buy/item',

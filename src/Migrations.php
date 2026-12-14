@@ -2,12 +2,12 @@
 /**
  * Versioned upgrades, run by WP Foundation when the plugin version goes up.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Migrations {
 
@@ -26,7 +26,7 @@ final class Migrations {
 	}
 
 	/**
-	 * 0.2.0: "Picks" became "PickShelf" items. Move posts and categories to the new
+	 * 0.2.0: "Picks" became "Recommendation Shelf" items. Move posts and categories to the new
 	 * post type and taxonomy, and update Pick blocks saved in post content.
 	 */
 	public static function renamePicksToItems(): void {
@@ -35,7 +35,7 @@ final class Migrations {
 		$wpdb->update( $wpdb->posts, array( 'post_type' => Items::POST_TYPE ), array( 'post_type' => 'wtb_pick' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$wpdb->update( $wpdb->term_taxonomy, array( 'taxonomy' => Items::TAXONOMY ), array( 'taxonomy' => 'wtb_pick_category' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 
-		// <!-- wp:where-to-buy/pick {"pickId":12} /--> becomes <!-- wp:pickshelf/item {"itemId":12} /-->.
+		// <!-- wp:where-to-buy/pick {"pickId":12} /--> becomes <!-- wp:bignall-recommendation-shelf/item {"itemId":12} /-->.
 		$ids = $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE '%wp:where-to-buy/pick%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		foreach ( $ids as $id ) {
 			$post = get_post( (int) $id );
@@ -44,7 +44,7 @@ final class Migrations {
 			}
 			$content = preg_replace_callback(
 				'#<!-- wp:where-to-buy/pick(\s+\{[^}]*\})?\s*/-->#',
-				static fn ( array $m ): string => '<!-- wp:pickshelf/item' . str_replace( '"pickId"', '"itemId"', $m[1] ?? '' ) . ' /-->',
+				static fn ( array $m ): string => '<!-- wp:bignall-recommendation-shelf/item' . str_replace( '"pickId"', '"itemId"', $m[1] ?? '' ) . ' /-->',
 				$post->post_content
 			);
 			if ( is_string( $content ) && $content !== $post->post_content ) {

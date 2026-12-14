@@ -2,21 +2,21 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
-use PickShelf\Admin\SettingsPage;
-use PickShelf\Vendor\Bignall\WPFoundation\Plugin;
-use PickShelf\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
-use PickShelf\Vendor\Bignall\WPFoundation\Support\Support;
+use BignallRS\Admin\SettingsPage;
+use BignallRS\Vendor\Bignall\WPFoundation\Plugin;
+use BignallRS\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
+use BignallRS\Vendor\Bignall\WPFoundation\Support\Support;
 
 final class Bootstrap {
 
-	public const PREFIX = 'pickshelf';
+	public const PREFIX = 'bignall_rs';
 
 	public const SUPPORT_URL = 'https://rbcreativesolutions.net/support/';
 
@@ -35,9 +35,9 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'pickshelf' ),
-					__( 'Early access to new versions', 'pickshelf' ),
-					__( 'Setup tips for PickShelf', 'pickshelf' ),
+					__( 'Priority email support', 'bignall-recommendation-shelf' ),
+					__( 'Early access to new versions', 'bignall-recommendation-shelf' ),
+					__( 'Setup tips for Recommendation Shelf', 'bignall-recommendation-shelf' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true

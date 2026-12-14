@@ -3,12 +3,12 @@
  * Front-end output: the buy box (store buttons + disclosure) and the item card used when a
  * item is placed in a post or listed.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Render {
 
@@ -22,14 +22,14 @@ final class Render {
 	}
 
 	public static function registerStyle(): void {
-		if ( ! wp_style_is( 'pickshelf-public', 'registered' ) ) {
-			wp_register_style( 'pickshelf-public', App::url( 'assets/public.css' ), array(), App::version() );
+		if ( ! wp_style_is( 'bignall-rs-public', 'registered' ) ) {
+			wp_register_style( 'bignall-rs-public', App::url( 'assets/public.css' ), array(), App::version() );
 		}
 	}
 
 	private static function useStyle(): void {
 		self::registerStyle();
-		wp_enqueue_style( 'pickshelf-public' );
+		wp_enqueue_style( 'bignall-rs-public' );
 	}
 
 	/** Image URL for a store button: its own image, else the default image, else ''. */
@@ -71,18 +71,18 @@ final class Render {
 			$name  = (string) $store['name'];
 			$own   = (int) $store['image_id'] > 0;
 			$img   = self::storeImageUrl( $store );
-			$label = sprintf( /* translators: %s: store name */ __( 'Buy at %s', 'pickshelf' ), $name );
-			$tab   = $new_tab ? '<span class="wtb-sr">' . esc_html__( '(opens in a new tab)', 'pickshelf' ) . '</span>' : '';
+			$label = sprintf( /* translators: %s: store name */ __( 'Buy at %s', 'bignall-recommendation-shelf' ), $name );
+			$tab   = $new_tab ? '<span class="wtb-sr">' . esc_html__( '(opens in a new tab)', 'bignall-recommendation-shelf' ) . '</span>' : '';
 
 			if ( '' !== $img && $own ) {
 				$kind  = 'image';
 				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="' . esc_attr( $label ) . '" loading="lazy" decoding="async" />' . $tab;
 			} elseif ( '' !== $img ) {
 				$kind  = 'default';
-				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="" loading="lazy" decoding="async" /><span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'pickshelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
+				$inner = '<img class="wtb-store__img" src="' . esc_url( $img ) . '" alt="" loading="lazy" decoding="async" /><span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'bignall-recommendation-shelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
 			} else {
 				$kind  = 'text';
-				$inner = '<span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'pickshelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
+				$inner = '<span class="wtb-store__name"><span class="wtb-sr">' . esc_html__( 'Buy at', 'bignall-recommendation-shelf' ) . ' </span>' . esc_html( $name ) . '</span>' . $tab;
 			}
 
 			// Affiliate links are marked sponsored, as Google asks; other links are ordinary links.
@@ -133,9 +133,9 @@ final class Render {
 		 * @param string $html    Markup.
 		 * @param int    $item_id Item ID.
 		 */
-		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'pickshelf_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_box_html', array( $html, $item_id ), '0.15.0', 'pickshelf_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
-		return (string) apply_filters( 'pickshelf_box_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'bignall_rs_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_box_html', array( $html, $item_id ), '0.15.0', 'bignall_rs_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		return (string) apply_filters( 'bignall_rs_box_html', $html, $item_id );
 	}
 
 	/**
@@ -171,9 +171,9 @@ final class Render {
 		}
 		$html .= $box . '</div></article>';
 
-		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'pickshelf_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_card_html', array( $html, $item_id ), '0.15.0', 'pickshelf_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
-		return (string) apply_filters( 'pickshelf_card_html', $html, $item_id );
+		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'bignall_rs_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_card_html', array( $html, $item_id ), '0.15.0', 'bignall_rs_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		return (string) apply_filters( 'bignall_rs_card_html', $html, $item_id );
 	}
 
 	/** List page title: the setting, else the post type's name. */
@@ -183,7 +183,7 @@ final class Render {
 			return $title;
 		}
 		$type = get_post_type_object( Items::POST_TYPE );
-		return $type ? (string) $type->labels->name : __( 'Picks', 'pickshelf' );
+		return $type ? (string) $type->labels->name : __( 'Picks', 'bignall-recommendation-shelf' );
 	}
 
 	/** List page introduction as paragraphs, or ''. Not shown on category pages, which have their own description. */
@@ -205,7 +205,7 @@ final class Render {
 			$parts[] = esc_html( $main );
 		}
 		if ( '' !== $link ) {
-			$parts[] = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Read the disclosure', 'pickshelf' ) . '</a>.';
+			$parts[] = '<a href="' . esc_url( $link ) . '">' . esc_html__( 'Read the disclosure', 'bignall-recommendation-shelf' ) . '</a>.';
 		}
 		$seen = array();
 		foreach ( Stores::enabled() as $store ) {
@@ -226,9 +226,9 @@ final class Render {
 		 *
 		 * @param string $html Markup.
 		 */
-		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'pickshelf_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_disclosure_html', array( $html ), '0.15.0', 'pickshelf_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
-		return (string) apply_filters( 'pickshelf_disclosure_html', $html );
+		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'bignall_rs_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$html = apply_filters_deprecated( 'where_to_buy_disclosure_html', array( $html ), '0.15.0', 'bignall_rs_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		return (string) apply_filters( 'bignall_rs_disclosure_html', $html );
 	}
 
 	/**
@@ -251,14 +251,14 @@ final class Render {
 		$current = is_tax( Items::TAXONOMY ) ? (int) get_queried_object_id() : 0;
 		$link    = static fn ( string $url, string $label, bool $on ): string => '<li><a class="wtb-category" href="' . esc_url( $url ) . '"' . ( $on ? ' aria-current="page"' : '' ) . '>' . esc_html( $label ) . '</a></li>';
 
-		$html = $link( $list, '' !== $all_label ? $all_label : __( 'All', 'pickshelf' ), 0 === $current && is_post_type_archive( Items::POST_TYPE ) );
+		$html = $link( $list, '' !== $all_label ? $all_label : __( 'All', 'bignall-recommendation-shelf' ), 0 === $current && is_post_type_archive( Items::POST_TYPE ) );
 		foreach ( $terms as $term ) {
 			$url = get_term_link( $term );
 			if ( is_string( $url ) ) {
 				$html .= $link( $url, $term->name, $current === (int) $term->term_id );
 			}
 		}
-		return '<nav class="wtb-categories" aria-label="' . esc_attr__( 'Categories', 'pickshelf' ) . '"><ul class="wtb-categories__list">' . $html . '</ul></nav>';
+		return '<nav class="wtb-categories" aria-label="' . esc_attr__( 'Categories', 'bignall-recommendation-shelf' ) . '"><ul class="wtb-categories__list">' . $html . '</ul></nav>';
 	}
 
 	/** A link back to the list page. */

@@ -2,7 +2,7 @@
 ( function ( $ ) {
 	'use strict';
 
-	var l10n = window.pickshelfSettings || {};
+	var l10n = window.bignallRsSettings || {};
 	var $rows = $( '.wtb-stores__rows' );
 	var next = Date.now();
 

@@ -2,17 +2,17 @@
 /**
  * Display settings, stored in one option. Stores live in their own option (see Stores).
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf;
+namespace BignallRS;
 
 final class Settings {
 
-	public const OPTION       = 'pickshelf_settings';
-	public const GROUP        = 'pickshelf-settings';
+	public const OPTION       = 'bignall_rs_settings';
+	public const GROUP        = 'bignall-rs-settings';
 	public const DEFAULT_SLUG = 'picks';
 
 	/**
@@ -95,10 +95,10 @@ final class Settings {
 		if ( $out['slug'] !== self::get( 'slug' ) && get_page_by_path( $out['slug'] ) ) {
 			add_settings_error(
 				self::OPTION,
-				'pickshelf_slug_clash',
+				'bignall_rs_slug_clash',
 				sprintf(
 					/* translators: %s: URL slug */
-					__( 'A page already uses /%s/. The PickShelf list page will take over that address, so consider a different slug.', 'pickshelf' ),
+					__( 'A page already uses /%s/. The Recommendation Shelf list page will take over that address, so consider a different slug.', 'bignall-recommendation-shelf' ),
 					$out['slug']
 				),
 				'warning'

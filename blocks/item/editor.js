@@ -15,7 +15,7 @@
 
 	function ItemSelect( props ) {
 		var items = useSelect( function ( select ) {
-			return select( 'core' ).getEntityRecords( 'postType', 'pickshelf_item', {
+			return select( 'core' ).getEntityRecords( 'postType', 'bignall_rs_item', {
 				per_page: 100,
 				status: 'publish',
 				orderby: 'title',
@@ -27,13 +27,13 @@
 		if ( ! items ) {
 			return el( Spinner );
 		}
-		var options = [ { value: 0, label: __( '— Choose an item —', 'pickshelf' ) } ].concat(
+		var options = [ { value: 0, label: __( '— Choose an item —', 'bignall-recommendation-shelf' ) } ].concat(
 			items.map( function ( p ) {
 				return { value: p.id, label: ( p.title && p.title.rendered ) || '#' + p.id };
 			} )
 		);
 		return el( SelectControl, {
-			label: __( 'PickShelf', 'pickshelf' ),
+			label: __( 'Recommendation Shelf', 'bignall-recommendation-shelf' ),
 			value: props.value,
 			options: options,
 			onChange: function ( v ) {
@@ -43,7 +43,7 @@
 		} );
 	}
 
-	wp.blocks.registerBlockType( 'pickshelf/item', {
+	wp.blocks.registerBlockType( 'bignall-recommendation-shelf/item', {
 		edit: function ( props ) {
 			var a = props.attributes;
 			var set = props.setAttributes;
@@ -54,14 +54,14 @@
 				null,
 				el(
 					PanelBody,
-					{ title: __( 'PickShelf', 'pickshelf' ) },
+					{ title: __( 'Recommendation Shelf', 'bignall-recommendation-shelf' ) },
 					el( ItemSelect, { value: a.itemId, onChange: function ( v ) { set( { itemId: v } ); } } ),
 					el( SelectControl, {
-						label: __( 'Show', 'pickshelf' ),
+						label: __( 'Show', 'bignall-recommendation-shelf' ),
 						value: a.show,
 						options: [
-							{ value: 'card', label: __( 'Photo, description and buttons', 'pickshelf' ) },
-							{ value: 'buttons', label: __( 'Just the buttons', 'pickshelf' ) },
+							{ value: 'card', label: __( 'Photo, description and buttons', 'bignall-recommendation-shelf' ) },
+							{ value: 'buttons', label: __( 'Just the buttons', 'bignall-recommendation-shelf' ) },
 						],
 						onChange: function ( v ) { set( { show: v } ); },
 						__nextHasNoMarginBottom: true,
@@ -71,19 +71,19 @@
 
 			var body = a.itemId
 				? el( ServerSideRender, {
-					block: 'pickshelf/item',
+					block: 'bignall-recommendation-shelf/item',
 					attributes: a,
 					EmptyResponsePlaceholder: function () {
 						return el( Placeholder, {
 							icon: 'cart',
-							label: __( 'PickShelf', 'pickshelf' ),
-							instructions: __( 'Nothing to show yet: the item isn’t published, or none of its stores has a valid link.', 'pickshelf' ),
+							label: __( 'Recommendation Shelf', 'bignall-recommendation-shelf' ),
+							instructions: __( 'Nothing to show yet: the item isn’t published, or none of its stores has a valid link.', 'bignall-recommendation-shelf' ),
 						} );
 					},
 				} )
 				: el(
 					Placeholder,
-					{ icon: 'cart', label: __( 'PickShelf', 'pickshelf' ), instructions: __( 'Choose which item to show.', 'pickshelf' ) },
+					{ icon: 'cart', label: __( 'Recommendation Shelf', 'bignall-recommendation-shelf' ), instructions: __( 'Choose which item to show.', 'bignall-recommendation-shelf' ) },
 					el( ItemSelect, { value: a.itemId, onChange: function ( v ) { set( { itemId: v } ); } } )
 				);
 

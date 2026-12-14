@@ -2,15 +2,15 @@
 /**
  * The known-store catalog and the defaults drawn from it.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf\Tests;
+namespace BignallRS\Tests;
 
 use PHPUnit\Framework\TestCase;
-use PickShelf\Stores;
+use BignallRS\Stores;
 
 final class StoresCatalogTest extends TestCase {
 

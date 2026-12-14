@@ -4,14 +4,14 @@
  * short Add-ons box at the bottom of General Settings. Each one disappears once that add-on is
  * active. Nothing else in the plugin mentions them.
  *
- * @package PickShelf
+ * @package Recommendation Shelf
  */
 
 declare(strict_types=1);
 
-namespace PickShelf\Admin;
+namespace BignallRS\Admin;
 
-use PickShelf\Vendor\Bignall\WPFoundation\Plugin;
+use BignallRS\Vendor\Bignall\WPFoundation\Plugin;
 
 final class AddOns {
 
@@ -29,17 +29,17 @@ final class AddOns {
 	 */
 	public static function all(): array {
 		return array(
-			'pickshelf-affiliate-tools/pickshelf-affiliate-tools.php' => array(
-				'name'  => __( 'PickShelf Affiliate Tools', 'pickshelf' ),
-				'link'  => __( 'Affiliate Tools add-on', 'pickshelf' ),
-				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'pickshelf' ),
-				'url'   => 'https://rbcreativesolutions.net/pickshelf-affiliate-tools/',
+			'bignall-recommendation-shelf-affiliate-tools/bignall-recommendation-shelf-affiliate-tools.php' => array(
+				'name'  => __( 'Recommendation Shelf Affiliate Tools', 'bignall-recommendation-shelf' ),
+				'link'  => __( 'Affiliate Tools add-on', 'bignall-recommendation-shelf' ),
+				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'bignall-recommendation-shelf' ),
+				'url'   => 'https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/',
 			),
-			'pickshelf-templates/pickshelf-templates.php' => array(
-				'name'  => __( 'PickShelf Templates', 'pickshelf' ),
-				'link'  => __( 'Templates', 'pickshelf' ),
-				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'pickshelf' ),
-				'url'   => 'https://rbcreativesolutions.net/pickshelf-templates/',
+			'bignall-recommendation-shelf-templates/bignall-recommendation-shelf-templates.php' => array(
+				'name'  => __( 'Recommendation Shelf Templates', 'bignall-recommendation-shelf' ),
+				'link'  => __( 'Templates', 'bignall-recommendation-shelf' ),
+				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'bignall-recommendation-shelf' ),
+				'url'   => 'https://rbcreativesolutions.net/bignall-recommendation-shelf-templates/',
 			),
 		);
 	}
@@ -86,7 +86,7 @@ final class AddOns {
 					<li>
 						<strong><?php echo esc_html( $addon['name'] ); ?></strong>:
 						<?php echo esc_html( $addon['about'] ); ?>
-						<?php echo self::link( $addon['url'], __( 'Learn more', 'pickshelf' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in link(). ?>
+						<?php echo self::link( $addon['url'], __( 'Learn more', 'bignall-recommendation-shelf' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in link(). ?>
 					</li>
 				<?php endforeach; ?>
 			</ul>
@@ -99,7 +99,7 @@ final class AddOns {
 			'<a href="%1$s" target="_blank" rel="noopener">%2$s<span class="screen-reader-text"> %3$s</span></a>',
 			esc_url( $url ),
 			esc_html( $text ),
-			esc_html__( '(opens in a new tab)', 'pickshelf' )
+			esc_html__( '(opens in a new tab)', 'bignall-recommendation-shelf' )
 		);
 	}
 }

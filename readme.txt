@@ -1,9 +1,9 @@
-=== PickShelf ===
+=== Bignall Recommendation Shelf ===
 Contributors: bignall
-Donate link: https://rbcreativesolutions.net/support/?plugin=pickshelf
+Donate link: https://rbcreativesolutions.net/support/?plugin=bignall-recommendation-shelf
 Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.15.0
 License: GPLv2 or later
@@ -13,12 +13,12 @@ A shelf of the things you recommend: each with a photo, a short description and 
 
 == Description ==
 
-Website and guide: https://bignall.github.io/pickshelf/
+Website and guide: https://bignall.github.io/bignall-recommendation-shelf/
 
-PickShelf keeps your recommendations in one place: the books, gear and tools you'd point a friend to. Each pick has its own page, they're listed together on a list page, and you can place any of them in a post.
+Bignall Recommendation Shelf keeps your recommendations in one place: the books, gear and tools you'd point a friend to. Each pick has its own page, they're listed together on a list page, and you can place any of them in a post.
 
-* A PickShelf menu with its own items at /picks/your-item/, a list page at /picks/ and categories at /picks/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
-* Link sources are set up once in PickShelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
+* A Recommendation Shelf menu with its own items at /picks/your-item/, a list page at /picks/ and categories at /picks/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
+* Link sources are set up once in Recommendation Shelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
 * On each item, choose Add a link, pick where it goes, and paste the link. Drag the links into the order they should show. A link only shows when it's a full web address on one of its source's domains, and the editor says which links show and why the others don't.
 * The item editor is in tabs: Links, Short description and Social posts, with add-ons adding their own.
 * Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
@@ -28,14 +28,14 @@ PickShelf keeps your recommendations in one place: the books, gear and tools you
 * Password-protected items keep their links hidden until the password is entered.
 * Move or back up: export everything to one file and import it on another site.
 
-PickShelf was called Where to Buy before version 0.15.0. Updating moves everything over: see the changelog.
+Bignall Recommendation Shelf was called Where to Buy before version 0.15.0. Updating moves everything over: see the changelog.
 
 == Installation ==
 
 1. Install from Plugins → Add New, or upload the zip.
-2. PickShelf → Link Sources: check the sources, mark the affiliate ones and add your affiliate tags (for example Amazon's tag).
-3. PickShelf → Add Item: add a photo, a short description, and a link for each place that has it.
-4. Put the item on a page with the "PickShelf item" block or a shortcode, or link to its own page.
+2. Recommendation Shelf → Link Sources: check the sources, mark the affiliate ones and add your affiliate tags (for example Amazon's tag).
+3. Recommendation Shelf → Add Item: add a photo, a short description, and a link for each place that has it.
+4. Put the item on a page with the "Recommendation Shelf item" block or a shortcode, or link to its own page.
 
 == Frequently Asked Questions ==
 
@@ -43,40 +43,40 @@ PickShelf was called Where to Buy before version 0.15.0. Updating moves everythi
 
 No. A link source can be any site. Only sources marked as affiliate links get the sponsored marking, your tag and the disclosure note.
 
-= I used Where to Buy. What happens when I install PickShelf? =
+= I used Where to Buy. What happens when I install Bignall Recommendation Shelf? =
 
-PickShelf moves your items, categories, link sources, settings and saved templates to its own names, keeps your item addresses, and turns Where to Buy off. The old shortcodes, blocks and hooks keep working.
+Recommendation Shelf moves your items, categories, link sources, settings and saved templates to its own names, keeps your item addresses, and turns Where to Buy off. The old shortcodes, blocks and hooks keep working.
 
 == Add-ons ==
 
-Two free add-ons from RB Creative Solutions. PickShelf is complete without them.
+Two free add-ons from RB Creative Solutions. Recommendation Shelf is complete without them.
 
-* [PickShelf Affiliate Tools](https://rbcreativesolutions.net/pickshelf-affiliate-tools/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks links from the item screen, counts clicks for each item and link, and emails you when a link stops paying. Needs Offer Link Cloaker.
-* [PickShelf Templates](https://rbcreativesolutions.net/pickshelf-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
+* [Bignall Recommendation Shelf Affiliate Tools](https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks links from the item screen, counts clicks for each item and link, and emails you when a link stops paying. Needs Offer Link Cloaker.
+* [Bignall Recommendation Shelf Templates](https://rbcreativesolutions.net/bignall-recommendation-shelf-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
 
 == Placing items ==
 
 On an item's own page the buy box is added after the content (turn this off in settings if your template places it).
 
-Blocks: "PickShelf item" (choose an item; show the full card or just the buttons) and "PickShelf: Buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
+Blocks: "Recommendation Shelf item" (choose an item; show the full card or just the buttons) and "Recommendation Shelf: Buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
 
-Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `pickshelf_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
+Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `bignall_rs_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
 
 Shortcodes:
 
-    [pickshelf id="12"]                                        card: photo, title, description, buttons
-    [pickshelf slug="everyday-harness" show="buttons"]         just the buy box
-    [pickshelf_buttons]                                        buy box for the current item (for templates)
-    [pickshelf_buttons heading="" notes="0"]                   just the buttons, no heading or notes
-    [pickshelf_list category="service-dog-gear" count="6"]    grid of cards; orderby, order, buttons="0"
-    [pickshelf_intro]                                          list page introduction (not on category pages)
-    [pickshelf_disclosure]                                     list page disclosure, link and source disclosures
-    [pickshelf_back label="← All items"]                      link back to the list page
-    [pickshelf_categories all="Everything"]                    links to the list page and each category
+    [bignall-recommendation-shelf id="12"]                                        card: photo, title, description, buttons
+    [bignall-recommendation-shelf slug="everyday-harness" show="buttons"]         just the buy box
+    [bignall_rs_buttons]                                        buy box for the current item (for templates)
+    [bignall_rs_buttons heading="" notes="0"]                   just the buttons, no heading or notes
+    [bignall_rs_list category="service-dog-gear" count="6"]    grid of cards; orderby, order, buttons="0"
+    [bignall_rs_intro]                                          list page introduction (not on category pages)
+    [bignall_rs_disclosure]                                     list page disclosure, link and source disclosures
+    [bignall_rs_back label="← All items"]                      link back to the list page
+    [bignall_rs_categories all="Everything"]                    links to the list page and each category
 
 The shortcodes from before 0.15.0 ([where_to_buy …]) still work.
 
-REST: items are at /wp-json/wp/v2/pickshelf_item with a read-only `pickshelf_buttons` field (store, name, url, image).
+REST: items are at /wp-json/wp/v2/bignall_rs_item with a read-only `bignall_rs_buttons` field (store, name, url, image).
 
 == Styling ==
 
@@ -84,28 +84,28 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 
 == Hooks ==
 
-* `pickshelf_item_slug` (default: the slug from settings): URL base.
-* `pickshelf_buttons( $buttons, $item_id )`: filter the buttons that show.
-* `pickshelf_item_tabs( $tabs, $post )`: add tabs to the item editor. Each tab is an array with `id`, `label` and `render` (called with the item), and optional `badge` and `attention`.
-* `pickshelf_item_link_fields( $source, $entry, $post )`: print extra fields under a link in the item editor.
-* `pickshelf_item_links_saved( $post_id, $links, $submitted )`: runs after the item editor saves the links. `$submitted` holds the posted rows, each value already sanitized as plain text.
-* `pickshelf_box_html( $html, $item_id )`, `pickshelf_card_html( $html, $item_id )`, `pickshelf_disclosure_html( $html )`: filter the output.
-* `pickshelf_block_templates` (default true): register the basic block theme templates.
-* `pickshelf_social_box_top( $post )`, `pickshelf_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
-* `pickshelf_normalize_store_url( $url, $pasted_url, $source )`, `pickshelf_resolve_amazon_short_links` (default true), `pickshelf_item_block_editor` (default false).
+* `bignall_rs_item_slug` (default: the slug from settings): URL base.
+* `bignall_rs_buttons( $buttons, $item_id )`: filter the buttons that show.
+* `bignall_rs_item_tabs( $tabs, $post )`: add tabs to the item editor. Each tab is an array with `id`, `label` and `render` (called with the item), and optional `badge` and `attention`.
+* `bignall_rs_item_link_fields( $source, $entry, $post )`: print extra fields under a link in the item editor.
+* `bignall_rs_item_links_saved( $post_id, $links, $submitted )`: runs after the item editor saves the links. `$submitted` holds the posted rows, each value already sanitized as plain text.
+* `bignall_rs_box_html( $html, $item_id )`, `bignall_rs_card_html( $html, $item_id )`, `bignall_rs_disclosure_html( $html )`: filter the output.
+* `bignall_rs_block_templates` (default true): register the basic block theme templates.
+* `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
+* `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
 
 The names from before 0.15.0 (`where_to_buy_…`, and before 0.14.0 `wtb_…`) still work but are deprecated.
 
 == Notes ==
 
 * Use your own photos. Amazon's Associates agreement doesn't allow downloading and re-hosting its product images.
-* Logos for the common stores are a separate download: https://github.com/bignall/pickshelf/releases/latest/download/pickshelf-store-logos.zip (public domain files from Wikimedia Commons). They are trademarks; check each store's brand rules before using theirs.
+* Logos for the common stores are a separate download: https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-store-logos.zip (public domain files from Wikimedia Commons). They are trademarks; check each store's brand rules before using theirs.
 
 == External services ==
 
-PickShelf makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `pickshelf_resolve_amazon_short_links` filter.
+Recommendation Shelf makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `bignall_rs_resolve_amazon_short_links` filter.
 
-If you choose to register (free, optional, from the box on the settings screens), PickShelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
+If you choose to register (free, optional, from the box on the settings screens), Recommendation Shelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
@@ -118,7 +118,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 == Changelog ==
 
 = 0.15.0 =
-* Where to Buy is now PickShelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`pickshelf_…`); the old ones keep working.
+* Where to Buy is now Bignall Recommendation Shelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`bignall_rs_…`); the old ones keep working.
 * Stores are now link sources, and each one says whether its links are affiliate links. Only affiliate links are marked sponsored, get your tag, and bring up the disclosure note.
 * The item editor is in tabs: Links, Short description and Social posts. Links: choose Add a link and pick where it goes, instead of a row for every store, and drag the links into the order they show.
 * General Settings is in tabs too, with Move or back up and the add-ons in their own tabs.

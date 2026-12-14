@@ -3,8 +3,8 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Guide – PickShelf</title>
-	<meta name="description" content="Install PickShelf, set up your stores, add items and place them on your site.">
+	<title>Guide – Recommendation Shelf</title>
+	<meta name="description" content="Install Recommendation Shelf, set up your stores, add items and place them on your site.">
 	<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="assets/site.css">
 </head>
@@ -12,12 +12,12 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 	<div class="wrap">
-		<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> PickShelf</a>
+		<a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="28" height="28"> Recommendation Shelf</a>
 		<nav class="nav" aria-label="Main">
 			<a href="index.html">Home</a>
 			<a href="guide.html" aria-current="page">Guide</a>
-			<a href="https://github.com/bignall/pickshelf/releases/latest">Download</a>
-			<a href="https://github.com/bignall/pickshelf">GitHub</a>
+			<a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest">Download</a>
+			<a href="https://github.com/bignall/bignall-recommendation-shelf">GitHub</a>
 		</nav>
 	</div>
 </header>
@@ -49,14 +49,14 @@
 
 		<h2 id="install">Install</h2>
 		<ol>
-			<li>Download <strong>pickshelf-x.y.z.zip</strong> from the <a href="https://github.com/bignall/pickshelf/releases/latest">latest release</a>.</li>
+			<li>Download <strong>bignall-recommendation-shelf-x.y.z.zip</strong> from the <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest">latest release</a>.</li>
 			<li>In WordPress, go to <strong>Plugins → Add New → Upload Plugin</strong>, choose the zip and click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
 			<li>Under <strong>Settings → Permalinks</strong>, choose anything except "Plain", so items get addresses like <code>yoursite.com/where-to-buy/item-name/</code>.</li>
 		</ol>
-		<p>You need PHP 8.1 or newer and WordPress 6.4 or newer. A <strong>PickShelf</strong> menu appears in the WordPress admin, with All Items, Add Item, Categories, General Settings and Link Sources.</p>
+		<p>You need PHP 8.1 or newer and WordPress 6.4 or newer. A <strong>Recommendation Shelf</strong> menu appears in the WordPress admin, with All Items, Add Item, Categories, General Settings and Link Sources.</p>
 
 		<h2 id="stores">Set up stores</h2>
-		<p>Open <strong>PickShelf → Link Sources</strong>. Amazon, Walmart, Best Buy, Target, Chewy and eBay are there to start with. For each store you can set:</p>
+		<p>Open <strong>Recommendation Shelf → Link Sources</strong>. Amazon, Walmart, Best Buy, Target, Chewy and eBay are there to start with. For each store you can set:</p>
 		<table class="plain">
 			<tr><th>Name</th><td>Shown on the button, or as the image's alternative text.</td></tr>
 			<tr><th>Domains</th><td>The sites the store's links may go to, separated by commas, such as <code>amazon.com, amzn.to</code>. Subdomains count, so <code>amazon.com</code> also covers <code>www.amazon.com</code>. If you use an affiliate network's tracking links, add its domain too. Leave it empty to accept any site.</td></tr>
@@ -69,7 +69,7 @@
 		<p>Drag the handle on the left of a row to change the order buttons appear in. <strong>Add a link source</strong> offers a list of stores we know the details for (Amazon, Walmart, Best Buy, Target, Chewy, eBay, Etsy, Bookshop.org, Barnes &amp; Noble, The Home Depot, Lowe's, Costco, Petco, PetSmart and REI), with their domains filled in, or <strong>Your own</strong> to add any other site. Stores you already have are crossed out. <strong>Remove</strong> deletes a row. <strong>Remove</strong> deletes one. Renaming a store keeps the links you've already added to it.</p>
 		<p>The <strong>Default image</strong> at the bottom of the page is used, beside the store's name, for any store without its own image.</p>
 		<figure class="shot"><img src="assets/img/store-settings.png" alt="Link Sources with the Amazon row open, showing its domains, tag and extra disclosure." width="1200" height="1048" loading="lazy"></figure>
-		<p><strong>Store logos:</strong> <a href="https://github.com/bignall/pickshelf/releases/latest/download/pickshelf-store-logos.zip">download the store logos</a> for every store in the list except REI and Bookshop.org, with several versions of some (full logo, small icon, and white versions for dark buttons). Unzip it, then click <strong>Add logos from your computer</strong> at the top of Link Sources and select the PNG files: pick the whole <code>png</code> folder's files at once if you like. Each logo goes to the store it's named after (amazon.png to Amazon), using each store's main logo when you pick several versions. Then click <strong>Save Changes</strong>. To use a different version for one store, click <strong>Upload</strong> on that store. Use the PNGs: WordPress doesn't take SVG files unless a plugin allows them. The zip's README says where each logo came from and what it's best for.</p>
+		<p><strong>Store logos:</strong> <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-store-logos.zip">download the store logos</a> for every store in the list except REI and Bookshop.org, with several versions of some (full logo, small icon, and white versions for dark buttons). Unzip it, then click <strong>Add logos from your computer</strong> at the top of Link Sources and select the PNG files: pick the whole <code>png</code> folder's files at once if you like. Each logo goes to the store it's named after (amazon.png to Amazon), using each store's main logo when you pick several versions. Then click <strong>Save Changes</strong>. To use a different version for one store, click <strong>Upload</strong> on that store. Use the PNGs: WordPress doesn't take SVG files unless a plugin allows them. The zip's README says where each logo came from and what it's best for.</p>
 		<div class="note"><p>Store logos are trademarks. Check each store's brand guidelines before using its logo, or use text buttons.</p></div>
 
 		<h2 id="general">General settings</h2>
@@ -84,7 +84,7 @@
 
 		<h2 id="items">Add an item</h2>
 		<ol>
-			<li>Go to <strong>PickShelf → Add Item</strong>.</li>
+			<li>Go to <strong>Recommendation Shelf → Add Item</strong>.</li>
 			<li>Enter the item's name as the title.</li>
 			<li>Write a sentence or two in the <strong>Short description</strong> tab. It's shown with the photo wherever the item appears.</li>
 			<li>In the <strong>Links</strong> tab, choose <strong>Add a link</strong>, pick where the link goes (Amazon, a shop, a maker's site), and paste it. Add as many as you like, and drag them into the order they should show.</li>
@@ -110,7 +110,7 @@
 		<ul>
 			<li><strong>Item pages:</strong> each item has its own page, with the buy box after the content.</li>
 			<li><strong>List page:</strong> <code>/where-to-buy/</code> lists all your items, and <code>/where-to-buy/category/name/</code> lists a category.</li>
-			<li><strong>In posts and pages:</strong> add the <strong>PickShelf</strong> block, choose the item, and choose whether to show the photo and description too or just the buttons.</li>
+			<li><strong>In posts and pages:</strong> add the <strong>Recommendation Shelf</strong> block, choose the item, and choose whether to show the photo and description too or just the buttons.</li>
 		</ul>
 		<p>Or use a shortcode:</p>
 		<table class="plain">
@@ -134,7 +134,7 @@
 		<p>Your affiliate tag isn't added to cloaked links; put it in the cloaked link's destination instead.</p>
 
 		<h2 id="todo">To-do Hub</h2>
-		<p>With <a href="https://github.com/bignall/todo-hub">To-do Hub</a> active, PickShelf adds tasks to your to-do list when something needs attention:</p>
+		<p>With <a href="https://github.com/bignall/todo-hub">To-do Hub</a> active, Recommendation Shelf adds tasks to your to-do list when something needs attention:</p>
 		<ul>
 			<li><strong>Fix store links on "item"</strong> for each published item with a store link that doesn't show, listing why. It's high priority when no store button shows at all, because visitors can't buy the item from its page.</li>
 			<li><strong>Review N items waiting for approval</strong> while items are pending review.</li>
@@ -169,10 +169,10 @@
 		<p>Before 0.14.0 these hooks started with <code>wtb_</code>. The old names still work but are deprecated.</p>
 
 		<h2 id="moving">Moving to another site</h2>
-		<p>Use <strong>General Settings → Move or back up</strong> to move PickShelf to another site, or to keep a backup.</p>
+		<p>Use <strong>General Settings → Move or back up</strong> to move Recommendation Shelf to another site, or to keep a backup.</p>
 		<ol>
 			<li>On the old site, press <strong>Export everything</strong>. You get one <code>.json</code> file. It holds your stores (with their affiliate tags, disclosures and button images), your settings, your categories, and every item with its links and images. The images are inside the file, so this works even if the old site is private.</li>
-			<li>On the new site, install PickShelf, set its <strong>URL slug</strong>, and save. Then choose the file under <strong>Import a file</strong> and press <strong>Import</strong>. Stores are matched by name, so nothing is doubled up, and items whose address already exists are skipped. You can safely import the same file twice. The new site keeps its own URL slug.</li>
+			<li>On the new site, install Recommendation Shelf, set its <strong>URL slug</strong>, and save. Then choose the file under <strong>Import a file</strong> and press <strong>Import</strong>. Stores are matched by name, so nothing is doubled up, and items whose address already exists are skipped. You can safely import the same file twice. The new site keeps its own URL slug.</li>
 			<li>Read the report. It lists anything to check, such as choosing the disclosure page again, or items that used a cloaked link the new site doesn't have. Those link straight to the store until you add a matching cloaked link.</li>
 			<li>On the old site, set <strong>Web address → Moved to</strong> to the new list page, for example <code>https://example.com/picks/</code>. Item, list and category pages there then send visitors to the same page on the new site, with a permanent (301) redirect, so links you've shared keep working.</li>
 		</ol>
@@ -188,8 +188,8 @@
 </main>
 <footer class="site-footer">
 	<div class="wrap">
-		<p>PickShelf · GPL-2.0-or-later · Built on <a href="https://bignall.github.io/wp-foundation/">WP Foundation</a></p>
-		<p>By <a href="https://rosinabignall.com/">Rosina Bignall</a> · <a href="https://github.com/bignall/pickshelf">Source on GitHub</a></p>
+		<p>Recommendation Shelf · GPL-2.0-or-later · Built on <a href="https://bignall.github.io/wp-foundation/">WP Foundation</a></p>
+		<p>By <a href="https://rosinabignall.com/">Rosina Bignall</a> · <a href="https://github.com/bignall/bignall-recommendation-shelf">Source on GitHub</a></p>
 	</div>
 </footer>
 </body>
