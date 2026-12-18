@@ -2,7 +2,7 @@
 /**
  * Display settings, stored in one option. Stores live in their own option (see Stores).
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

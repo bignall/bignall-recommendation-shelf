@@ -13,7 +13,7 @@
  * task actually changes, so a connected site doesn't call its hub on every page load.
  * Works with To-do Hub as the hub on this site or as a connector to a hub elsewhere.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

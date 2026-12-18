@@ -2,7 +2,7 @@
 /**
  * Unit tests for AmazonLinks (plain PHP, no WordPress needed).
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

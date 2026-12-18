@@ -4,7 +4,7 @@
  *   bignall-recommendation-shelf/item     a chosen item as a card or buy box
  *   bignall-recommendation-shelf/buttons  the buy box for the current item (templates and Query Loops)
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -31,31 +31,6 @@ final class Block {
 			array( 'render_callback' => array( self::class, 'renderButtons' ) )
 		);
 
-		// The names from before Recommendation Shelf, for blocks saved somewhere the update couldn't reach
-		// (such as a theme's own template files). They render as before; they can't be inserted.
-		register_block_type(
-			'where-to-buy/item',
-			array(
-				'render_callback' => array( self::class, 'render' ),
-				'attributes'      => array(
-					'itemId' => array( 'type' => 'number' ),
-					'show'   => array( 'type' => 'string', 'default' => 'card' ),
-				),
-				'supports'        => array( 'inserter' => false ),
-			)
-		);
-		register_block_type(
-			'where-to-buy/buttons',
-			array(
-				'render_callback' => array( self::class, 'renderButtons' ),
-				'uses_context'    => array( 'postId', 'postType' ),
-				'attributes'      => array(
-					'showHeading' => array( 'type' => 'boolean', 'default' => true ),
-					'showNotes'   => array( 'type' => 'boolean', 'default' => true ),
-				),
-				'supports'        => array( 'inserter' => false ),
-			)
-		);
 	}
 
 	/**

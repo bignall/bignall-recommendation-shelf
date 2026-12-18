@@ -2,7 +2,7 @@
 /**
  * Versioned upgrades, run by WP Foundation when the plugin version goes up.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

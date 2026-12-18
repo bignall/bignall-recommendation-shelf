@@ -1,8 +1,8 @@
 <?php
 /**
  * Shortcodes:
- *   [bignall-recommendation-shelf id="12"] or [bignall-recommendation-shelf slug="my-harness"]       the item as a card (photo, title, description, buttons)
- *   [bignall-recommendation-shelf id="12" show="buttons"]                    just the buy box
+ *   [bignall_rs id="12"] or [bignall_rs slug="my-harness"]       the item as a card (photo, title, description, buttons)
+ *   [bignall_rs id="12" show="buttons"]                    just the buy box
  *   [bignall_rs_buttons]                                   the buy box for the current item (for templates)
  *   [bignall_rs_buttons notes="0" heading=""]               just the buttons (for list templates)
  *   [bignall_rs_list category="service-dog-gear" count="6"]    a grid of item cards
@@ -11,9 +11,7 @@
  *   [bignall_rs_back label="← All items"]                 a link back to the list page
  *   [bignall_rs_categories all="Everything"]               links to the list page and each category
  *
- * The names from before Recommendation Shelf ([where_to_buy …]) keep working.
- *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -34,14 +32,12 @@ final class Shortcodes {
 		);
 		foreach ( $codes as $suffix => $callback ) {
 			add_shortcode( 'bignall_rs' . $suffix, $callback );
-			// The name from before Recommendation Shelf, still in posts and templates.
-			add_shortcode( 'where_to_buy' . $suffix, $callback );
 		}
 	}
 
-	/** Whether content places the buy box itself, under either name. */
+	/** Whether content places the buy box itself. */
 	public static function placesButtons( string $content ): bool {
-		return has_shortcode( $content, 'bignall_rs_buttons' ) || has_shortcode( $content, 'where_to_buy_buttons' );
+		return has_shortcode( $content, 'bignall_rs_buttons' );
 	}
 
 	/** Find an item by id or slug. */

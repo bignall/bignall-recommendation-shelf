@@ -3,7 +3,7 @@
  * Recommendation Shelf → General Settings (web address, buy box) and Recommendation Shelf → Link Sources
  * (the places links go to, sortable, with images, plus the default button image).
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -184,9 +184,9 @@ final class SettingsPage {
 					?>
 				<table class="form-table">
 					<tr>
-						<th><label for="wtb_slug"><?php esc_html_e( 'URL slug', 'bignall-recommendation-shelf' ); ?></label></th>
+						<th><label for="bignall_rs_slug"><?php esc_html_e( 'URL slug', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
-							<code><?php echo esc_html( trailingslashit( home_url() ) ); ?></code><input type="text" id="wtb_slug" class="regular-text wtb-slug" name="<?php echo esc_attr( $name ); ?>[slug]" value="<?php echo esc_attr( (string) $s['slug'] ); ?>" /><code>/</code>
+							<code><?php echo esc_html( trailingslashit( home_url() ) ); ?></code><input type="text" id="bignall_rs_slug" class="regular-text wtb-slug" name="<?php echo esc_attr( $name ); ?>[slug]" value="<?php echo esc_attr( (string) $s['slug'] ); ?>" /><code>/</code>
 							<p class="description">
 								<?php
 								$base = trailingslashit( home_url() ) . Items::slug();
@@ -204,9 +204,9 @@ final class SettingsPage {
 						</td>
 					</tr>
 					<tr>
-						<th><label for="wtb_moved_to"><?php esc_html_e( 'Moved to', 'bignall-recommendation-shelf' ); ?></label></th>
+						<th><label for="bignall_rs_moved_to"><?php esc_html_e( 'Moved to', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
-							<input type="url" id="wtb_moved_to" class="regular-text" placeholder="https://example.com/picks/" name="<?php echo esc_attr( $name ); ?>[moved_to]" value="<?php echo esc_attr( (string) $s['moved_to'] ); ?>" />
+							<input type="url" id="bignall_rs_moved_to" class="regular-text" placeholder="https://example.com/picks/" name="<?php echo esc_attr( $name ); ?>[moved_to]" value="<?php echo esc_attr( (string) $s['moved_to'] ); ?>" />
 							<p class="description"><?php esc_html_e( 'Only after moving Recommendation Shelf to another site (see the Move or back up tab): its list page address there. Visitors to item, list and category pages here are then sent to the same item there. Leave empty otherwise.', 'bignall-recommendation-shelf' ); ?></p>
 						</td>
 					</tr>
@@ -223,28 +223,28 @@ final class SettingsPage {
 				<p class="description"><?php echo wp_kses_post( __( 'Used by the list page templates. In your own templates: <code>[bignall_rs_intro]</code>, <code>[bignall_rs_disclosure]</code> and <code>[bignall_rs_back]</code>.', 'bignall-recommendation-shelf' ) ); ?></p>
 				<table class="form-table">
 					<tr>
-						<th><label for="wtb_archive_title"><?php esc_html_e( 'Title', 'bignall-recommendation-shelf' ); ?></label></th>
-						<td><input type="text" id="wtb_archive_title" class="regular-text" name="<?php echo esc_attr( $name ); ?>[archive_title]" value="<?php echo esc_attr( (string) $s['archive_title'] ); ?>" placeholder="<?php esc_attr_e( 'Picks', 'bignall-recommendation-shelf' ); ?>" /></td>
+						<th><label for="bignall_rs_archive_title"><?php esc_html_e( 'Title', 'bignall-recommendation-shelf' ); ?></label></th>
+						<td><input type="text" id="bignall_rs_archive_title" class="regular-text" name="<?php echo esc_attr( $name ); ?>[archive_title]" value="<?php echo esc_attr( (string) $s['archive_title'] ); ?>" placeholder="<?php esc_attr_e( 'Picks', 'bignall-recommendation-shelf' ); ?>" /></td>
 					</tr>
 					<tr>
-						<th><label for="wtb_archive_intro"><?php esc_html_e( 'Introduction', 'bignall-recommendation-shelf' ); ?></label></th>
-						<td><textarea id="wtb_archive_intro" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[archive_intro]"><?php echo esc_textarea( (string) $s['archive_intro'] ); ?></textarea></td>
+						<th><label for="bignall_rs_archive_intro"><?php esc_html_e( 'Introduction', 'bignall-recommendation-shelf' ); ?></label></th>
+						<td><textarea id="bignall_rs_archive_intro" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[archive_intro]"><?php echo esc_textarea( (string) $s['archive_intro'] ); ?></textarea></td>
 					</tr>
 					<tr>
-						<th><label for="wtb_disclosure"><?php esc_html_e( 'Disclosure', 'bignall-recommendation-shelf' ); ?></label></th>
+						<th><label for="bignall_rs_disclosure"><?php esc_html_e( 'Disclosure', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
-							<textarea id="wtb_disclosure" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[disclosure]"><?php echo esc_textarea( (string) $s['disclosure'] ); ?></textarea>
+							<textarea id="bignall_rs_disclosure" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[disclosure]"><?php echo esc_textarea( (string) $s['disclosure'] ); ?></textarea>
 							<p class="description"><?php esc_html_e( 'Shown once at the top of the list page, followed by the extra disclosure of each link source that is switched on (such as Amazon’s).', 'bignall-recommendation-shelf' ); ?></p>
 						</td>
 					</tr>
 					<tr>
-						<th><label for="wtb_disclosure_page"><?php esc_html_e( 'Disclosure page', 'bignall-recommendation-shelf' ); ?></label></th>
+						<th><label for="bignall_rs_disclosure_page"><?php esc_html_e( 'Disclosure page', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
 							<?php
 							wp_dropdown_pages(
 								array(
 									'name'              => esc_attr( $name ) . '[disclosure_page]',
-									'id'                => 'wtb_disclosure_page',
+									'id'                => 'bignall_rs_disclosure_page',
 									'selected'          => (int) $s['disclosure_page'],
 									'show_option_none'  => esc_html__( 'None', 'bignall-recommendation-shelf' ),
 									'option_none_value' => '0',
@@ -266,13 +266,13 @@ final class SettingsPage {
 					?>
 				<table class="form-table">
 					<tr>
-						<th><label for="wtb_heading"><?php esc_html_e( 'Heading', 'bignall-recommendation-shelf' ); ?></label></th>
-						<td><input type="text" id="wtb_heading" class="regular-text" name="<?php echo esc_attr( $name ); ?>[heading]" value="<?php echo esc_attr( (string) $s['heading'] ); ?>" /></td>
+						<th><label for="bignall_rs_heading"><?php esc_html_e( 'Heading', 'bignall-recommendation-shelf' ); ?></label></th>
+						<td><input type="text" id="bignall_rs_heading" class="regular-text" name="<?php echo esc_attr( $name ); ?>[heading]" value="<?php echo esc_attr( (string) $s['heading'] ); ?>" /></td>
 					</tr>
 					<tr>
-						<th><label for="wtb_note"><?php esc_html_e( 'Disclosure note', 'bignall-recommendation-shelf' ); ?></label></th>
+						<th><label for="bignall_rs_note"><?php esc_html_e( 'Disclosure note', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
-							<textarea id="wtb_note" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[note]"><?php echo esc_textarea( (string) $s['note'] ); ?></textarea>
+							<textarea id="bignall_rs_note" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[note]"><?php echo esc_textarea( (string) $s['note'] ); ?></textarea>
 							<p class="description"><?php esc_html_e( 'Shown right under the buttons, only when at least one of them is an affiliate link.', 'bignall-recommendation-shelf' ); ?></p>
 						</td>
 					</tr>

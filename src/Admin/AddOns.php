@@ -4,7 +4,7 @@
  * short Add-ons box at the bottom of General Settings. Each one disappears once that add-on is
  * active. Nothing else in the plugin mentions them.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -50,9 +50,6 @@ final class AddOns {
 	 * @return array<string, array{name: string, link: string, about: string, url: string}>
 	 */
 	public static function missing(): array {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
 		return array_filter( self::all(), static fn ( string $file ): bool => ! is_plugin_active( $file ), ARRAY_FILTER_USE_KEY );
 	}
 

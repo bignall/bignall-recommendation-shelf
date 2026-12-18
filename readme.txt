@@ -45,7 +45,7 @@ No. A link source can be any site. Only sources marked as affiliate links get th
 
 = I used Where to Buy. What happens when I install Bignall Recommendation Shelf? =
 
-Recommendation Shelf moves your items, categories, link sources, settings and saved templates to its own names, keeps your item addresses, and turns Where to Buy off. The old shortcodes, blocks and hooks keep working.
+Recommendation Shelf moves your items, categories, link sources, settings and saved templates to its own names, keeps your item addresses, and turns Where to Buy off. Its blocks and shortcodes in your posts, templates and widgets are updated to the new names too. Custom code that uses the old hooks needs the new names, listed under Hooks below.
 
 == Add-ons ==
 
@@ -64,8 +64,8 @@ Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templ
 
 Shortcodes:
 
-    [bignall-recommendation-shelf id="12"]                                        card: photo, title, description, buttons
-    [bignall-recommendation-shelf slug="everyday-harness" show="buttons"]         just the buy box
+    [bignall_rs id="12"]                                        card: photo, title, description, buttons
+    [bignall_rs slug="everyday-harness" show="buttons"]         just the buy box
     [bignall_rs_buttons]                                        buy box for the current item (for templates)
     [bignall_rs_buttons heading="" notes="0"]                   just the buttons, no heading or notes
     [bignall_rs_list category="service-dog-gear" count="6"]    grid of cards; orderby, order, buttons="0"
@@ -74,7 +74,7 @@ Shortcodes:
     [bignall_rs_back label="← All items"]                      link back to the list page
     [bignall_rs_categories all="Everything"]                    links to the list page and each category
 
-The shortcodes from before 0.15.0 ([where_to_buy …]) still work.
+The shortcodes from before 0.15.0 ([where_to_buy …]) are changed to these names in your posts, templates and widgets when you update.
 
 REST: items are at /wp-json/wp/v2/bignall_rs_item with a read-only `bignall_rs_buttons` field (store, name, url, image).
 
@@ -94,7 +94,7 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
 * `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
 
-The names from before 0.15.0 (`where_to_buy_…`, and before 0.14.0 `wtb_…`) still work but are deprecated.
+The names from before 0.15.0 (`where_to_buy_…` and `wtb_…`) no longer work: use these instead.
 
 == Notes ==
 
@@ -118,7 +118,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 == Changelog ==
 
 = 0.15.0 =
-* Where to Buy is now Bignall Recommendation Shelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`bignall_rs_…`); the old ones keep working.
+* Where to Buy is now Bignall Recommendation Shelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`bignall_rs_…`). The ones in your posts, templates and widgets are changed for you; custom code needs the new hook names.
 * Stores are now link sources, and each one says whether its links are affiliate links. Only affiliate links are marked sponsored, get your tag, and bring up the disclosure note.
 * The item editor is in tabs: Links, Short description and Social posts. Links: choose Add a link and pick where it goes, instead of a row for every store, and drag the links into the order they show.
 * General Settings is in tabs too, with Move or back up and the add-ons in their own tabs.

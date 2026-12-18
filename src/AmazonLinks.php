@@ -6,7 +6,7 @@
  * product-title slug. Only the ASIN and the affiliate tag matter, so everything else is dropped.
  * Pure PHP with no WordPress calls, so it can be unit tested on its own.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

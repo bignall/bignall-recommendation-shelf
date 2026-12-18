@@ -8,7 +8,7 @@
  *
  * Also gives the list page its title and introduction from settings.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -34,8 +34,7 @@ final class Templates {
 		 *
 		 * @param bool $register Default true.
 		 */
-		$register = apply_filters_deprecated( 'wtb_block_templates', array( true ), '0.14.0', 'bignall_rs_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$register = apply_filters_deprecated( 'where_to_buy_block_templates', array( $register ), '0.15.0', 'bignall_rs_block_templates' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		$register = true;
 		if ( ! apply_filters( 'bignall_rs_block_templates', $register ) ) {
 			return;
 		}

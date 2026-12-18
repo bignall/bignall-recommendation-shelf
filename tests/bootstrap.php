@@ -2,7 +2,7 @@
 /**
  * Test bootstrap: Composer's autoloader plus the few WordPress functions plain-PHP tests reach.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

@@ -5,7 +5,7 @@
  * An item's links are saved as one meta array: store id => [ 'url' => '', 'alc' => 0 ], where
  * `alc` is an Offer Link Cloaker link id used instead of a pasted URL.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -109,8 +109,6 @@ final class Items {
 		 * @param string $slug From settings; default "where-to-buy".
 		 */
 		$slug = '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
-		$slug = apply_filters_deprecated( 'wtb_item_slug', array( $slug ), '0.14.0', 'bignall_rs_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$slug = apply_filters_deprecated( 'where_to_buy_item_slug', array( $slug ), '0.15.0', 'bignall_rs_item_slug' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		$slug = sanitize_title( (string) apply_filters( 'bignall_rs_item_slug', $slug ) );
 		return '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
 	}
@@ -211,8 +209,6 @@ final class Items {
 		 * @param list<array{store: array, href: string}> $out     Buttons.
 		 * @param int                                     $item_id Item ID.
 		 */
-		$out = apply_filters_deprecated( 'wtb_buttons', array( $out, $item_id ), '0.14.0', 'bignall_rs_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$out = apply_filters_deprecated( 'where_to_buy_buttons', array( $out, $item_id ), '0.15.0', 'bignall_rs_buttons' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		return apply_filters( 'bignall_rs_buttons', $out, $item_id );
 	}
 
@@ -258,8 +254,7 @@ final class Items {
 			 *
 			 * @param bool $resolve Default true.
 			 */
-			$resolve    = apply_filters_deprecated( 'wtb_resolve_amazon_short_links', array( true ), '0.14.0', 'bignall_rs_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-			$resolve = apply_filters_deprecated( 'where_to_buy_resolve_amazon_short_links', array( $resolve ), '0.15.0', 'bignall_rs_resolve_amazon_short_links' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+			$resolve = true;
 			$resolve    = apply_filters( 'bignall_rs_resolve_amazon_short_links', $resolve ) ? array( self::class, 'resolveRedirect' ) : null;
 			$normalized = AmazonLinks::shorten( $url, (string) $store['tag_value'], (string) $store['tag_param'], $resolve );
 		}
@@ -271,8 +266,6 @@ final class Items {
 		 * @param string $url        Link as pasted.
 		 * @param array  $store      Store the link is for.
 		 */
-		$normalized = apply_filters_deprecated( 'wtb_normalize_store_url', array( $normalized, $url, $store ), '0.14.0', 'bignall_rs_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$normalized = apply_filters_deprecated( 'where_to_buy_normalize_store_url', array( $normalized, $url, $store ), '0.15.0', 'bignall_rs_normalize_store_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		return (string) apply_filters( 'bignall_rs_normalize_store_url', $normalized, $url, $store );
 	}
 
@@ -307,7 +300,7 @@ final class Items {
 		return add_query_arg( $param, rawurlencode( $value ), $url );
 	}
 
-	/** Read-only `wtb_buttons` field on items in the REST API, for templates and headless use. */
+	/** Read-only `bignall_rs_buttons` field on items in the REST API, for templates and headless use. */
 	public static function restFields(): void {
 		register_rest_field(
 			self::POST_TYPE,

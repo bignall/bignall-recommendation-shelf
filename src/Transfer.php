@@ -13,7 +13,7 @@
  * links (Offer Link Cloaker) are matched by their /go/ name on the new site, or replaced by
  * the address they lead to.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -360,7 +360,7 @@ final class Transfer {
 					$aid = $attach( $m[1], $id );
 					return $aid > 0 ? (string) wp_get_attachment_url( $aid ) : '';
 				},
-				(string) ( $row['content'] ?? '' )
+				PrefixMigration::newNames( (string) ( $row['content'] ?? '' ) )
 			);
 			wp_update_post(
 				array(

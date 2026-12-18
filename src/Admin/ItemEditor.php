@@ -2,7 +2,7 @@
 /**
  * The "Where to buy" box on the item editor, and the store count column in the Items list.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -59,8 +59,7 @@ final class ItemEditor {
 		if ( Items::POST_TYPE !== $post_type ) {
 			return $use;
 		}
-		$block = apply_filters_deprecated( 'wtb_item_block_editor', array( false ), '0.14.0', 'bignall_rs_item_block_editor' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$block = apply_filters_deprecated( 'where_to_buy_item_block_editor', array( $block ), '0.15.0', 'bignall_rs_item_block_editor' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
+		$block = false;
 		return (bool) apply_filters( 'bignall_rs_item_block_editor', $block );
 	}
 
@@ -74,7 +73,7 @@ final class ItemEditor {
 			remove_meta_box( 'postexcerpt', Items::POST_TYPE, 'normal' );
 			return;
 		}
-		add_meta_box( 'wtb-links', __( 'Links', 'bignall-recommendation-shelf' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'bignall-rs-links', __( 'Links', 'bignall-recommendation-shelf' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'high' );
 	}
 
 	/**
@@ -273,8 +272,6 @@ final class ItemEditor {
 				 * @param array{url: string, alc: int} $entry Saved link.
 				 * @param \WP_Post                     $post  Item.
 				 */
-				do_action_deprecated( 'wtb_item_link_fields', array( $store, $entry, $post ), '0.14.0', 'bignall_rs_item_link_fields' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-				do_action_deprecated( 'where_to_buy_item_link_fields', array( $store, $entry, $post ), '0.15.0', 'bignall_rs_item_link_fields' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 				do_action( 'bignall_rs_item_link_fields', $store, $entry, $post );
 				?>
 			</div>
@@ -351,8 +348,6 @@ final class ItemEditor {
 		 * @param array<string, array{url: string, alc: int}> $links   Saved links by store id.
 		 * @param array<string, mixed>                         $raw     Submitted bignall_rs_links rows, for add-ons' own fields, each value sanitized as plain text.
 		 */
-		do_action_deprecated( 'wtb_item_links_saved', array( $post_id, $links, $raw ), '0.14.0', 'bignall_rs_item_links_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		do_action_deprecated( 'where_to_buy_item_links_saved', array( $post_id, $links, $raw ), '0.15.0', 'bignall_rs_item_links_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		do_action( 'bignall_rs_item_links_saved', $post_id, $links, $raw );
 	}
 

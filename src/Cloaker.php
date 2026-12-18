@@ -4,7 +4,7 @@
  * /go/ links instead of a pasted URL. Clicks are then counted by the cloaker, with the item's
  * slug as the sub-ID, and links the cloaker marks as dead are hidden.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

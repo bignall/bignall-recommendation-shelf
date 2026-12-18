@@ -3,7 +3,7 @@
  * "Move or back up" on General Settings: download everything as one file, or import such a
  * file (see Transfer).
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -115,7 +115,7 @@ final class TransferPage {
 				<label for="bignall_rs_file"><strong><?php esc_html_e( 'Import a file', 'bignall-recommendation-shelf' ); ?></strong></label><br />
 				<input type="file" form="wtb-import" id="bignall_rs_file" name="bignall_rs_file" accept=".json,application/json" />
 			</p>
-			<p><label><input type="checkbox" form="wtb-import" name="wtb_settings" value="1" checked /> <?php esc_html_e( 'Also use its settings (headings, disclosure texts and switches). This site\'s web address stays as it is.', 'bignall-recommendation-shelf' ); ?></label></p>
+			<p><label><input type="checkbox" form="wtb-import" name="bignall_rs_settings" value="1" checked /> <?php esc_html_e( 'Also use its settings (headings, disclosure texts and switches). This site\'s web address stays as it is.', 'bignall-recommendation-shelf' ); ?></label></p>
 			<p class="description">
 				<?php
 				echo esc_html(

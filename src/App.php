@@ -2,7 +2,7 @@
 /**
  * Wires the plugin's runtime services once WP Foundation says it's ready.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

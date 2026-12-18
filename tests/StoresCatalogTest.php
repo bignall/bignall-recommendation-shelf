@@ -2,7 +2,7 @@
 /**
  * The known-store catalog and the defaults drawn from it.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

@@ -2,7 +2,7 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

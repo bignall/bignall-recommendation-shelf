@@ -3,7 +3,7 @@
  * Front-end output: the buy box (store buttons + disclosure) and the item card used when a
  * item is placed in a post or listed.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -133,8 +133,6 @@ final class Render {
 		 * @param string $html    Markup.
 		 * @param int    $item_id Item ID.
 		 */
-		$html = apply_filters_deprecated( 'wtb_box_html', array( $html, $item_id ), '0.14.0', 'bignall_rs_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_box_html', array( $html, $item_id ), '0.15.0', 'bignall_rs_box_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		return (string) apply_filters( 'bignall_rs_box_html', $html, $item_id );
 	}
 
@@ -171,8 +169,6 @@ final class Render {
 		}
 		$html .= $box . '</div></article>';
 
-		$html = apply_filters_deprecated( 'wtb_card_html', array( $html, $item_id ), '0.14.0', 'bignall_rs_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_card_html', array( $html, $item_id ), '0.15.0', 'bignall_rs_card_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		return (string) apply_filters( 'bignall_rs_card_html', $html, $item_id );
 	}
 
@@ -226,8 +222,6 @@ final class Render {
 		 *
 		 * @param string $html Markup.
 		 */
-		$html = apply_filters_deprecated( 'wtb_disclosure_html', array( $html ), '0.14.0', 'bignall_rs_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$html = apply_filters_deprecated( 'where_to_buy_disclosure_html', array( $html ), '0.15.0', 'bignall_rs_disclosure_html' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		return (string) apply_filters( 'bignall_rs_disclosure_html', $html );
 	}
 

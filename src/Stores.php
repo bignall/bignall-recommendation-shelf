@@ -3,7 +3,7 @@
  * The stores an item can link to: name, image, allowed domains, affiliate tag and extra
  * disclosure. Stored in order as one option; each store has a stable id that items use.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

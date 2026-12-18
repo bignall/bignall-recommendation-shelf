@@ -2,7 +2,7 @@
 /**
  * Category pages fall back to the item list template.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

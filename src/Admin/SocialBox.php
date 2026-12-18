@@ -2,10 +2,10 @@
 /**
  * The "Social posts" box on the item editor, and the Social column and filter in the Items list.
  *
- * Add-ons can add to the box with the where_to_buy_social_box_top action (printed above the
- * fields) and save their own fields with where_to_buy_social_box_saved. Recommendation Shelf Affiliate Tools adds Write with AI this way.
+ * Add-ons can add to the box with the bignall_rs_social_box_top action (printed above the
+ * fields) and save their own fields with bignall_rs_social_box_saved. Recommendation Shelf Affiliate Tools adds Write with AI this way.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -54,8 +54,6 @@ final class SocialBox {
 		 *
 		 * @param \WP_Post $post Item.
 		 */
-		do_action_deprecated( 'wtb_social_box_top', array( $post ), '0.14.0', 'bignall_rs_social_box_top' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		do_action_deprecated( 'where_to_buy_social_box_top', array( $post ), '0.15.0', 'bignall_rs_social_box_top' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		do_action( 'bignall_rs_social_box_top', $post );
 		?>
 		<p>
@@ -108,8 +106,6 @@ final class SocialBox {
 		 * @param int                  $post_id Item.
 		 * @param array<string, mixed> $raw     Submitted bignall_rs_social fields, each value sanitized as plain text.
 		 */
-		do_action_deprecated( 'wtb_social_box_saved', array( $post_id, $raw ), '0.14.0', 'bignall_rs_social_box_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		do_action_deprecated( 'where_to_buy_social_box_saved', array( $post_id, $raw ), '0.15.0', 'bignall_rs_social_box_saved' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before Recommendation Shelf, kept working for existing code.
 		do_action( 'bignall_rs_social_box_saved', $post_id, $raw );
 	}
 

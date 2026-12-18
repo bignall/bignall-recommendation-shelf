@@ -14,7 +14,8 @@
  *   meta       _wtb_links → _bignall_rs_links, the social posts and to-do meta, and user meta
  *   content    post type wtb_item → bignall_rs_item, taxonomy wtb_item_category →
  *              bignall_rs_category, saved block templates, menu items, blocks saved in posts
- *              (where-to-buy/item → bignall-recommendation-shelf/item)
+ *              (where-to-buy/item → bignall-recommendation-shelf/item), and shortcodes in posts
+ *              and widgets ([where_to_buy …] → [bignall_rs …])
  *   scheduled  the daily to-do check, keeping its time
  *
  * The list page title stays as it was: without one set, the list page was called "Where to Buy",
@@ -23,7 +24,7 @@
  * Old names in queries (post_type wtb_item, the wtb_item_category taxonomy) keep working: see
  * oldQueryNames().
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
@@ -184,8 +185,9 @@ final class PrefixMigration {
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery
 		$ids = (array) $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s OR ( post_type IN ( 'wp_template', 'wp_template_part', 'wp_block' ) AND post_content LIKE %s )",
+				"SELECT ID FROM {$wpdb->posts} WHERE post_content LIKE %s OR post_content LIKE %s OR ( post_type IN ( 'wp_template', 'wp_template_part', 'wp_block' ) AND post_content LIKE %s )",
 				'%' . $wpdb->esc_like( 'wp:where-to-buy/' ) . '%',
+				'%' . $wpdb->esc_like( 'where_to_buy' ) . '%',
 				'%' . $wpdb->esc_like( 'wtb_item' ) . '%'
 			)
 		);
@@ -194,7 +196,7 @@ final class PrefixMigration {
 			if ( ! $post ) {
 				continue;
 			}
-			$content = str_replace( array( '<!-- wp:where-to-buy/', '<!-- /wp:where-to-buy/' ), array( '<!-- wp:bignall-recommendation-shelf/', '<!-- /wp:bignall-recommendation-shelf/' ), (string) $post->post_content );
+			$content = self::newNames( (string) $post->post_content );
 			if ( in_array( $post->post_type, array( 'wp_template', 'wp_template_part', 'wp_block' ), true ) ) {
 				$content = str_replace( array( self::OLD_TAXONOMY, self::OLD_POST_TYPE ), array( 'bignall_rs_category', 'bignall_rs_item' ), $content );
 			}
@@ -204,6 +206,23 @@ final class PrefixMigration {
 			}
 		}
 		// phpcs:enable
+
+		// Widgets keep their content in options.
+		foreach ( array( 'widget_block', 'widget_text', 'widget_custom_html' ) as $option ) {
+			$widgets = get_option( $option );
+			if ( is_array( $widgets ) ) {
+				$updated = map_deep( $widgets, static fn ( $value ) => is_string( $value ) ? self::newNames( $value ) : $value );
+				if ( $updated !== $widgets ) {
+					update_option( $option, $updated );
+				}
+			}
+		}
+	}
+
+	/** Content with the old blocks and shortcodes under their new names. */
+	public static function newNames( string $content ): string {
+		$content = str_replace( array( '<!-- wp:where-to-buy/', '<!-- /wp:where-to-buy/' ), array( '<!-- wp:bignall-recommendation-shelf/', '<!-- /wp:bignall-recommendation-shelf/' ), $content );
+		return (string) preg_replace( '#\\[(/?)where_to_buy(?=(?:_buttons|_list|_intro|_disclosure|_back|_categories)?[\\s\\]/])#', '[$1bignall_rs', $content );
 	}
 
 	private static function renameOption( string $old, string $new ): void {
@@ -247,9 +266,6 @@ final class PrefixMigration {
 	}
 
 	public static function deactivateOld(): void {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
 		if ( ! is_plugin_active( self::OLD_PLUGIN ) || ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}

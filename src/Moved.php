@@ -7,7 +7,7 @@
  * Set under General Settings → Web address → Moved to. Items keep their names (slugs) when
  * imported, so /where-to-buy/blue-harness/ here goes to <new address>/blue-harness/.
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);

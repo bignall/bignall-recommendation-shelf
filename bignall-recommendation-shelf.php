@@ -12,7 +12,7 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       bignall-recommendation-shelf
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 defined( 'ABSPATH' ) || exit;

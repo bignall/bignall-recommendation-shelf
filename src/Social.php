@@ -6,7 +6,7 @@
  * Other plugins read them with BignallRS\Social::get( $id ) or the REST fields, and should only
  * post items where Social::isReady( $id ) is true (reviewed, with a short post).
  *
- * @package Recommendation Shelf
+ * @package BignallRS
  */
 
 declare(strict_types=1);
