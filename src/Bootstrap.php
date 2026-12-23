@@ -62,7 +62,7 @@ final class Bootstrap {
 			->options( array( Todo::REVIEW_OPTION => 0 ) )
 			->cron( Todo::CRON_HOOK, 'daily' )
 			->postTypes( Items::POST_TYPE )
-			->taxonomies( Items::TAXONOMY )
+			->taxonomies( Items::TAXONOMY, StorePages::TAXONOMY )
 			->flushRewriteRules()
 			->migration( '0.2.0', array( Migrations::class, 'renamePicksToItems' ) )
 			->migration( '0.3.0', array( Migrations::class, 'moveDefaultImage' ) )

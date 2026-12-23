@@ -13,6 +13,7 @@ namespace BignallRS\Admin;
 use BignallRS\App;
 use BignallRS\Items;
 use BignallRS\Settings;
+use BignallRS\StorePages;
 use BignallRS\Stores;
 use BignallRS\Vendor\Bignall\WPFoundation\Admin\Tabs;
 use BignallRS\Vendor\Bignall\WPFoundation\Plugin;
@@ -113,47 +114,110 @@ final class SettingsPage {
 		<?php
 	}
 
-	/** @param array<string, string|int> $store */
-	private static function storeRow( string $index, array $store ): void {
-		$n = Stores::OPTION . '[' . $index . ']';
+	/** Text input for a web address, with a link to open the saved one. */
+	private static function urlField( string $name, string $value, string $label, string $help ): void {
+		// Not type="url": the browser can't point to an invalid field in a closed panel, so Save would do nothing.
 		?>
-		<tr class="wtb-store-row">
-			<td class="wtb-store-row__handle" title="<?php esc_attr_e( 'Drag to reorder', 'bignall-recommendation-shelf' ); ?>"><span class="dashicons dashicons-menu" aria-hidden="true"></span></td>
-			<td>
-				<input type="hidden" name="<?php echo esc_attr( $n ); ?>[id]" value="<?php echo esc_attr( (string) $store['id'] ); ?>" />
-				<label class="wtb-field"><span><?php esc_html_e( 'Name', 'bignall-recommendation-shelf' ); ?></span>
-					<input type="text" class="regular-text wtb-store-row__name" name="<?php echo esc_attr( $n ); ?>[name]" value="<?php echo esc_attr( (string) $store['name'] ); ?>" />
-				</label>
-				<label class="wtb-field"><span><?php esc_html_e( 'Domains', 'bignall-recommendation-shelf' ); ?></span>
-					<input type="text" class="large-text" name="<?php echo esc_attr( $n ); ?>[domains]" value="<?php echo esc_attr( (string) $store['domains'] ); ?>" placeholder="example.com, exm.pl" />
-				</label>
-				<label class="wtb-field wtb-field--inline"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[enabled]" value="1" <?php checked( ! empty( $store['enabled'] ) ); ?> /> <?php esc_html_e( 'Show links from this source', 'bignall-recommendation-shelf' ); ?></label>
-				<label class="wtb-field wtb-field--inline wtb-store-row__affiliate"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[affiliate]" value="1" <?php checked( ! empty( $store['affiliate'] ) ); ?> /> <?php esc_html_e( 'These are affiliate links', 'bignall-recommendation-shelf' ); ?></label>
-				<p class="description wtb-store-row__affiliate-help"><?php esc_html_e( 'Affiliate links are marked as sponsored, get your tag added, and show the disclosure note.', 'bignall-recommendation-shelf' ); ?></p>
-				<details class="wtb-store-row__more" <?php echo ( '' !== (string) $store['tag_value'] || '' !== (string) $store['note'] ) ? 'open' : ''; ?>>
-					<summary><?php esc_html_e( 'Affiliate tag and disclosure', 'bignall-recommendation-shelf' ); ?></summary>
-					<div class="wtb-store-row__tag">
-						<label class="wtb-field"><span><?php esc_html_e( 'Tag parameter', 'bignall-recommendation-shelf' ); ?></span>
-							<input type="text" class="wtb-field__short" name="<?php echo esc_attr( $n ); ?>[tag_param]" value="<?php echo esc_attr( (string) $store['tag_param'] ); ?>" placeholder="tag" />
+		<div class="wtb-field">
+			<label><span><?php echo esc_html( $label ); ?></span>
+				<input type="text" inputmode="url" class="large-text" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>" placeholder="https://" />
+			</label>
+			<p class="description">
+				<?php echo esc_html( $help ); ?>
+				<?php if ( '' !== $value ) : ?>
+					<a href="<?php echo esc_url( $value ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Open saved page', 'bignall-recommendation-shelf' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'bignall-recommendation-shelf' ); ?></span></a>
+				<?php endif; ?>
+			</p>
+		</div>
+		<?php
+	}
+
+	private static function textareaField( string $name, string $value, string $label, string $help, int $rows ): void {
+		?>
+		<div class="wtb-field">
+			<label><span><?php echo esc_html( $label ); ?></span>
+				<textarea class="large-text" rows="<?php echo esc_attr( (string) $rows ); ?>" name="<?php echo esc_attr( $name ); ?>"><?php echo esc_textarea( $value ); ?></textarea>
+			</label>
+			<p class="description"><?php echo esc_html( $help ); ?></p>
+		</div>
+		<?php
+	}
+
+	/**
+	 * One link source: a bar with its image and name that opens to its fields.
+	 *
+	 * @param array<string, string|int> $store
+	 */
+	private static function storeRow( string $index, array $store, bool $open = false ): void {
+		$n   = Stores::OPTION . '[' . $index . ']';
+		$src = (int) $store['image_id'] ? wp_get_attachment_image_url( (int) $store['image_id'], 'medium' ) : '';
+		?>
+		<div class="wtb-store-row">
+			<span class="wtb-store-row__handle" title="<?php esc_attr_e( 'Drag to reorder', 'bignall-recommendation-shelf' ); ?>"><span class="dashicons dashicons-menu" aria-hidden="true"></span></span>
+			<details class="wtb-store-row__panel" <?php echo $open ? 'open' : ''; ?>>
+				<summary class="wtb-store-row__bar">
+					<span class="wtb-store-row__thumb"><?php if ( $src ) : ?><img src="<?php echo esc_url( $src ); ?>" alt="" /><?php endif; ?></span>
+					<strong class="wtb-store-row__title" data-empty="<?php esc_attr_e( 'New link source', 'bignall-recommendation-shelf' ); ?>"><?php echo esc_html( '' !== (string) $store['name'] ? (string) $store['name'] : __( 'New link source', 'bignall-recommendation-shelf' ) ); ?></strong>
+					<span class="wtb-status wtb-status--ok wtb-store-row__is-affiliate"><?php esc_html_e( 'Affiliate', 'bignall-recommendation-shelf' ); ?></span>
+					<span class="wtb-status wtb-status--off wtb-store-row__is-off"><?php esc_html_e( 'Links hidden', 'bignall-recommendation-shelf' ); ?></span>
+				</summary>
+				<div class="wtb-store-row__body">
+					<input type="hidden" name="<?php echo esc_attr( $n ); ?>[id]" value="<?php echo esc_attr( (string) $store['id'] ); ?>" />
+					<div class="wtb-store-row__cols">
+						<label class="wtb-field"><span><?php esc_html_e( 'Name', 'bignall-recommendation-shelf' ); ?></span>
+							<input type="text" class="large-text wtb-store-row__name" name="<?php echo esc_attr( $n ); ?>[name]" value="<?php echo esc_attr( (string) $store['name'] ); ?>" />
 						</label>
-						<label class="wtb-field"><span><?php esc_html_e( 'Your tag', 'bignall-recommendation-shelf' ); ?></span>
-							<input type="text" class="regular-text" name="<?php echo esc_attr( $n ); ?>[tag_value]" value="<?php echo esc_attr( (string) $store['tag_value'] ); ?>" placeholder="yourname-20" />
+						<label class="wtb-field"><span><?php esc_html_e( 'Domains', 'bignall-recommendation-shelf' ); ?></span>
+							<input type="text" class="large-text" name="<?php echo esc_attr( $n ); ?>[domains]" value="<?php echo esc_attr( (string) $store['domains'] ); ?>" placeholder="example.com, exm.pl" />
 						</label>
+						<?php
+						self::urlField( $n . '[store_url]', (string) $store['store_url'], __( 'Main store link', 'bignall-recommendation-shelf' ), __( 'The store’s home page, or your affiliate link to it. Shown on its store page.', 'bignall-recommendation-shelf' ) );
+						self::urlField( $n . '[info_url]', (string) $store['info_url'], __( 'Affiliate or information page', 'bignall-recommendation-shelf' ), __( 'Where you manage your affiliate account, or another page about this source. Only you see this.', 'bignall-recommendation-shelf' ) );
+						?>
 					</div>
-					<p class="description"><?php esc_html_e( 'Added to pasted links that don’t already have it. Not added to cloaked links.', 'bignall-recommendation-shelf' ); ?></p>
-					<label class="wtb-field"><span><?php esc_html_e( 'Extra disclosure', 'bignall-recommendation-shelf' ); ?></span>
-						<input type="text" class="large-text" name="<?php echo esc_attr( $n ); ?>[note]" value="<?php echo esc_attr( (string) $store['note'] ); ?>" />
-					</label>
-					<p class="description"><?php esc_html_e( 'Shown under the note whenever this source’s button shows. Amazon requires its own sentence.', 'bignall-recommendation-shelf' ); ?></p>
-				</details>
-			</td>
-			<td class="wtb-store-row__image">
-				<?php self::imageField( $n . '[image_id]', (int) $store['image_id'], __( 'Default image', 'bignall-recommendation-shelf' ) ); ?>
-			</td>
-			<td class="wtb-store-row__actions">
-				<button type="button" class="button-link button-link-delete wtb-store-row__remove"><?php esc_html_e( 'Remove', 'bignall-recommendation-shelf' ); ?></button>
-			</td>
-		</tr>
+					<div class="wtb-field"><span><?php esc_html_e( 'Button image', 'bignall-recommendation-shelf' ); ?></span>
+						<?php self::imageField( $n . '[image_id]', (int) $store['image_id'], __( 'Default image', 'bignall-recommendation-shelf' ) ); ?>
+					</div>
+					<label class="wtb-field wtb-field--inline wtb-store-row__enabled"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[enabled]" value="1" <?php checked( ! empty( $store['enabled'] ) ); ?> /> <?php esc_html_e( 'Show links from this source', 'bignall-recommendation-shelf' ); ?></label>
+					<label class="wtb-field wtb-field--inline wtb-store-row__affiliate"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[affiliate]" value="1" <?php checked( ! empty( $store['affiliate'] ) ); ?> /> <?php esc_html_e( 'These are affiliate links', 'bignall-recommendation-shelf' ); ?></label>
+					<div class="wtb-store-row__more">
+						<p class="description"><?php esc_html_e( 'Affiliate links are marked as sponsored, get your tag added, and show the disclosure note.', 'bignall-recommendation-shelf' ); ?></p>
+						<div class="wtb-store-row__tag">
+							<label class="wtb-field"><span><?php esc_html_e( 'Tag parameter', 'bignall-recommendation-shelf' ); ?></span>
+								<input type="text" class="wtb-field__short" name="<?php echo esc_attr( $n ); ?>[tag_param]" value="<?php echo esc_attr( (string) $store['tag_param'] ); ?>" placeholder="tag" />
+							</label>
+							<label class="wtb-field"><span><?php esc_html_e( 'Your tag', 'bignall-recommendation-shelf' ); ?></span>
+								<input type="text" class="regular-text" name="<?php echo esc_attr( $n ); ?>[tag_value]" value="<?php echo esc_attr( (string) $store['tag_value'] ); ?>" placeholder="yourname-20" />
+							</label>
+						</div>
+						<p class="description"><?php esc_html_e( 'Added to pasted links that don’t already have it. Not added to cloaked links.', 'bignall-recommendation-shelf' ); ?></p>
+						<label class="wtb-field"><span><?php esc_html_e( 'Extra disclosure', 'bignall-recommendation-shelf' ); ?></span>
+							<input type="text" class="large-text" name="<?php echo esc_attr( $n ); ?>[note]" value="<?php echo esc_attr( (string) $store['note'] ); ?>" />
+						</label>
+						<p class="description"><?php esc_html_e( 'Shown under the note whenever this source’s button shows. Amazon requires its own sentence.', 'bignall-recommendation-shelf' ); ?></p>
+					</div>
+					<h3 class="wtb-store-row__heading"><?php esc_html_e( 'Store page', 'bignall-recommendation-shelf' ); ?></h3>
+					<p class="description">
+						<?php
+						$page = StorePages::url( (string) $store['id'] );
+						if ( '' !== $page ) {
+							printf( '<a href="%1$s">%1$s</a>', esc_url( $page ) );
+						} elseif ( ! empty( $store['enabled'] ) ) {
+							esc_html_e( 'Add a description or a review and save, and this store gets its own page with its main link and your items from it.', 'bignall-recommendation-shelf' );
+						} else {
+							esc_html_e( 'No page while “Show links from this source” is off.', 'bignall-recommendation-shelf' );
+						}
+						?>
+					</p>
+					<?php
+					self::textareaField( $n . '[description]', (string) $store['description'], __( 'Store description', 'bignall-recommendation-shelf' ), __( 'What this store is and what it sells. HTML is allowed.', 'bignall-recommendation-shelf' ), 4 );
+					self::textareaField( $n . '[review]', (string) $store['review'], __( 'Store review', 'bignall-recommendation-shelf' ), __( 'What you think of this store. HTML is allowed.', 'bignall-recommendation-shelf' ), 6 );
+					self::textareaField( $n . '[private_notes]', (string) $store['private_notes'], __( 'Private notes', 'bignall-recommendation-shelf' ), __( 'Just for you: never shown on your site. Included in the Move or back up file.', 'bignall-recommendation-shelf' ), 3 );
+					?>
+					<p class="wtb-store-row__actions"><button type="button" class="button-link button-link-delete wtb-store-row__remove"><?php esc_html_e( 'Remove this link source', 'bignall-recommendation-shelf' ); ?></button></p>
+				</div>
+			</details>
+		</div>
 		<?php
 	}
 
@@ -371,7 +435,7 @@ final class SettingsPage {
 			<form method="post" action="options.php">
 				<?php settings_fields( Stores::GROUP ); ?>
 
-								<p class="description"><?php esc_html_e( 'A link source is a place your links go: a store, a marketplace, a maker’s own site. Drag to set the order they’re offered in when adding a link to an item. A link only shows if it goes to one of its source’s domains (subdomains count). Leave Domains empty to accept any site.', 'bignall-recommendation-shelf' ); ?></p>
+				<p class="description"><?php esc_html_e( 'A link source is a place your links go: a store, a marketplace, a maker’s own site. Click one to open it, and drag to set the order they’re offered in when adding a link to an item. A link only shows if it goes to one of its source’s domains (subdomains count). Leave Domains empty to accept any site.', 'bignall-recommendation-shelf' ); ?></p>
 				<div class="wtb-logos">
 					<p class="description"><?php
 						printf(
@@ -387,23 +451,13 @@ final class SettingsPage {
 					</p>
 				</div>
 				<input type="hidden" name="<?php echo esc_attr( Stores::OPTION ); ?>[__keep]" value="" />
-				<table class="widefat wtb-stores">
-					<thead>
-						<tr>
-							<th class="wtb-store-row__handle"><span class="screen-reader-text"><?php esc_html_e( 'Order', 'bignall-recommendation-shelf' ); ?></span></th>
-							<th><?php esc_html_e( 'Link source', 'bignall-recommendation-shelf' ); ?></th>
-							<th><?php esc_html_e( 'Button image', 'bignall-recommendation-shelf' ); ?></th>
-							<th><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'bignall-recommendation-shelf' ); ?></span></th>
-						</tr>
-					</thead>
-					<tbody class="wtb-stores__rows">
-						<?php
-						foreach ( Stores::all() as $i => $store ) {
-							self::storeRow( (string) $i, $store );
-						}
-						?>
-					</tbody>
-				</table>
+				<div class="wtb-stores__rows">
+					<?php
+					foreach ( Stores::all() as $i => $store ) {
+						self::storeRow( (string) $i, $store );
+					}
+					?>
+				</div>
 				<p><button type="button" class="button wtb-stores__add" aria-expanded="false" aria-controls="wtb-store-picker"><?php esc_html_e( 'Add a link source', 'bignall-recommendation-shelf' ); ?></button></p>
 				<div class="wtb-store-picker" id="wtb-store-picker" hidden>
 					<p class="wtb-store-picker__title"><strong><?php esc_html_e( 'Which one?', 'bignall-recommendation-shelf' ); ?></strong> <?php esc_html_e( 'These come with their domains (and Amazon with its tag and disclosure) filled in.', 'bignall-recommendation-shelf' ); ?></p>
@@ -415,7 +469,7 @@ final class SettingsPage {
 					</div>
 					<p><button type="button" class="button-link wtb-store-picker__cancel"><?php esc_html_e( 'Cancel', 'bignall-recommendation-shelf' ); ?></button></p>
 				</div>
-				<template id="wtb-store-template"><?php self::storeRow( '__i__', Stores::blank() ); ?></template>
+				<template id="wtb-store-template"><?php self::storeRow( '__i__', Stores::blank(), true ); ?></template>
 
 				<h2><?php esc_html_e( 'Default image', 'bignall-recommendation-shelf' ); ?></h2>
 				<table class="form-table">

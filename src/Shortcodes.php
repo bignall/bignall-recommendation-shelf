@@ -10,6 +10,9 @@
  *   [bignall_rs_disclosure]                                the list page disclosure from settings
  *   [bignall_rs_back label="← All items"]                 a link back to the list page
  *   [bignall_rs_categories all="Everything"]               links to the list page and each category
+ *   [bignall_rs_store]                                     the current store page's description, link and review
+ *   [bignall_rs_store id="amazon"]                         the same for a chosen link source, anywhere
+ *   [bignall_rs_store show="about"]                        just the logo, description and link; show="review" for the review
  *
  * @package BignallRS
  */
@@ -29,6 +32,7 @@ final class Shortcodes {
 			'_disclosure' => array( Render::class, 'disclosure' ),
 			'_back'       => array( self::class, 'back' ),
 			'_categories' => array( self::class, 'categories' ),
+			'_store'      => array( self::class, 'store' ),
 		);
 		foreach ( $codes as $suffix => $callback ) {
 			add_shortcode( 'bignall_rs' . $suffix, $callback );
@@ -113,6 +117,13 @@ final class Shortcodes {
 	public static function categories( $atts ): string {
 		$atts = shortcode_atts( array( 'all' => '' ), (array) $atts, 'bignall_rs_categories' );
 		return Render::categories( (string) $atts['all'] );
+	}
+
+	/** @param array<string, string>|string $atts */
+	public static function store( $atts ): string {
+		$atts  = shortcode_atts( array( 'id' => '', 'show' => 'all' ), (array) $atts, 'bignall_rs_store' );
+		$store = '' !== $atts['id'] ? Stores::find( sanitize_key( (string) $atts['id'] ) ) : StorePages::current();
+		return null !== $store ? StorePages::render( $store, (string) $atts['show'] ) : '';
 	}
 
 	/** @param array<string, string>|string $atts */

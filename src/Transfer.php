@@ -271,7 +271,7 @@ final class Transfer {
 				++$report['stores'];
 			} else {
 				// Keep this site's store, but fill in what it's missing.
-				foreach ( array( 'tag_param', 'tag_value', 'note', 'domains' ) as $field ) {
+				foreach ( array( 'tag_param', 'tag_value', 'note', 'domains', 'store_url', 'info_url', 'private_notes', 'description', 'review' ) as $field ) {
 					if ( '' === (string) $stores[ $found ][ $field ] && '' !== (string) ( $row[ $field ] ?? '' ) ) {
 						$stores[ $found ][ $field ] = $row[ $field ];
 					}

@@ -1,6 +1,7 @@
 <?php
 /**
- * Basic templates for block themes (WordPress 6.7+): an item's own page and the list page.
+ * Basic templates for block themes (WordPress 6.7+): an item's own page, the list page and
+ * a store's page.
  *
  * They are registered, not saved, so they cost nothing until used, and a template the site
  * already has (or edits in the Site Editor) always wins. Category pages use the list template
@@ -55,6 +56,14 @@ final class Templates {
 				'content'     => self::archive(),
 			)
 		);
+		register_block_template(
+			self::NAMESPACE . '//taxonomy-' . StorePages::TAXONOMY,
+			array(
+				'title'       => __( 'Recommendation Shelf store', 'bignall-recommendation-shelf' ),
+				'description' => __( 'A store’s own page: its description, link and review, then the items it has.', 'bignall-recommendation-shelf' ),
+				'content'     => self::store(),
+			)
+		);
 	}
 
 	/** Block markup for an item's own page. */
@@ -90,12 +99,8 @@ HTML;
 
 	/** Block markup for the list page and item categories. */
 	public static function archive(): string {
-		$none = esc_html__( 'Nothing here yet.', 'bignall-recommendation-shelf' );
-		$html = <<<'HTML'
-<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
-
-<!-- wp:group {"tagName":"main","className":"wtb-template wtb-template--list","layout":{"type":"constrained"}} -->
-<main class="wp-block-group wtb-template wtb-template--list"><!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+		$top = <<<'HTML'
+<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
 
 <!-- wp:term-description /-->
 
@@ -110,12 +115,47 @@ HTML;
 <!-- wp:shortcode -->
 [bignall_rs_categories]
 <!-- /wp:shortcode -->
+HTML;
+		return self::page( 'list', $top, 2 );
+	}
+
+	/** Block markup for a store's page. */
+	public static function store(): string {
+		$top = <<<'HTML'
+<!-- wp:shortcode -->
+[bignall_rs_back]
+<!-- /wp:shortcode -->
+
+<!-- wp:query-title {"type":"archive","showPrefix":false} /-->
+
+<!-- wp:shortcode -->
+[bignall_rs_disclosure]
+<!-- /wp:shortcode -->
+
+<!-- wp:shortcode -->
+[bignall_rs_store]
+<!-- /wp:shortcode -->
+
+<!-- wp:heading {"align":"wide"} -->
+<h2 class="wp-block-heading alignwide">%PICKS%</h2>
+<!-- /wp:heading -->
+HTML;
+		return self::page( 'store', str_replace( '%PICKS%', esc_html__( 'Picks from this store', 'bignall-recommendation-shelf' ), $top ), 3 );
+	}
+
+	/** Header, a top section, the grid of items and footer. */
+	private static function page( string $kind, string $top, int $level ): string {
+		$html = <<<'HTML'
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"wtb-template wtb-template--%KIND%","layout":{"type":"constrained"}} -->
+<main class="wp-block-group wtb-template wtb-template--%KIND%">%TOP%
 
 <!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"bignall_rs_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"wtb-template__list"} -->
 <div class="wp-block-query alignwide wtb-template__list"><!-- wp:post-template {"layout":{"type":"grid","columnCount":3}} -->
 <!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","scale":"contain","className":"wtb-template__photo"} /-->
 
-<!-- wp:post-title {"level":2,"isLink":true,"className":"wtb-template__title"} /-->
+<!-- wp:post-title {"level":%LEVEL%,"isLink":true,"className":"wtb-template__title"} /-->
 
 <!-- wp:post-excerpt /-->
 
@@ -140,7 +180,15 @@ HTML;
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->
 HTML;
-		return str_replace( '%NONE%', $none, $html );
+		return strtr(
+			$html,
+			array(
+				'%KIND%'  => $kind,
+				'%TOP%'   => $top,
+				'%LEVEL%' => (string) $level,
+				'%NONE%'  => esc_html__( 'Nothing here yet.', 'bignall-recommendation-shelf' ),
+			)
+		);
 	}
 
 	/**

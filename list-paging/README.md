@@ -5,7 +5,7 @@ For when your recommendations list gets long. It splits the list into pages:
 - **For visitors:** a **Show more** button loads the next items onto the same page.
 - **For search engines:** each page also has its own address, such as `/picks/page/2/`, linked by page numbers under the button.
 
-Category pages work the same way. Nothing shows until there are more items than fit on one page.
+Category and store pages work the same way. Nothing shows until there are more items than fit on one page.
 
 **Do you need it?** If you use the plugin's own block theme list page, you already have separate pages with previous, next and number links. Use this if you want the Show more button too, or if your list page comes from Etch, a page builder or your own theme.
 

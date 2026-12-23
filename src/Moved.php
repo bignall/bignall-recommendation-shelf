@@ -1,7 +1,7 @@
 <?php
 /**
  * After moving Recommendation Shelf to another site: send visitors from this site's item pages, list
- * page and category pages to the same place on the new site, with a permanent (301) redirect,
+ * page, category and store pages to the same place on the new site, with a permanent (301) redirect,
  * so old links and search results keep working.
  *
  * Set under General Settings → Web address → Moved to. Items keep their names (slugs) when
@@ -38,6 +38,9 @@ final class Moved {
 		} elseif ( is_tax( Items::TAXONOMY ) ) {
 			$term = get_queried_object();
 			$to   = $term instanceof \WP_Term ? $base . 'category/' . $term->slug . '/' : $base;
+		} elseif ( is_tax( StorePages::TAXONOMY ) ) {
+			$term = get_queried_object();
+			$to   = $term instanceof \WP_Term ? $base . 'store/' . $term->slug . '/' : $base;
 		} elseif ( is_post_type_archive( Items::POST_TYPE ) ) {
 			$to = $base;
 		}

@@ -7,6 +7,7 @@ A WordPress plugin for the things you recommend: a shelf of picks, each with a p
 ![An item in a blog post: photo, title, description, buttons and disclosure notes](site/assets/img/item-card.png)
 
 - **Link sources, set up once:** the stores and sites your links go to, each with a button image, allowed domains and, for affiliate links, your tag and extra disclosure.
+- **A page for each store:** add a description or a review to a link source and it gets its own page, with its link and every item you recommend from it.
 - **Add a link, pick where it goes:** each item lists only its own links, in the order you drag them into.
 - **Only working links show:** each link must go to its source's own site, and the editor says why any link is hidden.
 - **Disclosures built in:** your note under the buttons whenever an affiliate link shows, plus Amazon's required Associates sentence whenever an Amazon button shows.

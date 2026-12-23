@@ -87,9 +87,16 @@ final class Items {
 	 * @return list<string>
 	 */
 	public static function categoryTemplates( array $templates ): array {
-		if ( ! is_tax( self::TAXONOMY ) ) {
-			return $templates;
-		}
+		return is_tax( self::TAXONOMY ) ? self::withListTemplate( $templates ) : $templates;
+	}
+
+	/**
+	 * Put the item list's template just ahead of the generic taxonomy one.
+	 *
+	 * @param list<string> $templates Template candidates, most specific first.
+	 * @return list<string>
+	 */
+	public static function withListTemplate( array $templates ): array {
 		$list = 'archive-' . self::POST_TYPE . '.php';
 		$at   = array_search( 'taxonomy.php', $templates, true );
 		if ( false === $at ) {

@@ -20,6 +20,7 @@ final class App {
 
 
 		Items::init();
+		StorePages::init();
 		Settings::init();
 		Render::init();
 		Shortcodes::init();

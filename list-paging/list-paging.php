@@ -16,7 +16,7 @@ add_action( 'pre_get_posts', function ( $query ) {
 	if ( is_admin() || ! $query->is_main_query() || $query->is_feed() ) {
 		return;
 	}
-	if ( $query->is_post_type_archive( 'bignall_rs_item' ) || $query->is_tax( 'bignall_rs_category' ) ) {
+	if ( $query->is_post_type_archive( 'bignall_rs_item' ) || $query->is_tax( array( 'bignall_rs_category', 'bignall_rs_store' ) ) ) {
 		$query->set( 'posts_per_page', $per_page );
 	}
 } );
@@ -38,7 +38,7 @@ add_shortcode( 'bignall_rs_pages', function ( $atts ) {
 		'bignall_rs_pages'
 	);
 	$total = (int) $wp_query->max_num_pages;
-	if ( $total < 2 || ! ( is_post_type_archive( 'bignall_rs_item' ) || is_tax( 'bignall_rs_category' ) ) ) {
+	if ( $total < 2 || ! ( is_post_type_archive( 'bignall_rs_item' ) || is_tax( array( 'bignall_rs_category', 'bignall_rs_store' ) ) ) ) {
 		return '';
 	}
 
@@ -61,7 +61,7 @@ add_shortcode( 'bignall_rs_pages', function ( $atts ) {
 
 /* The look, using your theme's own font and text color. */
 add_action( 'wp_head', function () {
-	if ( ! is_post_type_archive( 'bignall_rs_item' ) && ! is_tax( 'bignall_rs_category' ) ) {
+	if ( ! is_post_type_archive( 'bignall_rs_item' ) && ! is_tax( array( 'bignall_rs_category', 'bignall_rs_store' ) ) ) {
 		return;
 	}
 	?>
@@ -81,7 +81,7 @@ add_action( 'wp_head', function () {
 
 /* The button adds the next page's items here. Without JavaScript it opens the next page instead. */
 add_action( 'wp_footer', function () {
-	if ( ! is_post_type_archive( 'bignall_rs_item' ) && ! is_tax( 'bignall_rs_category' ) ) {
+	if ( ! is_post_type_archive( 'bignall_rs_item' ) && ! is_tax( array( 'bignall_rs_category', 'bignall_rs_store' ) ) ) {
 		return;
 	}
 	?>

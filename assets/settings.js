@@ -9,14 +9,26 @@
 	$rows.sortable( {
 		handle: '.wtb-store-row__handle',
 		axis: 'y',
-		helper: function ( e, tr ) {
-			// Keep cell widths while dragging.
-			tr.children().each( function () {
-				$( this ).width( $( this ).width() );
-			} );
-			return tr;
-		},
+		forcePlaceholderSize: true,
 	} );
+
+	// Keep a source's bar in step with its name and image fields.
+	function syncBar( $row ) {
+		var $title = $row.find( '.wtb-store-row__title' );
+		$title.text( $.trim( $row.find( '.wtb-store-row__name' ).val() || '' ) || $title.data( 'empty' ) );
+		$row.find( '.wtb-store-row__thumb' ).empty().append( $row.find( '.wtb-image__preview img' ).clone() );
+	}
+
+	$rows.on( 'input', '.wtb-store-row__name', function () {
+		syncBar( $( this ).closest( '.wtb-store-row' ) );
+	} );
+
+	function showImage( $box, id, src ) {
+		$box.find( '.wtb-image__id' ).val( id );
+		$box.find( '.wtb-image__preview' ).empty().append( $( '<img alt="">' ).attr( 'src', src ) );
+		$box.find( '.wtb-image__remove' ).prop( 'hidden', false );
+		syncBar( $box.closest( '.wtb-store-row' ) );
+	}
 
 	var catalog = l10n.catalog || [];
 	var $picker = $( '.wtb-store-picker' );
@@ -43,7 +55,7 @@
 	function togglePicker( open ) {
 		if ( open ) {
 			var have = {};
-			$rows.children( 'tr' ).each( function () {
+			$rows.children( '.wtb-store-row' ).each( function () {
 				have[ rowId( $( this ) ) ] = true;
 			} );
 			$picker.find( '.wtb-store-picker__store' ).each( function () {
@@ -83,14 +95,12 @@
 		$row.find( 'input[name$="[domains]"]' ).val( store.domains );
 		$row.find( 'input[name$="[tag_param]"]' ).val( store.tag_param );
 		$row.find( 'input[name$="[note]"]' ).val( store.note );
-		if ( store.tag_param || store.note ) {
-			$row.find( '.wtb-store-row__more' ).prop( 'open', true );
-		}
+		syncBar( $row );
 		$row.find( '.wtb-store-row__name' ).trigger( 'focus' );
 	} );
 
 	$rows.on( 'click', '.wtb-store-row__remove', function () {
-		var $row = $( this ).closest( 'tr' );
+		var $row = $( this ).closest( '.wtb-store-row' );
 		var named = $.trim( $row.find( '.wtb-store-row__name' ).val() ) !== '';
 		if ( named && ! window.confirm( l10n.confirmDrop ) ) {
 			return;
@@ -110,9 +120,7 @@
 		frame.on( 'select', function () {
 			var att = frame.state().get( 'selection' ).first().toJSON();
 			var src = ( att.sizes && att.sizes.medium ? att.sizes.medium.url : att.url );
-			$box.find( '.wtb-image__id' ).val( att.id );
-			$box.find( '.wtb-image__preview' ).empty().append( $( '<img alt="">' ).attr( 'src', src ) );
-			$box.find( '.wtb-image__remove' ).prop( 'hidden', false );
+			showImage( $box, att.id, src );
 		} );
 		frame.open();
 	} );
@@ -123,6 +131,7 @@
 		$box.find( '.wtb-image__id' ).val( '0' );
 		$box.find( '.wtb-image__preview' ).html( $box.find( '.wtb-image__empty-tpl' ).html() );
 		$( this ).prop( 'hidden', true );
+		syncBar( $box.closest( '.wtb-store-row' ) );
 	} );
 
 	// Upload one image file into the Media Library; resolves with the attachment JSON.
@@ -142,9 +151,7 @@
 	function setImage( $box, att ) {
 		var sizes = att.media_details && att.media_details.sizes;
 		var src = sizes && sizes.medium ? sizes.medium.source_url : att.source_url;
-		$box.find( '.wtb-image__id' ).val( att.id );
-		$box.find( '.wtb-image__preview' ).empty().append( $( '<img alt="">' ).attr( 'src', src ) );
-		$box.find( '.wtb-image__remove' ).prop( 'hidden', false );
+		showImage( $box, att.id, src );
 	}
 
 	function failText( file, xhr ) {
@@ -197,7 +204,7 @@
 		if ( ! files.length ) {
 			return;
 		}
-		$rows.children( 'tr' ).each( function () {
+		$rows.children( '.wtb-store-row' ).each( function () {
 			var $row = $( this );
 			var id = rowId( $row );
 			var store = known( id );

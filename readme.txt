@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.16.1
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Bignall Recommendation Shelf keeps your recommendations in one place: the books,
 
 * A Recommendation Shelf menu with its own items at /picks/your-item/, a list page at /picks/ and categories at /picks/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
 * Link sources are set up once in Recommendation Shelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
+* Store pages: give a link source a description or a review and it gets its own page at /picks/store/name/, with its link and every item that links to it. Each source also has private notes and a link to its affiliate page, which only you see.
 * On each item, choose Add a link, pick where it goes, and paste the link. Drag the links into the order they should show. A link only shows when it's a full web address on one of its source's domains, and the editor says which links show and why the others don't.
 * The item editor is in tabs: Links, Short description and Social posts, with add-ons adding their own.
 * Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
@@ -60,7 +61,7 @@ On an item's own page the buy box is added after the content (turn this off in s
 
 Blocks: "Recommendation Shelf item" (choose an item; show the full card or just the buttons) and "Recommendation Shelf: Buttons" (the buttons for the current item, for templates and Query Loops; heading and disclosure notes can be switched off).
 
-Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page and the list page (also used for categories). Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `bignall_rs_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
+Templates: with a block theme on WordPress 6.7+, the plugin supplies basic templates for an item's page, the list page (also used for categories) and store pages. Your theme's own templates, or ones you edit in the Site Editor, take over. Turn them off with the `bignall_rs_block_templates` filter. The list page title, introduction and disclosure are set in General Settings → List page.
 
 Shortcodes:
 
@@ -73,6 +74,8 @@ Shortcodes:
     [bignall_rs_disclosure]                                     list page disclosure, link and source disclosures
     [bignall_rs_back label="← All items"]                      link back to the list page
     [bignall_rs_categories all="Everything"]                    links to the list page and each category
+    [bignall_rs_store]                                          the current store page's logo, description, link and review
+    [bignall_rs_store id="amazon" show="about"]                 a chosen store's, anywhere; show="about" or "review" for one part
 
 The shortcodes from before 0.15.0 ([where_to_buy …]) are changed to these names in your posts, templates and widgets when you update.
 
@@ -90,6 +93,7 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_item_link_fields( $source, $entry, $post )`: print extra fields under a link in the item editor.
 * `bignall_rs_item_links_saved( $post_id, $links, $submitted )`: runs after the item editor saves the links. `$submitted` holds the posted rows, each value already sanitized as plain text.
 * `bignall_rs_box_html( $html, $item_id )`, `bignall_rs_card_html( $html, $item_id )`, `bignall_rs_disclosure_html( $html )`: filter the output.
+* `bignall_rs_store_html( $html, $store, $show )`: filter a store's section on its page.
 * `bignall_rs_block_templates` (default true): register the basic block theme templates.
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
 * `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
@@ -114,9 +118,16 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 1. An item on a post: your photo, a short description, a button for each link and the disclosure note.
 2. Editing an item: add a link from a link source, put the links in order, and see which will show and why the others won't.
-3. Link Sources: each source's domains, whether its links are affiliate links, its affiliate tag and extra disclosure.
+3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.17.0 =
+* Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its button image, description, main link, review and every item that links to it. Sources without either don't get a page.
+* Link Sources is tidier: each source is a bar with its button image and name that opens to its settings.
+* New fields for each link source: main store link, store description and store review (both can use HTML), and two only you see, an affiliate or information page and private notes. They're all included in Move or back up.
+* New shortcode [bignall_rs_store] and filter `bignall_rs_store_html`.
+* The list paging download covers store pages too. If you use it, replace your copy of the snippet.
 
 = 0.16.1 =
 * Works with Bignall Offer Links, the new name of Offer Link Cloaker. Versions from before the rename keep working too.

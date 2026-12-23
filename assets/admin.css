@@ -38,25 +38,40 @@
 .wtb-status__detail { display: block; margin-top: 4px; font-size: 12px; color: #50575e; }
 
 /* Settings: stores */
-.wtb-stores { max-width: 1100px; }
-.wtb-stores td { vertical-align: top; padding-top: 14px; padding-bottom: 14px; }
-.wtb-stores__rows tr { background: #fff; }
-.wtb-stores__rows tr:nth-child(even) { background: #f6f7f7; }
-.wtb-store-row__handle { width: 24px; cursor: move; color: #8c8f94; }
-.wtb-store-row__image { width: 220px; }
-.wtb-store-row__actions { width: 70px; text-align: right; }
+.wtb-stores__rows { max-width: 1100px; margin: 16px 0; }
+.wtb-store-row { display: flex; margin: 0 0 8px; background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; }
+.wtb-store-row.ui-sortable-helper { box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.wtb-store-row.ui-sortable-placeholder { visibility: visible !important; background: #f6f7f7; border-style: dashed; }
+.wtb-store-row__handle { flex: none; box-sizing: border-box; width: 36px; padding: 18px 0 0 10px; cursor: move; color: #646970; }
+.wtb-store-row__panel { flex: 1; min-width: 0; }
+.wtb-store-row__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 8px 12px; cursor: pointer; list-style: none; border-radius: 6px; }
+.wtb-store-row__bar::-webkit-details-marker { display: none; }
+.wtb-store-row__bar::after { content: "\f140"; margin-left: auto; font: 20px/1 dashicons; color: #50575e; }
+.wtb-store-row__panel[open] > .wtb-store-row__bar::after { content: "\f142"; }
+.wtb-store-row__bar:hover .wtb-store-row__title { color: #2271b1; }
+.wtb-store-row__bar:focus-visible { outline: 2px solid #2271b1; outline-offset: -2px; }
+.wtb-store-row__thumb { display: flex; align-items: center; justify-content: center; width: 96px; height: 40px; }
+.wtb-store-row__thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.wtb-store-row__title { font-size: 14px; overflow-wrap: anywhere; }
+.wtb-store-row__body { padding: 16px 16px 12px 12px; border-top: 1px solid #dcdcde; }
+.wtb-store-row__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 4px 20px; }
+.wtb-store-row__body .wtb-field { margin-bottom: 14px; }
+.wtb-store-row__body .wtb-field--inline { margin-bottom: 8px; }
+.wtb-store-row__body .wtb-field label > span { display: block; font-weight: 600; margin-bottom: 2px; }
+.wtb-store-row__more { margin: 0 0 16px 24px; }
+.wtb-store-row__more .description { margin: 0 0 12px; }
+.wtb-store-row__more .wtb-field { max-width: 100%; margin-bottom: 4px; }
+.wtb-store-row__more .regular-text { max-width: 100%; }
+.wtb-store-row__actions { margin: 0; }
 .wtb-field { display: block; margin-bottom: 8px; }
 .wtb-field > span { display: block; font-weight: 600; margin-bottom: 2px; }
 .wtb-field--inline { font-weight: normal; }
-.wtb-store-row__more summary { cursor: pointer; color: #2271b1; margin: 4px 0 8px; }
 .wtb-store-row__tag { display: flex; gap: 12px; flex-wrap: wrap; }
-.wtb-store-row__tag .wtb-field { margin-bottom: 0; }
 
 .wtb-image { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wtb-image__preview { display: flex; align-items: center; justify-content: center; width: 140px; height: 56px; border: 1px dashed #c3c4c7; border-radius: 6px; background: #fff; overflow: hidden; }
 .wtb-image__preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .wtb-image__empty { font-size: 11px; color: #8c8f94; text-align: center; padding: 0 6px; }
-.ui-sortable-helper { display: table; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
 .wtb-field__short { width: 7em; }
 .wtb-slug { width: 16em; margin: 0 2px; }
 
@@ -95,7 +110,9 @@
 	width: 9rem;
 }
 
-/* Link sources: the tag and extra disclosure only matter for affiliate links. */
+/* Link sources: the tag and extra disclosure only matter for affiliate links, and the bar's labels follow the tick boxes. */
 .wtb-store-row:has(.wtb-store-row__affiliate input:not(:checked)) .wtb-store-row__more,
-.wtb-store-row:has(.wtb-store-row__affiliate input:not(:checked)) .wtb-store-row__affiliate-help { display: none; }
-.wtb-store-row__affiliate-help { margin: 2px 0 6px 24px !important; }
+.wtb-store-row:has(.wtb-store-row__affiliate input:not(:checked)) .wtb-store-row__is-affiliate,
+.wtb-store-row:has(.wtb-store-row__enabled input:checked) .wtb-store-row__is-off { display: none; }
+.wtb-store-row__heading { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid #dcdcde; font-size: 14px; }
+.wtb-store-row__heading + .description { margin-bottom: 12px; overflow-wrap: anywhere; }

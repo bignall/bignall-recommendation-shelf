@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace BignallRS\Tests;
 
 use BignallRS\Items;
+use BignallRS\StorePages;
 use PHPUnit\Framework\TestCase;
 
 final class ListPagingTest extends TestCase {
@@ -19,9 +20,10 @@ final class ListPagingTest extends TestCase {
 	public function testUsesThePluginsPostTypeAndTaxonomy(): void {
 		$code = (string) file_get_contents( self::SNIPPET );
 		preg_match_all( "/is_post_type_archive\( '([^']+)' \)/", $code, $types );
-		preg_match_all( "/is_tax\( '([^']+)' \)/", $code, $taxonomies );
+		preg_match_all( "/is_tax\( array\( '([^']+)', '([^']+)' \) \)/", $code, $taxonomies );
 		$this->assertSame( array( Items::POST_TYPE ), array_values( array_unique( $types[1] ) ) );
 		$this->assertSame( array( Items::TAXONOMY ), array_values( array_unique( $taxonomies[1] ) ) );
+		$this->assertSame( array( StorePages::TAXONOMY ), array_values( array_unique( $taxonomies[2] ) ) );
 	}
 
 	public function testImportFileHoldsTheSameCode(): void {

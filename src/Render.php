@@ -27,7 +27,7 @@ final class Render {
 		}
 	}
 
-	private static function useStyle(): void {
+	public static function useStyle(): void {
 		self::registerStyle();
 		wp_enqueue_style( 'bignall-rs-public' );
 	}
@@ -182,8 +182,15 @@ final class Render {
 		return $type ? (string) $type->labels->name : __( 'Picks', 'bignall-recommendation-shelf' );
 	}
 
-	/** List page introduction as paragraphs, or ''. Not shown on category pages, which have their own description. */
+	/**
+	 * List page introduction as paragraphs, or ''. Not shown on category pages, which have their own
+	 * description. On a store's page (when it uses the list template) it's the store's section.
+	 */
 	public static function intro(): string {
+		$store = StorePages::current();
+		if ( null !== $store ) {
+			return StorePages::render( $store );
+		}
 		$intro = is_tax( Items::TAXONOMY ) ? '' : trim( (string) Settings::get( 'archive_intro' ) );
 		return '' === $intro ? '' : '<div class="wtb-intro">' . wpautop( esc_html( $intro ) ) . '</div>';
 	}

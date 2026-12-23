@@ -24,15 +24,20 @@ final class Stores {
 	/** @return array<string, string|int> One empty store, with every field. */
 	public static function blank(): array {
 		return array(
-			'id'        => '',
-			'name'      => '',
-			'enabled'   => 1,
-			'affiliate' => 1,
-			'image_id'  => 0,
-			'domains'   => '',
-			'tag_param' => '',
-			'tag_value' => '',
-			'note'      => '',
+			'id'            => '',
+			'name'          => '',
+			'enabled'       => 1,
+			'affiliate'     => 1,
+			'image_id'      => 0,
+			'domains'       => '',
+			'tag_param'     => '',
+			'tag_value'     => '',
+			'note'          => '',
+			'store_url'     => '', // The store's main page.
+			'info_url'      => '', // Its affiliate program, or another page about it.
+			'private_notes' => '', // Only for the admin screen: never output on the site.
+			'description'   => '', // HTML.
+			'review'        => '', // HTML.
 		);
 	}
 
@@ -190,6 +195,15 @@ final class Stores {
 		return array_values( array_filter( $parts ) );
 	}
 
+	/** A pasted web address, with https:// added when it has no scheme; '' when it isn't http(s). */
+	private static function sanitizeUrl( string $url ): string {
+		$url = trim( $url );
+		if ( '' !== $url && ! preg_match( '#^[a-z][a-z0-9+.-]*:(?!\d)#i', $url ) ) {
+			$url = 'https://' . ltrim( $url, '/' );
+		}
+		return esc_url_raw( $url, array( 'https', 'http' ) );
+	}
+
 	/**
 	 * @param mixed $input Raw form rows, in the order shown on the settings page.
 	 * @return list<array<string, string|int>>
@@ -222,15 +236,20 @@ final class Stores {
 			$domains = array_filter( $domains, static fn ( string $d ): bool => (bool) preg_match( '/^[a-z0-9.-]+\.[a-z]{2,}$/', $d ) );
 
 			$out[] = array(
-				'id'        => $id,
-				'name'      => $name,
-				'enabled'   => empty( $row['enabled'] ) ? 0 : 1,
-				'affiliate' => empty( $row['affiliate'] ) ? 0 : 1,
-				'image_id'  => absint( $row['image_id'] ?? 0 ),
-				'domains'   => implode( ', ', $domains ),
-				'tag_param' => preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $row['tag_param'] ?? '' ) ) ?? '',
-				'tag_value' => sanitize_text_field( (string) ( $row['tag_value'] ?? '' ) ),
-				'note'      => sanitize_text_field( (string) ( $row['note'] ?? '' ) ),
+				'id'            => $id,
+				'name'          => $name,
+				'enabled'       => empty( $row['enabled'] ) ? 0 : 1,
+				'affiliate'     => empty( $row['affiliate'] ) ? 0 : 1,
+				'image_id'      => absint( $row['image_id'] ?? 0 ),
+				'domains'       => implode( ', ', $domains ),
+				'tag_param'     => preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $row['tag_param'] ?? '' ) ) ?? '',
+				'tag_value'     => sanitize_text_field( (string) ( $row['tag_value'] ?? '' ) ),
+				'note'          => sanitize_text_field( (string) ( $row['note'] ?? '' ) ),
+				'store_url'     => self::sanitizeUrl( (string) ( $row['store_url'] ?? '' ) ),
+				'info_url'      => self::sanitizeUrl( (string) ( $row['info_url'] ?? '' ) ),
+				'private_notes' => sanitize_textarea_field( (string) ( $row['private_notes'] ?? '' ) ),
+				'description'   => trim( wp_kses_post( (string) ( $row['description'] ?? '' ) ) ),
+				'review'        => trim( wp_kses_post( (string) ( $row['review'] ?? '' ) ) ),
 			);
 		}
 

@@ -28,6 +28,7 @@
 		<ol>
 			<li><a href="#install">Install</a></li>
 			<li><a href="#stores">Set up stores</a></li>
+			<li><a href="#store-pages">Store pages</a></li>
 			<li><a href="#general">General settings</a></li>
 			<li><a href="#items">Add an item</a></li>
 			<li><a href="#links">Which links show</a></li>
@@ -57,21 +58,33 @@
 		<p>You need PHP 8.1 or newer and WordPress 6.4 or newer. A <strong>Recommendation Shelf</strong> menu appears in the WordPress admin, with All Items, Add Item, Categories, General Settings and Link Sources.</p>
 
 		<h2 id="stores">Set up stores</h2>
-		<p>Open <strong>Recommendation Shelf → Link Sources</strong>. Amazon, Walmart, Best Buy, Target, Chewy and eBay are there to start with. For each store you can set:</p>
+		<p>Open <strong>Recommendation Shelf → Link Sources</strong>. Amazon, Walmart, Best Buy, Target, Chewy and eBay are there to start with, each as a bar with its button image and name. Click one to open it. For each store you can set:</p>
 		<table class="plain">
 			<tr><th>Name</th><td>Shown on the button, or as the image's alternative text.</td></tr>
 			<tr><th>Domains</th><td>The sites the store's links may go to, separated by commas, such as <code>amazon.com, amzn.to</code>. Subdomains count, so <code>amazon.com</code> also covers <code>www.amazon.com</code>. If you use an affiliate network's tracking links, add its domain too. Leave it empty to accept any site.</td></tr>
+			<tr><th>Main store link</th><td>The store's home page, or your affiliate link to it. Shown as a button on its <a href="#store-pages">store page</a>.</td></tr>
+			<tr><th>Affiliate or information page</th><td>Where you manage your affiliate account, or another page about this source. Only you see it, with a link to open it.</td></tr>
 			<tr><th>Show links from this source</th><td>Untick to hide its buttons everywhere without losing any links.</td></tr>
 			<tr><th>These are affiliate links</th><td>Tick for sources whose links earn you a commission. Their links are marked sponsored, get your tag, and bring up the disclosure note. Untick for ordinary links, such as a maker's own site.</td></tr>
 			<tr><th>Tag parameter and Your tag</th><td>Your affiliate tag, added to pasted links that don't already have one. For Amazon, the parameter is <code>tag</code> and your tag looks like <code>yourname-20</code>.</td></tr>
 			<tr><th>Extra disclosure</th><td>A sentence shown under the buttons whenever this store's button shows. Amazon's comes filled in.</td></tr>
 			<tr><th>Button image</th><td>A logo or picture for the button. <strong>Upload</strong> picks a file from your computer and adds it to the Media Library for you; <strong>Choose</strong> picks one already there. Without one, the store uses the default image (below), or a text button if there's no default image either.</td></tr>
+			<tr><th>Store description and Store review</th><td>Shown on the store's page. You can use HTML, such as links and bold text.</td></tr>
+			<tr><th>Private notes</th><td>Just for you, never shown on your site. They are included in the Move or back up file.</td></tr>
 		</table>
-		<p>Drag the handle on the left of a row to change the order sources are offered in when you add a link. The order of the buttons is set on each item. <strong>Add a link source</strong> offers a list of stores we know the details for (Amazon, Walmart, Best Buy, Target, Chewy, eBay, Etsy, Bookshop.org, Barnes &amp; Noble, The Home Depot, Lowe's, Costco, Petco, PetSmart and REI), with their domains filled in, or <strong>Your own</strong> to add any other site. Stores you already have are crossed out. <strong>Remove</strong> deletes a row. Renaming a store keeps the links you've already added to it.</p>
+		<p>Drag the handle on the left of a bar to change the order sources are offered in when you add a link. The order of the buttons is set on each item. <strong>Add a link source</strong> offers a list of stores we know the details for (Amazon, Walmart, Best Buy, Target, Chewy, eBay, Etsy, Bookshop.org, Barnes &amp; Noble, The Home Depot, Lowe's, Costco, Petco, PetSmart and REI), with their domains filled in, or <strong>Your own</strong> to add any other site. Stores you already have are crossed out. <strong>Remove this link source</strong>, at the bottom of an open source, deletes it. Renaming a store keeps the links you've already added to it.</p>
 		<p>The <strong>Default image</strong> at the bottom of the page is used, beside the store's name, for any store without its own image.</p>
-		<figure class="shot"><img src="assets/img/link-sources.png" alt="Link Sources with the Amazon row open, showing its domains, tag and extra disclosure." width="1200" height="1053" loading="lazy"></figure>
+		<figure class="shot"><img src="assets/img/link-sources.png" alt="Link Sources with Amazon open, showing its domains, links, button image, tag and extra disclosure." width="1200" height="986" loading="lazy"></figure>
 		<p><strong>Store logos:</strong> <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-store-logos.zip">download the store logos</a> for every store in the list except REI and Bookshop.org, with several versions of some (full logo, small icon, and white versions for dark buttons). Unzip it, then click <strong>Add logos from your computer</strong> at the top of Link Sources and select the PNG files: pick the whole <code>png</code> folder's files at once if you like. Each logo goes to the store it's named after (amazon.png to Amazon), using each store's main logo when you pick several versions. Then click <strong>Save Changes</strong>. To use a different version for one store, click <strong>Upload</strong> on that store. Use the PNGs: WordPress doesn't take SVG files unless a plugin allows them. The zip's README says where each logo came from and what it's best for.</p>
 		<div class="note"><p>Store logos are trademarks. Check each store's brand guidelines before using its logo, or use text buttons.</p></div>
+
+		<h2 id="store-pages">Store pages</h2>
+		<p>Add a description or a review to a link source and save, and that store gets its own page, such as <code>/picks/store/amazon/</code>. It shows the store's button image, description, a button to its main link, your review, and every item that links to it. The page's address is shown under <strong>Store page</strong> when you open the source.</p>
+		<ul>
+			<li>Items are added and removed as you edit their links.</li>
+			<li>A store with no description or review has no page. Neither does one with <strong>Show links from this source</strong> unticked.</li>
+			<li>To show a store's section somewhere else, use <code>[bignall_rs_store id="amazon"]</code>. The id is the last part of the page's address. Add <code>show="about"</code> for just the image, description and link, or <code>show="review"</code> for just the review.</li>
+		</ul>
 
 		<h2 id="general">General settings</h2>
 		<table class="plain">
@@ -144,7 +157,7 @@
 		<p>This works whether To-do Hub keeps the list on this site or sends tasks to a hub on another site. Turn it off under General Settings → To-do list.</p>
 
 		<h2 id="templates">Theme templates</h2>
-		<p>Page builders and block themes can lay out item pages themselves. Items are a post type called <code>bignall_rs_item</code>, so create a template for single <code>bignall_rs_item</code> posts, and one for its archive for the list page. In the template:</p>
+		<p>Page builders and block themes can lay out item pages themselves. Items are a post type called <code>bignall_rs_item</code>, so create a template for single <code>bignall_rs_item</code> posts, and one for its archive for the list page. Store pages are archives of the <code>bignall_rs_store</code> taxonomy: place <code>[bignall_rs_store]</code> above the list. Without a template of their own they use the list page's. In the item template:</p>
 		<ul>
 			<li>use the featured image, title and excerpt (the short description) as usual,</li>
 			<li>place <code>[bignall_rs_buttons]</code> where the buttons should go. In a list or loop, pass the item: <code>[bignall_rs_buttons id="…"]</code>,</li>
@@ -152,7 +165,7 @@
 		</ul>
 
 		<h2 id="paging">Long lists</h2>
-		<p>Once you have a lot of items, you can split the list into pages. The <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">list paging snippet</a> is a separate download that adds a <strong>Show more</strong> button, which loads the next items onto the same page, and gives each page its own address, such as <code>/picks/page/2/</code>, so search engines can index them all. Category pages work the same way. Nothing shows until there's more than one page of items.</p>
+		<p>Once you have a lot of items, you can split the list into pages. The <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">list paging snippet</a> is a separate download that adds a <strong>Show more</strong> button, which loads the next items onto the same page, and gives each page its own address, such as <code>/picks/page/2/</code>, so search engines can index them all. Category and store pages work the same way. Nothing shows until there's more than one page of items.</p>
 		<p>The plugin's own block theme list page already has separate pages with number links. Use the snippet there if you want the button too, or on any site where the list page comes from Etch, a page builder or your own theme.</p>
 		<ol>
 			<li><strong>Add the snippet.</strong> Unzip the download. With the Code Snippets plugin, go to <strong>Snippets → Import</strong>, choose <code>list-paging.code-snippets.json</code>, then turn the snippet on. Otherwise, copy everything after the first line of <code>list-paging.php</code> into your snippets plugin or your child theme's <code>functions.php</code>.</li>
@@ -173,6 +186,7 @@
 			<tr><th>REST</th><td>Items are at <code>/wp-json/wp/v2/bignall_rs_item</code>, with a read-only <code>bignall_rs_buttons</code> field listing the buttons that show (store, name, url, image).</td></tr>
 			<tr><th><code>bignall_rs_buttons</code></th><td>Filter the buttons for an item: <code>( $buttons, $item_id )</code>.</td></tr>
 			<tr><th><code>bignall_rs_box_html</code>, <code>bignall_rs_card_html</code></th><td>Filter the buy box and card markup: <code>( $html, $item_id )</code>.</td></tr>
+			<tr><th><code>bignall_rs_store_html</code></th><td>Filter a store's section on its page: <code>( $html, $store, $show )</code>.</td></tr>
 			<tr><th><code>bignall_rs_item_slug</code></th><td>Filter the URL slug.</td></tr>
 			<tr><th><code>bignall_rs_normalize_store_url</code></th><td>Filter a store link as an item is saved: <code>( $url, $pasted_url, $store )</code>. Return <code>$pasted_url</code> to keep links exactly as pasted.</td></tr>
 			<tr><th><code>bignall_rs_resolve_amazon_short_links</code></th><td>Return <code>false</code> to leave <code>amzn.to</code> and <code>a.co</code> links unshortened instead of following them.</td></tr>
