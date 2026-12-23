@@ -11,7 +11,7 @@ A WordPress plugin for the things you recommend: a shelf of picks, each with a p
 - **Only working links show:** each link must go to its source's own site, and the editor says why any link is hidden.
 - **Disclosures built in:** your note under the buttons whenever an affiliate link shows, plus Amazon's required Associates sentence whenever an Amazon button shows.
 - **Place items anywhere:** item pages, a list page, the Recommendation Shelf blocks, and shortcodes.
-- **Works with [Offer Link Cloaker](https://bignall.github.io/offer-link-cloaker/)** for counted, cloaked links.
+- **Works with [Bignall Offer Links](https://bignall.github.io/bignall-offer-links/)** for counted, cloaked links.
 - **Move to another site:** export everything to one file (images included) and import it elsewhere; the old site then redirects to the new one.
 - **Works with [To-do Hub](https://github.com/bignall/todo-hub):** adds a task when an item's links don't show or items are waiting for review, and marks it done when fixed.
 
