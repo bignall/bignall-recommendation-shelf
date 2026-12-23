@@ -71,6 +71,7 @@
 .wtb-image { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .wtb-image__preview { display: flex; align-items: center; justify-content: center; width: 140px; height: 56px; border: 1px dashed #c3c4c7; border-radius: 6px; background: #fff; overflow: hidden; }
 .wtb-image__preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.wtb-store-row__featured .wtb-image__preview { width: 240px; height: 135px; }
 .wtb-image__empty { font-size: 11px; color: #8c8f94; text-align: center; padding: 0 6px; }
 .wtb-field__short { width: 7em; }
 .wtb-slug { width: 16em; margin: 0 2px; }

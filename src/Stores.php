@@ -28,7 +28,8 @@ final class Stores {
 			'name'          => '',
 			'enabled'       => 1,
 			'affiliate'     => 1,
-			'image_id'      => 0,
+			'image_id'      => 0, // Button image.
+			'featured_id'   => 0, // Shown on the store's page.
 			'domains'       => '',
 			'tag_param'     => '',
 			'tag_value'     => '',
@@ -241,6 +242,7 @@ final class Stores {
 				'enabled'       => empty( $row['enabled'] ) ? 0 : 1,
 				'affiliate'     => empty( $row['affiliate'] ) ? 0 : 1,
 				'image_id'      => absint( $row['image_id'] ?? 0 ),
+				'featured_id'   => absint( $row['featured_id'] ?? 0 ),
 				'domains'       => implode( ', ', $domains ),
 				'tag_param'     => preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) ( $row['tag_param'] ?? '' ) ) ?? '',
 				'tag_value'     => sanitize_text_field( (string) ( $row['tag_value'] ?? '' ) ),

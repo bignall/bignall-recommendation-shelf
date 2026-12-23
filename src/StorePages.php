@@ -162,11 +162,11 @@ final class StorePages {
 	}
 
 	/**
-	 * A store's logo, description, link and review, or one half of it for templates that place them
+	 * A store's featured image, logo, description, link and review, or one half of it for templates that place them
 	 * apart. '' when there's nothing to show.
 	 *
 	 * @param array<string, string|int> $store
-	 * @param string                    $show  'all', 'about' (logo, description and link) or 'review'.
+	 * @param string                    $show  'all', 'about' (featured image, logo, description and link) or 'review'.
 	 */
 	public static function render( array $store, string $show = 'all' ): string {
 		if ( ! self::hasPage( $store ) ) {
@@ -175,11 +175,12 @@ final class StorePages {
 		$about = 'review' !== $show;
 		Render::useStyle();
 		$name   = (string) $store['name'];
+		$photo  = $about && (int) $store['featured_id'] > 0 ? wp_get_attachment_image( (int) $store['featured_id'], 'large', false, array( 'class' => 'wtb-about__featured', 'loading' => 'eager' ) ) : '';
 		$logo   = $about && (int) $store['image_id'] > 0 ? wp_get_attachment_image( (int) $store['image_id'], 'medium', false, array( 'class' => 'wtb-about__logo', 'alt' => '' ) ) : '';
 		$text   = static fn ( string $html ): string => wpautop( wp_kses_post( $html ) );
 		$review = 'about' !== $show ? (string) $store['review'] : '';
 
-		$html = $logo;
+		$html = $photo . $logo;
 		if ( $about && '' !== (string) $store['description'] ) {
 			$html .= '<div class="wtb-about__description">' . $text( (string) $store['description'] ) . '</div>';
 		}

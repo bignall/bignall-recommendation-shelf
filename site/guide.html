@@ -69,6 +69,7 @@
 			<tr><th>Tag parameter and Your tag</th><td>Your affiliate tag, added to pasted links that don't already have one. For Amazon, the parameter is <code>tag</code> and your tag looks like <code>yourname-20</code>.</td></tr>
 			<tr><th>Extra disclosure</th><td>A sentence shown under the buttons whenever this store's button shows. Amazon's comes filled in.</td></tr>
 			<tr><th>Button image</th><td>A logo or picture for the button. <strong>Upload</strong> picks a file from your computer and adds it to the Media Library for you; <strong>Choose</strong> picks one already there. Without one, the store uses the default image (below), or a text button if there's no default image either.</td></tr>
+			<tr><th>Featured image</th><td>A photo or banner for the top of the store's page. It isn't used on buttons. A featured image alone doesn't make a page: add a description or a review too.</td></tr>
 			<tr><th>Store description and Store review</th><td>Shown on the store's page. You can use HTML, such as links and bold text.</td></tr>
 			<tr><th>Private notes</th><td>Just for you, never shown on your site. They are included in the Move or back up file.</td></tr>
 		</table>
@@ -79,11 +80,11 @@
 		<div class="note"><p>Store logos are trademarks. Check each store's brand guidelines before using its logo, or use text buttons.</p></div>
 
 		<h2 id="store-pages">Store pages</h2>
-		<p>Add a description or a review to a link source and save, and that store gets its own page, such as <code>/picks/store/amazon/</code>. It shows the store's button image, description, a button to its main link, your review, and every item that links to it. The page's address is shown under <strong>Store page</strong> when you open the source.</p>
+		<p>Add a description or a review to a link source and save, and that store gets its own page, such as <code>/picks/store/amazon/</code>. It shows the store's featured image, button image, description, a button to its main link, your review, and every item that links to it. The page's address is shown under <strong>Store page</strong> when you open the source.</p>
 		<ul>
 			<li>Items are added and removed as you edit their links.</li>
 			<li>A store with no description or review has no page. Neither does one with <strong>Show links from this source</strong> unticked.</li>
-			<li>To show a store's section somewhere else, use <code>[bignall_rs_store id="amazon"]</code>. The id is the last part of the page's address. Add <code>show="about"</code> for just the image, description and link, or <code>show="review"</code> for just the review.</li>
+			<li>To show a store's section somewhere else, use <code>[bignall_rs_store id="amazon"]</code>. The id is the last part of the page's address. Add <code>show="about"</code> for just the images, description and link, or <code>show="review"</code> for just the review.</li>
 		</ul>
 
 		<h2 id="general">General settings</h2>

@@ -229,6 +229,16 @@
 	--wtb-radius: 0.75rem;
 	margin-block: 1.5em;
 }
+.wtb-about__featured {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	height: auto;
+	max-height: 24rem;
+	margin: 0 0 1.5em;
+	border-radius: var(--wtb-radius);
+	object-fit: contain;
+}
 .wtb-about__logo {
 	display: block;
 	width: auto;

@@ -74,7 +74,7 @@ Shortcodes:
     [bignall_rs_disclosure]                                     list page disclosure, link and source disclosures
     [bignall_rs_back label="← All items"]                      link back to the list page
     [bignall_rs_categories all="Everything"]                    links to the list page and each category
-    [bignall_rs_store]                                          the current store page's logo, description, link and review
+    [bignall_rs_store]                                          the current store page's images, description, link and review
     [bignall_rs_store id="amazon" show="about"]                 a chosen store's, anywhere; show="about" or "review" for one part
 
 The shortcodes from before 0.15.0 ([where_to_buy …]) are changed to these names in your posts, templates and widgets when you update.
@@ -123,9 +123,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 == Changelog ==
 
 = 0.17.0 =
-* Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its button image, description, main link, review and every item that links to it. Sources without either don't get a page.
+* Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its featured image, button image, description, main link, review and every item that links to it. Sources without either don't get a page.
 * Link Sources is tidier: each source is a bar with its button image and name that opens to its settings.
-* New fields for each link source: main store link, store description and store review (both can use HTML), and two only you see, an affiliate or information page and private notes. They're all included in Move or back up.
+* New fields for each link source: main store link, featured image, store description and store review (both can use HTML), and two only you see, an affiliate or information page and private notes. They're all included in Move or back up.
 * New shortcode [bignall_rs_store] and filter `bignall_rs_store_html`.
 * The list paging download covers store pages too. If you use it, replace your copy of the snippet.
 

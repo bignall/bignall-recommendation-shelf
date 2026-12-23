@@ -3,7 +3,7 @@
  * Move Recommendation Shelf to another site, or keep a backup: export everything to one file, and import
  * that file on the other site.
  *
- * The file holds the stores (with their affiliate tags, disclosures and button images), the
+ * The file holds the stores (with their affiliate tags, disclosures and images), the
  * settings, the categories and every item (text, status, order, categories, store links,
  * featured image, and images inside its description). Images travel inside the file, so the
  * export works even when the old site isn't public.
@@ -23,6 +23,9 @@ namespace BignallRS;
 final class Transfer {
 
 	public const FORMAT = 'where-to-buy-export'; // The file format's id, kept from before Recommendation Shelf so older exports still import.
+
+	/** A store's images: name in the file => saved field. */
+	private const STORE_IMAGES = array( 'image' => 'image_id', 'featured' => 'featured_id' );
 	public const VERSION = 1;
 
 	/** Images larger than this aren't embedded (they're listed as skipped instead). */
@@ -51,10 +54,11 @@ final class Transfer {
 
 		$stores = array();
 		foreach ( Stores::all() as $store ) {
-			$image = self::embedAttachment( (int) $store['image_id'] );
-			unset( $store['image_id'] );
-			$store['image'] = $image;
-			$stores[]       = $store;
+			foreach ( self::STORE_IMAGES as $key => $field ) {
+				$store[ $key ] = self::embedAttachment( (int) $store[ $field ] );
+				unset( $store[ $field ] );
+			}
+			$stores[] = $store;
 		}
 
 		$categories = array();
@@ -264,8 +268,10 @@ final class Transfer {
 				}
 			}
 			if ( null === $found ) {
-				$row['image_id'] = $attach( (string) ( $row['image'] ?? '' ) );
-				unset( $row['image'] );
+				foreach ( self::STORE_IMAGES as $key => $field ) {
+					$row[ $field ] = $attach( (string) ( $row[ $key ] ?? '' ) );
+					unset( $row[ $key ] );
+				}
 				$stores[] = array_merge( Stores::blank(), $row );
 				$found    = count( $stores ) - 1;
 				++$report['stores'];
@@ -276,8 +282,10 @@ final class Transfer {
 						$stores[ $found ][ $field ] = $row[ $field ];
 					}
 				}
-				if ( ! (int) $stores[ $found ]['image_id'] && '' !== (string) ( $row['image'] ?? '' ) ) {
-					$stores[ $found ]['image_id'] = $attach( (string) $row['image'] );
+				foreach ( self::STORE_IMAGES as $key => $field ) {
+					if ( ! (int) $stores[ $found ][ $field ] && '' !== (string) ( $row[ $key ] ?? '' ) ) {
+						$stores[ $found ][ $field ] = $attach( (string) $row[ $key ] );
+					}
 				}
 			}
 			$map[ (string) ( $row['id'] ?? '' ) ] = $found;

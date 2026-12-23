@@ -16,7 +16,7 @@
 	function syncBar( $row ) {
 		var $title = $row.find( '.wtb-store-row__title' );
 		$title.text( $.trim( $row.find( '.wtb-store-row__name' ).val() || '' ) || $title.data( 'empty' ) );
-		$row.find( '.wtb-store-row__thumb' ).empty().append( $row.find( '.wtb-image__preview img' ).clone() );
+		$row.find( '.wtb-store-row__thumb' ).empty().append( $row.find( '.wtb-store-row__button .wtb-image__preview img' ).clone() );
 	}
 
 	$rows.on( 'input', '.wtb-store-row__name', function () {
@@ -257,7 +257,7 @@
 		var jobs = picks.map( function ( p ) {
 			return upload( p.file )
 				.done( function ( att ) {
-					setImage( p.$row.find( '.wtb-image' ), att );
+					setImage( p.$row.find( '.wtb-store-row__button .wtb-image' ), att );
 					done.push( $.trim( p.$row.find( '.wtb-store-row__name' ).val() ) );
 				} )
 				.fail( function ( xhr ) {

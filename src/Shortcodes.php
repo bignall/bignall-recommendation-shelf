@@ -12,7 +12,7 @@
  *   [bignall_rs_categories all="Everything"]               links to the list page and each category
  *   [bignall_rs_store]                                     the current store page's description, link and review
  *   [bignall_rs_store id="amazon"]                         the same for a chosen link source, anywhere
- *   [bignall_rs_store show="about"]                        just the logo, description and link; show="review" for the review
+ *   [bignall_rs_store show="about"]                        just the images, description and link; show="review" for the review
  *
  * @package BignallRS
  */

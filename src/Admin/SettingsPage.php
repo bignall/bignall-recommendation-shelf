@@ -175,7 +175,7 @@ final class SettingsPage {
 						self::urlField( $n . '[info_url]', (string) $store['info_url'], __( 'Affiliate or information page', 'bignall-recommendation-shelf' ), __( 'Where you manage your affiliate account, or another page about this source. Only you see this.', 'bignall-recommendation-shelf' ) );
 						?>
 					</div>
-					<div class="wtb-field"><span><?php esc_html_e( 'Button image', 'bignall-recommendation-shelf' ); ?></span>
+					<div class="wtb-field wtb-store-row__button"><span><?php esc_html_e( 'Button image', 'bignall-recommendation-shelf' ); ?></span>
 						<?php self::imageField( $n . '[image_id]', (int) $store['image_id'], __( 'Default image', 'bignall-recommendation-shelf' ) ); ?>
 					</div>
 					<label class="wtb-field wtb-field--inline wtb-store-row__enabled"><input type="checkbox" name="<?php echo esc_attr( $n ); ?>[enabled]" value="1" <?php checked( ! empty( $store['enabled'] ) ); ?> /> <?php esc_html_e( 'Show links from this source', 'bignall-recommendation-shelf' ); ?></label>
@@ -209,6 +209,10 @@ final class SettingsPage {
 						}
 						?>
 					</p>
+					<div class="wtb-field wtb-store-row__featured"><span><?php esc_html_e( 'Featured image', 'bignall-recommendation-shelf' ); ?></span>
+						<?php self::imageField( $n . '[featured_id]', (int) $store['featured_id'], __( 'None', 'bignall-recommendation-shelf' ) ); ?>
+						<p class="description"><?php esc_html_e( 'A photo or banner for the top of the store’s page. The page still needs a description or a review.', 'bignall-recommendation-shelf' ); ?></p>
+					</div>
 					<?php
 					self::textareaField( $n . '[description]', (string) $store['description'], __( 'Store description', 'bignall-recommendation-shelf' ), __( 'What this store is and what it sells. HTML is allowed.', 'bignall-recommendation-shelf' ), 4 );
 					self::textareaField( $n . '[review]', (string) $store['review'], __( 'Store review', 'bignall-recommendation-shelf' ), __( 'What you think of this store. HTML is allowed.', 'bignall-recommendation-shelf' ), 6 );
