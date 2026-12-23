@@ -1,6 +1,6 @@
 <?php
 /**
- * Optional link-up with Offer Link Cloaker: an item's store can use one of its cloaked
+ * Optional link-up with Bignall Offer Links: an item's store can use one of its cloaked
  * /go/ links instead of a pasted URL. Clicks are then counted by the cloaker, with the item's
  * slug as the sub-ID, and links the cloaker marks as dead are hidden.
  *
@@ -13,10 +13,27 @@ namespace BignallRS;
 
 final class Cloaker {
 
-	private const LINKS_CLASS = 'AffLinkCloaker\\Links';
+	/**
+	 * Its Links class, by the constant it sets while it's running: under its own name, and from
+	 * before 0.7.0, when it was called Offer Link Cloaker.
+	 */
+	private const LINKS_CLASSES = array(
+		'BIGNALL_OL_FILE' => 'BignallOL\\Links',
+		'ALC_FILE'        => 'AffLinkCloaker\\Links',
+	);
+
+	/** The active plugin's Links class, or "". */
+	public static function linksClass(): string {
+		foreach ( self::LINKS_CLASSES as $constant => $class ) {
+			if ( defined( $constant ) && class_exists( $class ) ) {
+				return $class;
+			}
+		}
+		return '';
+	}
 
 	public static function active(): bool {
-		return class_exists( self::LINKS_CLASS );
+		return '' !== self::linksClass();
 	}
 
 	/**
@@ -24,9 +41,9 @@ final class Cloaker {
 	 */
 	public static function resolve( int $link_id, int $item_id = 0 ): array {
 		$fail = static fn ( string $reason ): array => array( 'href' => '', 'target' => '', 'reason' => $reason );
-		$cls  = self::LINKS_CLASS;
+		$cls  = self::linksClass();
 
-		$post = get_post( $link_id );
+		$post = '' !== $cls ? get_post( $link_id ) : null;
 		if ( ! $post || $cls::POST_TYPE !== $post->post_type ) {
 			return $fail( __( 'The cloaked link it uses was deleted.', 'bignall-recommendation-shelf' ) );
 		}
@@ -50,7 +67,7 @@ final class Cloaker {
 		if ( ! self::active() ) {
 			return array();
 		}
-		$cls   = self::LINKS_CLASS;
+		$cls   = self::linksClass();
 		$posts = get_posts(
 			array(
 				'post_type'        => $cls::POST_TYPE,

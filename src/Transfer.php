@@ -10,7 +10,7 @@
  *
  * Importing adds what's missing: stores are matched by id or name, items whose address already
  * exists are skipped, and the web address (slug) of the site you import into is kept. Cloaked
- * links (Offer Link Cloaker) are matched by their /go/ name on the new site, or replaced by
+ * links (Bignall Offer Links) are matched by their /go/ name on the new site, or replaced by
  * the address they lead to.
  *
  * @package BignallRS
@@ -406,12 +406,12 @@ final class Transfer {
 		return $report;
 	}
 
-	/** An Offer Link Cloaker link with this name on this site, or 0. */
+	/** A Bignall Offer Links link with this name on this site, or 0. */
 	private static function cloakedLinkHere( string $slug ): int {
 		if ( '' === $slug || ! Cloaker::active() ) {
 			return 0;
 		}
-		$cls  = 'AffLinkCloaker\\Links';
+		$cls  = Cloaker::linksClass();
 		$post = get_page_by_path( $slug, OBJECT, $cls::POST_TYPE );
 		return $post instanceof \WP_Post ? (int) $post->ID : 0;
 	}

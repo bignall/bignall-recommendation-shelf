@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.16.0
+Stable tag: 0.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Bignall Recommendation Shelf keeps your recommendations in one place: the books,
 * The item editor is in tabs: Links, Short description and Social posts, with add-ons adding their own.
 * Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
 * Affiliate links carry rel="sponsored nofollow noopener", and the disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons whenever at least one of them is an affiliate link, plus each shown source's extra disclosure.
-* Works with Offer Link Cloaker: any link can use one of its cloaked /go/ links instead of a pasted address. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
+* Works with Bignall Offer Links: any link can use one of its cloaked /go/ links instead of a pasted address. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
 * Social posts on each item: a short post (Bluesky, X, Threads, Mastodon), a longer post (Facebook, LinkedIn, Pinterest) and hashtags, with a "Reviewed" tick. Other plugins (such as RB Site Kit) post only reviewed items. The Items list has a Social column and filter.
 * Password-protected items keep their links hidden until the password is entered.
 * Move or back up: export everything to one file and import it on another site.
@@ -51,7 +51,7 @@ Recommendation Shelf moves your items, categories, link sources, settings and sa
 
 Two free add-ons from RB Creative Solutions. Recommendation Shelf is complete without them.
 
-* [Bignall Recommendation Shelf Affiliate Tools](https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks links from the item screen, counts clicks for each item and link, and emails you when a link stops paying. Needs Offer Link Cloaker.
+* [Bignall Recommendation Shelf Affiliate Tools](https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/) writes item descriptions and social posts with AI (with your own Anthropic API key), turns your WarriorPlus and JVZoo offers into items, cloaks links from the item screen, counts clicks for each item and link, and emails you when a link stops paying. Needs Bignall Offer Links.
 * [Bignall Recommendation Shelf Templates](https://rbcreativesolutions.net/bignall-recommendation-shelf-templates/) adds ready-made item and list pages in two layouts, for Etch or any block theme.
 
 == Placing items ==
@@ -117,6 +117,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source's domains, whether its links are affiliate links, its affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.16.1 =
+* Works with Bignall Offer Links, the new name of Offer Link Cloaker. Versions from before the rename keep working too.
 
 = 0.16.0 =
 * New list paging download for long lists: a snippet that splits your list page and category pages into pages search engines can index, with a Show more button that loads the next items onto the same page. It's a separate download, linked with instructions from General Settings → List page.

@@ -3,7 +3,7 @@
  * The Item post type, its categories, and each item's store links.
  *
  * An item's links are saved as one meta array: store id => [ 'url' => '', 'alc' => 0 ], where
- * `alc` is an Offer Link Cloaker link id used instead of a pasted URL.
+ * `alc` is a Bignall Offer Links link id used instead of a pasted URL.
  *
  * @package BignallRS
  */
@@ -152,7 +152,7 @@ final class Items {
 
 		if ( $entry['alc'] > 0 ) {
 			if ( ! Cloaker::active() ) {
-				return $no( __( 'Uses a cloaked link, but Offer Link Cloaker is not active.', 'bignall-recommendation-shelf' ) );
+				return $no( __( 'Uses a cloaked link, but Bignall Offer Links is not active.', 'bignall-recommendation-shelf' ) );
 			}
 			$cloaked = Cloaker::resolve( $entry['alc'], $item_id );
 			if ( '' !== $cloaked['reason'] ) {
