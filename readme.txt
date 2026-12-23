@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.17.0
+Stable tag: 0.17.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,7 +122,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 == Changelog ==
 
-= 0.17.0 =
+= 0.17.1 =
 * Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its featured image, button image, description, main link, review and every item that links to it. Sources without either don't get a page.
 * Link Sources is tidier: each source is a bar with its button image and name that opens to its settings.
 * New fields for each link source: main store link, featured image, store description and store review (both can use HTML), and two only you see, an affiliate or information page and private notes. They're all included in Move or back up.
