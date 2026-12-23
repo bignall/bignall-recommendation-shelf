@@ -17,7 +17,7 @@ A WordPress plugin for the things you recommend: a shelf of picks, each with a p
 
 ## Install
 
-Download `bignall-recommendation-shelf-x.y.z.zip` from the [latest release](https://github.com/bignall/bignall-recommendation-shelf/releases/latest) and upload it under **Plugins → Add New → Upload Plugin**. Requires PHP 8.1+ and WordPress 6.4+.
+In WordPress, go to **Plugins → Add New** and search for **Bignall Recommendation Shelf**, or get it from [WordPress.org](https://wordpress.org/plugins/bignall-recommendation-shelf/). Zips are also attached to each [release](https://github.com/bignall/bignall-recommendation-shelf/releases/latest). Requires PHP 8.1+ and WordPress 6.4+.
 
 ## Build from source
 
