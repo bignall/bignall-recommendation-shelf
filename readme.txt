@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.15.0
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,6 +100,7 @@ The names from before 0.15.0 (`where_to_buy_…` and `wtb_…`) no longer work: 
 
 * Use your own photos. Amazon's Associates agreement doesn't allow downloading and re-hosting its product images.
 * Logos for the common stores are a separate download: https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-store-logos.zip (public domain files from Wikimedia Commons). They are trademarks; check each store's brand rules before using theirs.
+* Long list? The list paging snippet is a separate download: https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip. It splits your list page into pages search engines can index and adds a Show more button. Instructions are in the zip and at https://bignall.github.io/bignall-recommendation-shelf/guide.html#paging
 
 == External services ==
 
@@ -116,6 +117,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source's domains, whether its links are affiliate links, its affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.16.0 =
+* New list paging download for long lists: a snippet that splits your list page and category pages into pages search engines can index, with a Show more button that loads the next items onto the same page. It's a separate download, linked with instructions from General Settings → List page.
 
 = 0.15.0 =
 * Where to Buy is now Bignall Recommendation Shelf, a name that fits what it's for: a shelf of the things you recommend. Installing it moves your items, categories, link sources, settings and saved templates over, keeps item addresses as they are, and turns Where to Buy off. Shortcodes, blocks and hooks have new names (`bignall_rs_…`). The ones in your posts, templates and widgets are changed for you; custom code needs the new hook names.

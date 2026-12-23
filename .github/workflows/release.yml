@@ -46,6 +46,9 @@ jobs:
       - name: Build store logos zip
         run: bin/build-logos.sh
 
+      - name: Build list paging zip
+        run: bin/build-list-paging.sh
+
       - name: Smoke-check the zip
         run: |
           ZIP="dist/bignall-recommendation-shelf-${{ steps.version.outputs.version }}.zip"
@@ -76,7 +79,7 @@ jobs:
           echo "Release title: ${TITLE}"
           if gh release view "$TAG" > /dev/null 2>&1; then
             # Release already exists (e.g. created by hand): keep its title and notes, (re)attach the zip.
-            gh release upload "$TAG" "$ZIP" dist/bignall-recommendation-shelf-store-logos.zip --clobber
+            gh release upload "$TAG" "$ZIP" dist/bignall-recommendation-shelf-store-logos.zip dist/bignall-recommendation-shelf-list-paging.zip --clobber
           else
-            gh release create "$TAG" "$ZIP" dist/bignall-recommendation-shelf-store-logos.zip --verify-tag --title "$TITLE" "${NOTES[@]}"
+            gh release create "$TAG" "$ZIP" dist/bignall-recommendation-shelf-store-logos.zip dist/bignall-recommendation-shelf-list-paging.zip --verify-tag --title "$TITLE" "${NOTES[@]}"
           fi

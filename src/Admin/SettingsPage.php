@@ -231,6 +231,19 @@ final class SettingsPage {
 						<td><textarea id="bignall_rs_archive_intro" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[archive_intro]"><?php echo esc_textarea( (string) $s['archive_intro'] ); ?></textarea></td>
 					</tr>
 					<tr>
+						<th><?php esc_html_e( 'Long lists', 'bignall-recommendation-shelf' ); ?></th>
+						<td>
+							<p class="description"><?php
+								printf(
+									/* translators: 1: link to the list paging download, 2: link to its instructions */
+									esc_html__( 'Lots of items? %1$s to split the list into pages search engines can index, with a Show more button for visitors. %2$s.', 'bignall-recommendation-shelf' ),
+									'<a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">' . esc_html__( 'Download the list paging snippet', 'bignall-recommendation-shelf' ) . '</a>',
+									'<a href="https://bignall.github.io/bignall-recommendation-shelf/guide.html#paging">' . esc_html__( 'How to use it', 'bignall-recommendation-shelf' ) . '</a>'
+								);
+							?></p>
+						</td>
+					</tr>
+					<tr>
 						<th><label for="bignall_rs_disclosure"><?php esc_html_e( 'Disclosure', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
 							<textarea id="bignall_rs_disclosure" class="large-text" rows="2" name="<?php echo esc_attr( $name ); ?>[disclosure]"><?php echo esc_textarea( (string) $s['disclosure'] ); ?></textarea>

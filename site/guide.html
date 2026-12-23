@@ -36,6 +36,7 @@
 			<li><a href="#cloaker">Offer Link Cloaker</a></li>
 			<li><a href="#todo">To-do Hub</a></li>
 			<li><a href="#templates">Theme templates</a></li>
+			<li><a href="#paging">Long lists</a></li>
 			<li><a href="#styling">Styling</a></li>
 			<li><a href="#developers">For developers</a></li>
 			<li><a href="#moving">Moving to another site</a></li>
@@ -149,6 +150,17 @@
 			<li>place <code>[bignall_rs_buttons]</code> where the buttons should go. In a list or loop, pass the item: <code>[bignall_rs_buttons id="…"]</code>,</li>
 			<li>untick <strong>Add the buy box after the content</strong> in General Settings, so the buttons don't appear twice.</li>
 		</ul>
+
+		<h2 id="paging">Long lists</h2>
+		<p>Once you have a lot of items, you can split the list into pages. The <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">list paging snippet</a> is a separate download that adds a <strong>Show more</strong> button, which loads the next items onto the same page, and gives each page its own address, such as <code>/picks/page/2/</code>, so search engines can index them all. Category pages work the same way. Nothing shows until there's more than one page of items.</p>
+		<p>The plugin's own block theme list page already has separate pages with number links. Use the snippet there if you want the button too, or on any site where the list page comes from Etch, a page builder or your own theme.</p>
+		<ol>
+			<li><strong>Add the snippet.</strong> Unzip the download. With the Code Snippets plugin, go to <strong>Snippets → Import</strong>, choose <code>list-paging.code-snippets.json</code>, then turn the snippet on. Otherwise, copy everything after the first line of <code>list-paging.php</code> into your snippets plugin or your child theme's <code>functions.php</code>.</li>
+			<li><strong>Add the button.</strong> In your list page template, put <code>[bignall_rs_pages]</code> right under the list, outside the loop. In a block theme, replace the Pagination block inside the Query Loop with a Shortcode block.</li>
+			<li><strong>Set the number.</strong> It's 24 items to a page. To change it, edit <code>$per_page = 24;</code> in the snippet. If your template has its own number, such as <code>$count</code> on an Etch loop, set it to the same one, or items will be skipped.</li>
+			<li><strong>Clear your site's cache</strong> so the new pages show.</li>
+		</ol>
+		<p>Options: <code>button="More picks"</code> changes the button's text, and <code>list=".my-grid"</code> says which element holds the items. You need <code>list</code> if <strong>Show more</strong> opens the next page instead of adding to the one you're on. The README in the zip covers each setup in more detail, styling, and how to test it with a few items.</p>
 
 		<h2 id="styling">Styling</h2>
 		<p>The buy box and cards use their own small stylesheet, which picks up <a href="https://automaticcss.com/">Automatic.css</a> colours when your site has them. To restyle, override these CSS variables on <code>.wtb-box</code> or <code>.wtb-item</code>:</p>
