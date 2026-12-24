@@ -1,6 +1,7 @@
 <?php
 /**
- * An item's review: what the site owner thinks of it, kept apart from the description.
+ * An item's review: what the site owner thinks of it, kept apart from the description, and links to
+ * other people's reviews of it. The links are for the owner's reference and aren't shown on the site.
  *
  * It's added after the full description on the item's own page, so it shows in any theme or template. A
  * template that places it with [bignall_rs_review] can turn that off in settings.
@@ -14,7 +15,8 @@ namespace BignallRS;
 
 final class Reviews {
 
-	public const META = '_bignall_rs_review';
+	public const META       = '_bignall_rs_review';
+	public const LINKS_META = '_bignall_rs_review_links';
 
 	/** @var array<int, true> Items whose review a shortcode has already printed on this request. */
 	private static array $placed = array();
@@ -38,6 +40,70 @@ final class Reviews {
 		} else {
 			delete_post_meta( $item_id, self::META );
 		}
+	}
+
+	/**
+	 * Links to other reviews of the item, for reference. Not shown on the site.
+	 *
+	 * @return list<array{url: string, note: string}> url is '' for a line that's only a note.
+	 */
+	public static function links( int $item_id ): array {
+		$saved = get_post_meta( $item_id, self::LINKS_META, true );
+		$links = array();
+		foreach ( is_array( $saved ) ? $saved : array() as $row ) {
+			$link = array(
+				'url'  => (string) ( $row['url'] ?? '' ),
+				'note' => (string) ( $row['note'] ?? '' ),
+			);
+			if ( '' !== $link['url'] . $link['note'] ) {
+				$links[] = $link;
+			}
+		}
+		return $links;
+	}
+
+	/** @param string $text One link per line, unslashed. See parseLinks(). */
+	public static function saveLinks( int $item_id, string $text ): void {
+		$links = self::parseLinks( $text );
+		if ( $links ) {
+			update_post_meta( $item_id, self::LINKS_META, wp_slash( $links ) );
+		} else {
+			delete_post_meta( $item_id, self::LINKS_META );
+		}
+	}
+
+	/**
+	 * Read a list of links: one per line, with an optional note before or after the address.
+	 *
+	 * @return list<array{url: string, note: string}>
+	 */
+	public static function parseLinks( string $text ): array {
+		$links = array();
+		foreach ( (array) preg_split( '/\r\n|\r|\n/', $text ) as $line ) {
+			$line = (string) $line;
+			$urls = preg_match_all( '#https?://\S+#i', $line, $m ) ? $m[0] : array();
+			$note = trim( sanitize_text_field( (string) preg_replace( '#https?://\S+#i', ' ', $line ) ) );
+			$urls = array_values( array_filter( array_map( static fn ( string $u ): string => sanitize_url( rtrim( $u, ',;' ), array( 'http', 'https' ) ), $urls ) ) );
+			// The note goes with the line's first address; any others get a line of their own.
+			foreach ( $urls ? $urls : array( '' ) as $i => $url ) {
+				if ( '' !== $url . $note ) {
+					$links[] = array(
+						'url'  => $url,
+						'note' => 0 === $i ? $note : '',
+					);
+				}
+			}
+		}
+		return $links;
+	}
+
+	/**
+	 * The links as text for a field, one per line, as parseLinks() reads them.
+	 *
+	 * @param list<array{url: string, note: string}> $links Links.
+	 */
+	public static function linksText( array $links ): string {
+		return implode( "\n", array_map( static fn ( array $l ): string => trim( $l['url'] . ' ' . $l['note'] ), $links ) );
 	}
 
 	/** The review with its heading, or '' when there's none to show. An empty heading leaves it out. */

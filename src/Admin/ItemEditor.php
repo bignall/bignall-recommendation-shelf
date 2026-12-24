@@ -24,6 +24,9 @@ final class ItemEditor {
 	/** The tabs' container id; each tab's id starts with it. */
 	public const TABS = 'wtb-item';
 
+	/** The review editor's id. TinyMCE wants only lowercase letters and underscores. */
+	public const REVIEW_EDITOR = 'bignall_rs_review';
+
 	public static function init(): void {
 		add_filter( 'use_block_editor_for_post_type', array( self::class, 'useBlockEditor' ), 10, 2 );
 		add_filter( 'wp_editor_expand', array( self::class, 'editorExpand' ), 10, 2 );
@@ -223,13 +226,31 @@ final class ItemEditor {
 		<?php
 	}
 
-	/** What the owner thinks of the item. Saved with the links, in save(). */
+	/** What the owner thinks of the item, and links to other reviews. Saved with the links, in save(). */
 	public static function renderReview( \WP_Post $post ): void {
 		?>
-		<label class="screen-reader-text" for="wtb-review"><?php esc_html_e( 'Review', 'bignall-recommendation-shelf' ); ?></label>
-		<textarea rows="8" cols="40" name="bignall_rs_review" id="wtb-review" class="large-text"><?php echo esc_textarea( Reviews::get( $post->ID ) ); ?></textarea>
-		<p class="description"><?php esc_html_e( 'What you think of it. Shown under its own heading on the item’s page, after the full description. HTML is allowed.', 'bignall-recommendation-shelf' ); ?></p>
+		<label class="wtb-description-label" for="<?php echo esc_attr( self::REVIEW_EDITOR ); ?>"><?php esc_html_e( 'Your review', 'bignall-recommendation-shelf' ); ?> <span><?php esc_html_e( '(optional, shown under its own heading on the item’s page)', 'bignall-recommendation-shelf' ); ?></span></label>
 		<?php
+		wp_editor(
+			Reviews::get( $post->ID ),
+			self::REVIEW_EDITOR,
+			array(
+				'textarea_name'    => 'bignall_rs_review',
+				'drag_drop_upload' => true,
+				'editor_height'    => 300,
+			)
+		);
+		?>
+		<label class="wtb-description-label" for="wtb-review-links"><?php esc_html_e( 'Other reviews', 'bignall-recommendation-shelf' ); ?> <span><?php esc_html_e( '(for your reference, not shown on the site)', 'bignall-recommendation-shelf' ); ?></span></label>
+		<textarea rows="4" cols="40" name="bignall_rs_review_links" id="wtb-review-links" class="large-text" placeholder="https://"><?php echo esc_textarea( Reviews::linksText( Reviews::links( $post->ID ) ) ); ?></textarea>
+		<p class="description"><?php esc_html_e( 'Links to other people’s reviews of this, one per line. You can add a note after a link.', 'bignall-recommendation-shelf' ); ?></p>
+		<?php
+		/**
+		 * Print extra content at the end of the item editor's Review tab (for example an AI writing button).
+		 *
+		 * @param \WP_Post $post Item.
+		 */
+		do_action( 'bignall_rs_review_box_bottom', $post );
 	}
 
 	/**
@@ -381,6 +402,10 @@ final class ItemEditor {
 
 		if ( isset( $_POST['bignall_rs_review'] ) && is_string( $_POST['bignall_rs_review'] ) ) {
 			Reviews::save( $post_id, wp_kses_post( wp_unslash( $_POST['bignall_rs_review'] ) ) );
+		}
+		if ( isset( $_POST['bignall_rs_review_links'] ) && is_string( $_POST['bignall_rs_review_links'] ) ) {
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- parseLinks() cleans each address as a URL and each note as text; cleaning it all as text would strip %-encoded parts of addresses.
+			Reviews::saveLinks( $post_id, wp_unslash( $_POST['bignall_rs_review_links'] ) );
 		}
 
 		// Every submitted value is sanitized as plain text here; URLs are sanitized again as URLs below.

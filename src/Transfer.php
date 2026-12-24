@@ -102,17 +102,18 @@ final class Transfer {
 				$links[ $store_id ] = $link;
 			}
 			$items[] = array(
-				'title'      => $post->post_title,
-				'slug'       => $post->post_name,
-				'status'     => $post->post_status,
-				'date'       => $post->post_date,
-				'menu_order' => (int) $post->menu_order,
-				'content'    => self::embedContentImages( $post->post_content ),
-				'excerpt'    => $post->post_excerpt,
-				'review'     => self::embedContentImages( Reviews::get( $post->ID ) ),
-				'categories' => wp_get_post_terms( $post->ID, Items::TAXONOMY, array( 'fields' => 'slugs' ) ),
-				'links'      => $links,
-				'image'      => self::embedAttachment( (int) get_post_thumbnail_id( $post ) ),
+				'title'        => $post->post_title,
+				'slug'         => $post->post_name,
+				'status'       => $post->post_status,
+				'date'         => $post->post_date,
+				'menu_order'   => (int) $post->menu_order,
+				'content'      => self::embedContentImages( $post->post_content ),
+				'excerpt'      => $post->post_excerpt,
+				'review'       => self::embedContentImages( Reviews::get( $post->ID ) ),
+				'review_links' => Reviews::linksText( Reviews::links( $post->ID ) ),
+				'categories'   => wp_get_post_terms( $post->ID, Items::TAXONOMY, array( 'fields' => 'slugs' ) ),
+				'links'        => $links,
+				'image'        => self::embedAttachment( (int) get_post_thumbnail_id( $post ) ),
 			);
 		}
 
@@ -373,6 +374,7 @@ final class Transfer {
 			);
 			$content = $images( PrefixMigration::newNames( (string) ( $row['content'] ?? '' ) ) );
 			Reviews::save( $id, $images( (string) ( $row['review'] ?? '' ) ) );
+			Reviews::saveLinks( $id, (string) ( $row['review_links'] ?? '' ) );
 			wp_update_post(
 				array(
 					'ID'           => $id,

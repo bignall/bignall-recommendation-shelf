@@ -1,6 +1,6 @@
 /**
  * The item editor: add, reorder and remove links in the Links tab, and let the tabs know when
- * the full description changes in the visual editor.
+ * the full description or the review changes in the visual editor.
  */
 ( function ( $ ) {
 	'use strict';
@@ -118,7 +118,7 @@
 
 	list.classList.toggle( 'is-empty', 0 === rows().length );
 
-	// The visual editor keeps its text to itself until the form is saved. Copy it to the field as
+	// The visual editors keep their text to themselves until the form is saved. Copy it to the field as
 	// it changes, so the tab gets its dot and leaving asks first. WordPress has its own check on
 	// the editor's "dirty" flag, which copying clears, so put that back.
 	function copyText( editor ) {
@@ -131,7 +131,7 @@
 
 	if ( $ && box ) {
 		$( document ).on( 'tinymce-editor-init', function ( event, editor ) {
-			if ( 'content' !== editor.id ) {
+			if ( 'content' !== editor.id && 'bignall_rs_review' !== editor.id ) {
 				return;
 			}
 			// The editor tidies the HTML a little as it opens, which isn't a change.

@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.17.4
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,7 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_review_html( $html, $item_id )`: filter an item's review.
 * `bignall_rs_store_html( $html, $store, $show )`: filter a store's section on its page.
 * `bignall_rs_block_templates` (default true): register the basic block theme templates.
+* `bignall_rs_review_box_bottom( $post )`: add to the end of the Review tab.
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
 * `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
 
@@ -123,6 +124,11 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.18.0 =
+* The Review tab has the same editor as the full description, with formatting, links and images. Reviews you've already written stay as they are.
+* New Other reviews field in the Review tab: links to other people's reviews of the item, one per line, each with an optional note. They're for your reference and aren't shown on the site. They're included in Move or back up.
+* For add-ons: the `bignall_rs_review_box_bottom` hook, and `BignallRS\Reviews::links()`.
 
 = 0.17.4 =
 * Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its featured image, button image, description, main link, review and every item that links to it. Sources without either don't get a page.
