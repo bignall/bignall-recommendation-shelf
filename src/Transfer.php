@@ -4,7 +4,7 @@
  * that file on the other site.
  *
  * The file holds the stores (with their affiliate tags, disclosures and images), the
- * settings, the categories and every item (text, status, order, categories, store links,
+ * settings, the categories and every item (text, review, status, order, categories, store links,
  * featured image, and images inside its description). Images travel inside the file, so the
  * export works even when the old site isn't public.
  *
@@ -109,6 +109,7 @@ final class Transfer {
 				'menu_order' => (int) $post->menu_order,
 				'content'    => self::embedContentImages( $post->post_content ),
 				'excerpt'    => $post->post_excerpt,
+				'review'     => self::embedContentImages( Reviews::get( $post->ID ) ),
 				'categories' => wp_get_post_terms( $post->ID, Items::TAXONOMY, array( 'fields' => 'slugs' ) ),
 				'links'      => $links,
 				'image'      => self::embedAttachment( (int) get_post_thumbnail_id( $post ) ),
@@ -362,14 +363,16 @@ final class Transfer {
 				continue;
 			}
 			// The description, with its images added here first.
-			$content = (string) preg_replace_callback(
+			$images  = static fn ( string $html ): string => (string) preg_replace_callback(
 				'/\{\{wtb-media:(m\d+)\}\}/',
 				static function ( array $m ) use ( $attach, $id ): string {
 					$aid = $attach( $m[1], $id );
 					return $aid > 0 ? (string) wp_get_attachment_url( $aid ) : '';
 				},
-				PrefixMigration::newNames( (string) ( $row['content'] ?? '' ) )
+				$html
 			);
+			$content = $images( PrefixMigration::newNames( (string) ( $row['content'] ?? '' ) ) );
+			Reviews::save( $id, $images( (string) ( $row['review'] ?? '' ) ) );
 			wp_update_post(
 				array(
 					'ID'           => $id,

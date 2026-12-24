@@ -23,6 +23,7 @@ final class App {
 		StorePages::init();
 		Settings::init();
 		Render::init();
+		Reviews::init();
 		Shortcodes::init();
 		Block::init();
 		Templates::init();

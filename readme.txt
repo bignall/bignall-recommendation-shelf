@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.17.1
+Stable tag: 0.17.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Bignall Recommendation Shelf keeps your recommendations in one place: the books,
 * Link sources are set up once in Recommendation Shelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
 * Store pages: give a link source a description or a review and it gets its own page at /picks/store/name/, with its link and every item that links to it. Each source also has private notes and a link to its affiliate page, which only you see.
 * On each item, choose Add a link, pick where it goes, and paste the link. Drag the links into the order they should show. A link only shows when it's a full web address on one of its source's domains, and the editor says which links show and why the others don't.
-* The item editor is in tabs: Links, Short description and Social posts, with add-ons adding their own.
+* The item editor is in tabs: Links, Short description, Review and Social posts, with add-ons adding their own.
 * Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
 * Affiliate links carry rel="sponsored nofollow noopener", and the disclosure note ("Note: Commissions may be earned from the links above.", editable) shows right under the buttons whenever at least one of them is an affiliate link, plus each shown source's extra disclosure.
 * Works with Bignall Offer Links: any link can use one of its cloaked /go/ links instead of a pasted address. Clicks are counted by the cloaker with the item's slug as the sub-ID, and links the cloaker marks dead (paused, banned, ended) are hidden.
@@ -74,6 +74,7 @@ Shortcodes:
     [bignall_rs_disclosure]                                     list page disclosure, link and source disclosures
     [bignall_rs_back label="← All items"]                      link back to the list page
     [bignall_rs_categories all="Everything"]                    links to the list page and each category
+    [bignall_rs_review]                                         the current item's review; add id="12" for another item's, heading="" to leave out the heading
     [bignall_rs_store]                                          the current store page's images, description, link and review
     [bignall_rs_store id="amazon" show="about"]                 a chosen store's, anywhere; show="about" or "review" for one part
 
@@ -93,6 +94,7 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_item_link_fields( $source, $entry, $post )`: print extra fields under a link in the item editor.
 * `bignall_rs_item_links_saved( $post_id, $links, $submitted )`: runs after the item editor saves the links. `$submitted` holds the posted rows, each value already sanitized as plain text.
 * `bignall_rs_box_html( $html, $item_id )`, `bignall_rs_card_html( $html, $item_id )`, `bignall_rs_disclosure_html( $html )`: filter the output.
+* `bignall_rs_review_html( $html, $item_id )`: filter an item's review.
 * `bignall_rs_store_html( $html, $store, $show )`: filter a store's section on its page.
 * `bignall_rs_block_templates` (default true): register the basic block theme templates.
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
@@ -122,11 +124,12 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 == Changelog ==
 
-= 0.17.1 =
+= 0.17.2 =
 * Store pages: a link source with a description or a review gets its own page, such as /picks/store/amazon/, with its featured image, button image, description, main link, review and every item that links to it. Sources without either don't get a page.
 * Link Sources is tidier: each source is a bar with its button image and name that opens to its settings.
 * New fields for each link source: main store link, featured image, store description and store review (both can use HTML), and two only you see, an affiliate or information page and private notes. They're all included in Move or back up.
-* New shortcode [bignall_rs_store] and filter `bignall_rs_store_html`.
+* Reviews: items have a Review tab for what you think of them. The review shows under its own heading after the notes on the item's page, in any theme or template.
+* New shortcodes [bignall_rs_store] and [bignall_rs_review], and filters `bignall_rs_store_html` and `bignall_rs_review_html`.
 * The list paging download covers store pages too. If you use it, replace your copy of the snippet.
 
 = 0.16.1 =

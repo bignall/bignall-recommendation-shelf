@@ -13,6 +13,7 @@ use BignallRS\App;
 use BignallRS\Cloaker;
 use BignallRS\Items;
 use BignallRS\Render;
+use BignallRS\Reviews;
 use BignallRS\Stores;
 use BignallRS\Vendor\Bignall\WPFoundation\Admin\Tabs;
 
@@ -74,6 +75,7 @@ final class ItemEditor {
 			return;
 		}
 		add_meta_box( 'bignall-rs-links', __( 'Links', 'bignall-recommendation-shelf' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'high' );
+		add_meta_box( 'bignall-rs-review', __( 'Review', 'bignall-recommendation-shelf' ), array( self::class, 'renderReview' ), Items::POST_TYPE, 'normal', 'default' );
 	}
 
 	/**
@@ -128,6 +130,13 @@ final class ItemEditor {
 				}
 			)
 			->tab(
+				self::TABS . '-review',
+				__( 'Review', 'bignall-recommendation-shelf' ),
+				static function () use ( $post ): void {
+					self::renderReview( $post );
+				}
+			)
+			->tab(
 				self::TABS . '-social',
 				__( 'Social posts', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
@@ -136,7 +145,7 @@ final class ItemEditor {
 			);
 
 		/**
-		 * Add tabs to the item editor, after Links, Short description and Social posts.
+		 * Add tabs to the item editor, after Links, Short description, Review and Social posts.
 		 *
 		 * @param list<array{id: string, label: string, render: callable, badge?: string, attention?: bool}> $extra Tabs. render() gets the item.
 		 * @param \WP_Post $post Item.
@@ -167,6 +176,15 @@ final class ItemEditor {
 		<label class="screen-reader-text" for="excerpt"><?php esc_html_e( 'Short description', 'bignall-recommendation-shelf' ); ?></label>
 		<textarea rows="3" cols="40" name="excerpt" id="excerpt" class="large-text"><?php echo esc_textarea( $post->post_excerpt ); ?></textarea>
 		<p class="description"><?php esc_html_e( 'A sentence or two. Shown with the photo wherever this item is listed or placed in a post.', 'bignall-recommendation-shelf' ); ?></p>
+		<?php
+	}
+
+	/** What the owner thinks of the item. Saved with the links, in save(). */
+	public static function renderReview( \WP_Post $post ): void {
+		?>
+		<label class="screen-reader-text" for="wtb-review"><?php esc_html_e( 'Review', 'bignall-recommendation-shelf' ); ?></label>
+		<textarea rows="8" cols="40" name="bignall_rs_review" id="wtb-review" class="large-text"><?php echo esc_textarea( Reviews::get( $post->ID ) ); ?></textarea>
+		<p class="description"><?php esc_html_e( 'What you think of it. Shown under its own heading on the item’s page, after the longer notes. HTML is allowed.', 'bignall-recommendation-shelf' ); ?></p>
 		<?php
 	}
 
@@ -315,6 +333,10 @@ final class ItemEditor {
 		}
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) || wp_is_post_revision( $post_id ) || ! current_user_can( 'edit_post', $post_id ) ) {
 			return;
+		}
+
+		if ( isset( $_POST['bignall_rs_review'] ) && is_string( $_POST['bignall_rs_review'] ) ) {
+			Reviews::save( $post_id, wp_kses_post( wp_unslash( $_POST['bignall_rs_review'] ) ) );
 		}
 
 		// Every submitted value is sanitized as plain text here; URLs are sanitized again as URLs below.
