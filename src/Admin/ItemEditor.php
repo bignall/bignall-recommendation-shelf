@@ -117,6 +117,7 @@ final class ItemEditor {
 				self::TABS . '-links',
 				__( 'Links', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
+					self::tabTitle( __( 'Links', 'bignall-recommendation-shelf' ) );
 					self::render( $post );
 				},
 				badge: $links ? (string) count( $links ) : '',
@@ -126,6 +127,7 @@ final class ItemEditor {
 				self::TABS . '-description',
 				__( 'Short description', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
+					self::tabTitle( __( 'Short description', 'bignall-recommendation-shelf' ) );
 					self::renderDescription( $post );
 				}
 			)
@@ -133,6 +135,7 @@ final class ItemEditor {
 				self::TABS . '-review',
 				__( 'Review', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
+					self::tabTitle( __( 'Review', 'bignall-recommendation-shelf' ) );
 					self::renderReview( $post );
 				}
 			)
@@ -140,6 +143,7 @@ final class ItemEditor {
 				self::TABS . '-social',
 				__( 'Social posts', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
+					self::tabTitle( __( 'Social posts', 'bignall-recommendation-shelf' ) );
 					SocialBox::render( $post );
 				}
 			);
@@ -159,7 +163,8 @@ final class ItemEditor {
 			$tabs->tab(
 				sanitize_html_class( (string) $tab['id'] ),
 				(string) $tab['label'],
-				static function () use ( $render, $post ): void {
+				static function () use ( $render, $post, $tab ): void {
+					self::tabTitle( (string) $tab['label'] );
 					$render( $post );
 				},
 				badge: (string) ( $tab['badge'] ?? '' ),
@@ -168,6 +173,11 @@ final class ItemEditor {
 		}
 		$tabs->warnOnLeave()->render();
 		echo '<h2 class="wtb-notes-heading">' . esc_html__( 'Longer notes', 'bignall-recommendation-shelf' ) . ' <span>' . esc_html__( '(optional, shown on the item’s own page)', 'bignall-recommendation-shelf' ) . '</span></h2>';
+	}
+
+	/** A tab's name again as a title, so its panel doesn't open straight into a field. */
+	private static function tabTitle( string $title ): void {
+		echo '<h2 class="wtb-tab-title">' . esc_html( $title ) . '</h2>';
 	}
 
 	/** The excerpt, as "Short description". Core saves the `excerpt` field itself. */
