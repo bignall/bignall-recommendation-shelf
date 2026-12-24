@@ -26,6 +26,7 @@ final class ItemEditor {
 
 	public static function init(): void {
 		add_filter( 'use_block_editor_for_post_type', array( self::class, 'useBlockEditor' ), 10, 2 );
+		add_filter( 'wp_editor_expand', array( self::class, 'editorExpand' ), 10, 2 );
 		add_action( 'edit_form_after_title', array( self::class, 'afterTitle' ) );
 		add_filter( 'post_updated_messages', array( self::class, 'messages' ) );
 		add_action( 'add_meta_boxes_' . Items::POST_TYPE, array( self::class, 'addBox' ) );
@@ -65,12 +66,12 @@ final class ItemEditor {
 	}
 
 	/**
-	 * In the classic editor the links, short description and add-ons' sections are tabs under
+	 * In the classic editor the links, descriptions and add-ons' sections are tabs under
 	 * the title (see afterTitle()). Only the block editor, if a site turns it on, gets meta boxes.
 	 */
 	public static function addBox(): void {
 		if ( ! use_block_editor_for_post_type( Items::POST_TYPE ) ) {
-			// Core's Excerpt box is hidden by default; the Short description tab replaces it.
+			// Core's Excerpt box is hidden by default; the Description tab has it.
 			remove_meta_box( 'postexcerpt', Items::POST_TYPE, 'normal' );
 			return;
 		}
@@ -100,7 +101,15 @@ final class ItemEditor {
 		return $messages;
 	}
 
-	/** Print the tabs under the title, then a label for the notes editor. */
+	/**
+	 * The full description's editor is inside a tab, so it can't grow with the page and pin its
+	 * toolbar, which WordPress works out from the editor's place on a page without tabs.
+	 */
+	public static function editorExpand( bool $expand, string $post_type = '' ): bool {
+		return Items::POST_TYPE === $post_type ? false : $expand;
+	}
+
+	/** Print the tabs under the title. The main editor is in the Description tab. */
 	public static function afterTitle( \WP_Post $post ): void {
 		if ( Items::POST_TYPE !== $post->post_type || use_block_editor_for_post_type( Items::POST_TYPE ) ) {
 			return;
@@ -125,9 +134,9 @@ final class ItemEditor {
 			)
 			->tab(
 				self::TABS . '-description',
-				__( 'Short description', 'bignall-recommendation-shelf' ),
+				__( 'Description', 'bignall-recommendation-shelf' ),
 				static function () use ( $post ): void {
-					self::tabTitle( __( 'Short description', 'bignall-recommendation-shelf' ) );
+					self::tabTitle( __( 'Description', 'bignall-recommendation-shelf' ) );
 					self::renderDescription( $post );
 				}
 			)
@@ -149,7 +158,7 @@ final class ItemEditor {
 			);
 
 		/**
-		 * Add tabs to the item editor, after Links, Short description, Review and Social posts.
+		 * Add tabs to the item editor, after Links, Description, Review and Social posts.
 		 *
 		 * @param list<array{id: string, label: string, render: callable, badge?: string, attention?: bool}> $extra Tabs. render() gets the item.
 		 * @param \WP_Post $post Item.
@@ -172,7 +181,9 @@ final class ItemEditor {
 			);
 		}
 		$tabs->warnOnLeave()->render();
-		echo '<h2 class="wtb-notes-heading">' . esc_html__( 'Longer notes', 'bignall-recommendation-shelf' ) . ' <span>' . esc_html__( '(optional, shown on the item’s own page)', 'bignall-recommendation-shelf' ) . '</span></h2>';
+		// The main editor has been printed in the Description tab, so WordPress shouldn't print it
+		// again after this. It checks for support right after this action; saving isn't affected.
+		remove_post_type_support( Items::POST_TYPE, 'editor' );
 	}
 
 	/** A tab's name again as a title, so its panel doesn't open straight into a field. */
@@ -180,12 +191,35 @@ final class ItemEditor {
 		echo '<h2 class="wtb-tab-title">' . esc_html( $title ) . '</h2>';
 	}
 
-	/** The excerpt, as "Short description". Core saves the `excerpt` field itself. */
+	/** The excerpt and the main editor. Core saves the `excerpt` and `content` fields itself. */
 	public static function renderDescription( \WP_Post $post ): void {
 		?>
-		<label class="screen-reader-text" for="excerpt"><?php esc_html_e( 'Short description', 'bignall-recommendation-shelf' ); ?></label>
+		<label class="wtb-description-label" for="excerpt"><?php esc_html_e( 'Short description', 'bignall-recommendation-shelf' ); ?></label>
 		<textarea rows="3" cols="40" name="excerpt" id="excerpt" class="large-text"><?php echo esc_textarea( $post->post_excerpt ); ?></textarea>
 		<p class="description"><?php esc_html_e( 'A sentence or two. Shown with the photo wherever this item is listed or placed in a post.', 'bignall-recommendation-shelf' ); ?></p>
+		<label class="wtb-description-label" for="content"><?php esc_html_e( 'Full description', 'bignall-recommendation-shelf' ); ?> <span><?php esc_html_e( '(optional, shown on the item’s own page)', 'bignall-recommendation-shelf' ); ?></span></label>
+		<?php
+		// The ids are the ones WordPress's own scripts look for (word count, autosave, resizing).
+		echo '<div id="postdivrich" class="postarea">';
+		wp_editor(
+			$post->post_content,
+			'content',
+			array(
+				'drag_drop_upload' => true,
+				'editor_height'    => 300,
+				'tinymce'          => array(
+					'resize'             => false,
+					'add_unload_trigger' => false,
+				),
+			)
+		);
+		?>
+		<table id="post-status-info" role="presentation"><tbody><tr>
+			<td id="wp-word-count" class="hide-if-no-js"><?php echo wp_kses_post( sprintf( /* translators: %s: number of words */ __( 'Word count: %s', 'bignall-recommendation-shelf' ), '<span class="word-count">0</span>' ) ); ?></td>
+			<td class="autosave-info"><span class="autosave-message">&nbsp;</span></td>
+			<td id="content-resize-handle" class="hide-if-no-js"><br /></td>
+		</tr></tbody></table>
+		</div>
 		<?php
 	}
 
@@ -194,7 +228,7 @@ final class ItemEditor {
 		?>
 		<label class="screen-reader-text" for="wtb-review"><?php esc_html_e( 'Review', 'bignall-recommendation-shelf' ); ?></label>
 		<textarea rows="8" cols="40" name="bignall_rs_review" id="wtb-review" class="large-text"><?php echo esc_textarea( Reviews::get( $post->ID ) ); ?></textarea>
-		<p class="description"><?php esc_html_e( 'What you think of it. Shown under its own heading on the item’s page, after the longer notes. HTML is allowed.', 'bignall-recommendation-shelf' ); ?></p>
+		<p class="description"><?php esc_html_e( 'What you think of it. Shown under its own heading on the item’s page, after the full description. HTML is allowed.', 'bignall-recommendation-shelf' ); ?></p>
 		<?php
 	}
 

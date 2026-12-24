@@ -93,7 +93,7 @@
 			<tr><th>Heading</th><td>The small heading above the store buttons. Empty hides it.</td></tr>
 			<tr><th>Disclosure note</th><td>Shown under the buttons whenever at least one button shows. The default is "Note: Commissions may be earned from the links above."</td></tr>
 			<tr><th>Links</th><td>Whether store links open in a new tab, and whether to <strong>Shorten Amazon links</strong> (on to start with). When you save an item, an Amazon product link copied from your browser, such as <code>amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299/ref=sr_1_1?crid=…&amp;keywords=…&amp;tag=yourname-20</code>, is trimmed to <code>amazon.com/dp/0735211299/?tag=yourname-20</code>. The tag in the link is kept; if it has none, your Amazon tag from Link Sources is used. Other Amazon sites, such as amazon.co.uk, keep their own domain, and <code>amzn.to</code> and <code>a.co</code> links are followed to find the product. Links that aren't to one product, like search pages, are left as they are.</td></tr>
-			<tr><th>Item pages</th><td>Adds the buy box after the content on each item's page. Turn it off if your theme template places the buy box itself (see <a href="#templates">Theme templates</a>). A second box adds the review after the notes. Turn that off if your template places it with <code>[bignall_rs_review]</code>.</td></tr>
+			<tr><th>Item pages</th><td>Adds the buy box after the content on each item's page. Turn it off if your theme template places the buy box itself (see <a href="#templates">Theme templates</a>). A second box adds the review after the full description. Turn that off if your template places it with <code>[bignall_rs_review]</code>.</td></tr>
 			<tr><th>Uninstall</th><td>Whether deleting the plugin also deletes your items and settings.</td></tr>
 		</table>
 
@@ -101,11 +101,10 @@
 		<ol>
 			<li>Go to <strong>Recommendation Shelf → Add Item</strong>.</li>
 			<li>Enter the item's name as the title.</li>
-			<li>Write a sentence or two in the <strong>Short description</strong> tab. It's shown with the photo wherever the item appears.</li>
-			<li>Optionally, say what you think of it in the <strong>Review</strong> tab. You can use HTML. It shows under a Review heading on the item's page, after the longer notes. Items without a review don't get the heading.</li>
+			<li>In the <strong>Description</strong> tab, write a sentence or two as the <strong>Short description</strong>. It's shown with the photo wherever the item appears. The <strong>Full description</strong> under it is optional, and appears on the item's own page.</li>
+			<li>Optionally, say what you think of it in the <strong>Review</strong> tab. You can use HTML. It shows under a Review heading on the item's page, after the full description. Items without a review don't get the heading.</li>
 			<li>In the <strong>Links</strong> tab, choose <strong>Add a link</strong>, pick where the link goes (Amazon, a shop, a maker's site), and paste it. Add as many as you like, and drag them into the order they should show.</li>
 			<li>Set the <strong>Item photo</strong> in the sidebar, and choose categories if you use them.</li>
-			<li>Optionally, write longer notes in the editor below. They appear on the item's own page.</li>
 			<li>Click <strong>Publish</strong>. Each link now says <em>Shows</em> or <em>Hidden</em>, with the reason, and the Links tab is marked when one needs fixing.</li>
 		</ol>
 		<figure class="shot"><img src="assets/img/item-editor.png" alt="An item after saving: the Amazon and Chewy links show, and a Walmart link to the wrong site is hidden with the reason." width="1200" height="883" loading="lazy"></figure>
@@ -164,7 +163,7 @@
 			<li>use the featured image, title and excerpt (the short description) as usual,</li>
 			<li>place <code>[bignall_rs_buttons]</code> where the buttons should go. In a list or loop, pass the item: <code>[bignall_rs_buttons id="…"]</code>,</li>
 			<li>untick <strong>Add the buy box after the content</strong> in General Settings, so the buttons don't appear twice,</li>
-			<li>the review shows after the item's notes by itself. To put it somewhere else, use <code>[bignall_rs_review]</code> and untick <strong>Add the review after the notes</strong>.</li>
+			<li>the review shows after the item's full description by itself. To put it somewhere else, use <code>[bignall_rs_review]</code> and untick <strong>Add the review after the full description</strong>.</li>
 		</ul>
 
 		<h2 id="paging">Long lists</h2>

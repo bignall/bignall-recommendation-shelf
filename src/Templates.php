@@ -43,7 +43,7 @@ final class Templates {
 			self::NAMESPACE . '//single-' . Items::POST_TYPE,
 			array(
 				'title'       => __( 'Recommendation Shelf item', 'bignall-recommendation-shelf' ),
-				'description' => __( 'An item’s own page: photo, title, short description, store buttons and notes.', 'bignall-recommendation-shelf' ),
+				'description' => __( 'An item’s own page: photo, title, short description, store buttons and full description.', 'bignall-recommendation-shelf' ),
 				'content'     => self::single(),
 				'post_types'  => array( Items::POST_TYPE ),
 			)

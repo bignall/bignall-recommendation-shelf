@@ -1,5 +1,6 @@
 /**
- * The Links tab of the item editor: add a link from a link source, reorder, remove.
+ * The item editor: add, reorder and remove links in the Links tab, and let the tabs know when
+ * the full description changes in the visual editor.
  */
 ( function ( $ ) {
 	'use strict';
@@ -116,4 +117,39 @@
 	}
 
 	list.classList.toggle( 'is-empty', 0 === rows().length );
+
+	// The visual editor keeps its text to itself until the form is saved. Copy it to the field as
+	// it changes, so the tab gets its dot and leaving asks first. WordPress has its own check on
+	// the editor's "dirty" flag, which copying clears, so put that back.
+	function copyText( editor ) {
+		var dirty = editor.isDirty();
+		editor.save();
+		if ( dirty ) {
+			editor.setDirty( true );
+		}
+	}
+
+	if ( $ && box ) {
+		$( document ).on( 'tinymce-editor-init', function ( event, editor ) {
+			if ( 'content' !== editor.id ) {
+				return;
+			}
+			// The editor tidies the HTML a little as it opens, which isn't a change.
+			var untouched = ! box.querySelector( '.wpf-tabs__tab--changed' );
+			copyText( editor );
+			if ( untouched ) {
+				box.dispatchEvent( new CustomEvent( 'wpf-tabs:reset' ) );
+			}
+			var timer;
+			editor.on( 'input change undo redo', function () {
+				clearTimeout( timer );
+				timer = setTimeout( function () {
+					if ( ! editor.isHidden() ) {
+						copyText( editor );
+					}
+					box.dispatchEvent( new CustomEvent( 'wpf-tabs:check' ) );
+				}, 300 );
+			} );
+		} );
+	}
 } )( window.jQuery );

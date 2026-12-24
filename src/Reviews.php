@@ -1,8 +1,8 @@
 <?php
 /**
- * An item's review: what the site owner thinks of it, kept apart from the notes.
+ * An item's review: what the site owner thinks of it, kept apart from the description.
  *
- * It's added after the notes on the item's own page, so it shows in any theme or template. A
+ * It's added after the full description on the item's own page, so it shows in any theme or template. A
  * template that places it with [bignall_rs_review] can turn that off in settings.
  *
  * @package BignallRS
@@ -20,7 +20,7 @@ final class Reviews {
 	private static array $placed = array();
 
 	public static function init(): void {
-		// After WordPress has formatted the notes, before the buy box (20).
+		// After WordPress has formatted the description, before the buy box (20).
 		add_filter( 'the_content', array( self::class, 'append' ), 15 );
 		add_shortcode( 'bignall_rs_review', array( self::class, 'shortcode' ) );
 	}
@@ -77,7 +77,7 @@ final class Reviews {
 		return self::render( $id, null !== $atts['heading'] ? (string) $atts['heading'] : null );
 	}
 
-	/** Add the review after the notes on an item's own page, unless it's placed there already. */
+	/** Add the review after the full description on an item's own page, unless it's placed there already. */
 	public static function append( string $content ): string {
 		if ( is_admin() || is_feed() || doing_filter( 'get_the_excerpt' ) || ! Settings::get( 'auto_review' ) ) {
 			return $content;
