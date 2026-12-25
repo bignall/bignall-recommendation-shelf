@@ -4,7 +4,9 @@
 .wtb-about__top h1 { padding: 0; font-size: 32px; line-height: 1.2; }
 .wtb-about__lead { max-width: 720px; margin: 12px 0 18px; color: #50575e; font-size: 17px; line-height: 1.55; }
 .wtb-about__actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
-.wtb-about__logo { flex: none; }
+.wtb-about__logo { flex: none; border-radius: 20px; }
+.wtb-about__logo img { display: block; }
+.wtb-about__logo:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #2271b1); outline-offset: 3px; box-shadow: none; }
 
 /* Registration and support, from the shared box. It can't be hidden on this page. */
 .wtb-about .wpf-support { justify-content: space-between; margin: 24px 0; padding: 24px 28px; border-left: 1px solid #c3c4c7; border-radius: 8px; }
@@ -35,7 +37,8 @@
 .wtb-about__cards .wtb-about__kind { margin: 0 0 4px; color: #646970; font-size: 12px; }
 .wtb-about__cards .wtb-about__more { margin: auto 0 0; font-weight: 600; }
 .wtb-about__active { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: #e3f4e6; color: #14532d; font-size: 12px; font-weight: 500; }
-.wtb-about__links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding-top: 16px; border-top: 1px solid #c3c4c7; }
+.wtb-about__all { margin: 14px 0 0; text-align: right; font-size: 14px; font-weight: 600; }
+.wtb-about__credits { margin: 0; color: #50575e; }
 
 @media (max-width: 1100px) {
 	.wtb-about__features, .wtb-about__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -44,6 +47,7 @@
 	.wtb-about__features, .wtb-about__cards { grid-template-columns: minmax(0, 1fr); }
 	.wtb-about__top { gap: 16px; }
 	.wtb-about__top h1 { font-size: 26px; }
-	.wtb-about__logo { width: 64px; height: 64px; }
+	.wtb-about__logo { border-radius: 10px; }
+	.wtb-about__logo img { width: 64px; height: 64px; }
 	.wtb-about__panel { padding: 28px 18px 18px; }
 }

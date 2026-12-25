@@ -59,7 +59,7 @@ final class AboutPage {
 						<?php self::link( 'https://bignall.github.io/bignall-recommendation-shelf/guide.html', __( 'Read the guide', 'bignall-recommendation-shelf' ), 'button' ); ?>
 					</p>
 				</div>
-				<img class="wtb-about__logo" src="<?php echo esc_url( App::url( 'assets/img/shelf.svg' ) ); ?>" alt="" width="128" height="128" />
+				<a class="wtb-about__logo" href="<?php echo esc_url( self::SITE . 'bignall-recommendation-shelf/' ); ?>" target="_blank" rel="noopener"><img src="<?php echo esc_url( App::url( 'assets/img/shelf.svg' ) ); ?>" alt="<?php esc_attr_e( 'Recommendation Shelf website (opens in a new tab)', 'bignall-recommendation-shelf' ); ?>" width="128" height="128" /></a>
 			</header>
 			<hr class="wp-header-end" />
 
@@ -73,18 +73,11 @@ final class AboutPage {
 				->render( App::plugin() );
 
 			self::affiliateTools();
-			self::cards( __( 'Works well with', 'bignall-recommendation-shelf' ), self::companions() );
-			self::cards( __( 'More from RB Creative Solutions', 'bignall-recommendation-shelf' ), self::more() );
+			self::cards( __( 'Works well with', 'bignall-recommendation-shelf' ), self::companions(), __( 'More plugins', 'bignall-recommendation-shelf' ) );
+			self::cards( __( 'More from RB Creative Solutions', 'bignall-recommendation-shelf' ), self::more(), __( 'More projects', 'bignall-recommendation-shelf' ) );
 			?>
 
-			<p class="wtb-about__links">
-				<?php
-				self::link( 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/', __( 'Support forum', 'bignall-recommendation-shelf' ) );
-				self::link( 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/reviews/#new-post', __( 'Leave a review', 'bignall-recommendation-shelf' ) );
-				self::link( self::SITE . 'courses/', __( 'All free courses', 'bignall-recommendation-shelf' ) );
-				self::link( self::SITE . 'projects/', __( 'All projects', 'bignall-recommendation-shelf' ) );
-				?>
-			</p>
+			<p class="wtb-about__credits"><?php self::credits(); ?></p>
 		</div>
 		<?php
 	}
@@ -190,8 +183,23 @@ final class AboutPage {
 		);
 	}
 
-	/** @param list<array{name: string, about: string, url: string, kind?: string, active?: bool}> $cards Cards. */
-	private static function cards( string $title, array $cards ): void {
+	/** The last line: version, who makes it, support forum and reviews. */
+	private static function credits(): void {
+		/* translators: 1: version number, 2: link to RB Creative Solutions */
+		$by = esc_html__( 'Recommendation Shelf version %1$s by %2$s', 'bignall-recommendation-shelf' );
+		$links = array(
+			sprintf( $by, esc_html( App::version() ), self::anchor( self::SITE, 'RB Creative Solutions' ) ),
+			self::anchor( 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/', __( 'Support forum', 'bignall-recommendation-shelf' ) ),
+			self::anchor( 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/reviews/#new-post', __( 'Review Recommendation Shelf', 'bignall-recommendation-shelf' ) ),
+		);
+		echo implode( ' - ', $links ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above and in anchor().
+	}
+
+	/**
+	 * @param list<array{name: string, about: string, url: string, kind?: string, active?: bool}> $cards Cards.
+	 * @param string $more Text of the link to all projects, after the cards.
+	 */
+	private static function cards( string $title, array $cards, string $more ): void {
 		?>
 		<section class="wtb-about__section">
 			<h2><?php echo esc_html( $title ); ?></h2>
@@ -212,14 +220,19 @@ final class AboutPage {
 					</li>
 				<?php endforeach; ?>
 			</ul>
+			<p class="wtb-about__all"><?php self::link( self::SITE . 'projects/', $more ); ?></p>
 		</section>
 		<?php
 	}
 
 	/** Print a link that opens in a new tab. $about says what it's about, for screen readers. */
 	private static function link( string $url, string $text, string $class = '', string $about = '' ): void {
-		printf(
-			'<a href="%1$s"%2$s target="_blank" rel="noopener">%3$s<span class="screen-reader-text"> %4$s</span></a> ',
+		echo self::anchor( $url, $text, $class, $about ) . ' '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in anchor().
+	}
+
+	private static function anchor( string $url, string $text, string $class = '', string $about = '' ): string {
+		return sprintf(
+			'<a href="%1$s"%2$s target="_blank" rel="noopener">%3$s<span class="screen-reader-text"> %4$s</span></a>',
 			esc_url( $url ),
 			'' !== $class ? ' class="' . esc_attr( $class ) . '"' : '',
 			esc_html( $text ),

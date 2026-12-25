@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.20.0
+Stable tag: 0.20.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,7 +125,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 == Changelog ==
 
-= 0.20.0 =
+= 0.20.1 =
 * New About page, last in the Recommendation Shelf menu: links to get started, free registration, how to support development, the free add-ons and plugins that work with Recommendation Shelf, and free courses.
 
 = 0.19.0 =
