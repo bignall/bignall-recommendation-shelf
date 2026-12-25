@@ -3,7 +3,7 @@
  * Plugin Name:       Bignall Recommendation Shelf
  * Plugin URI:        https://rbcreativesolutions.net/bignall-recommendation-shelf/
  * Description:       A shelf of the things you recommend: each with a photo, a short description and buttons to where people can get it. Only links that work show, and affiliate links get their disclosure added for you.
- * Version:           0.19.0
+ * Version:           0.20.0
  * Requires at least: 6.4
  * Requires PHP:      8.1
  * Author:            RB Creative Solutions

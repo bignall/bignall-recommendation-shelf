@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.19.0
+Stable tag: 0.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,7 +113,7 @@ The names from before 0.15.0 (`where_to_buy_…` and `wtb_…`) no longer work: 
 
 Recommendation Shelf makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `bignall_rs_resolve_amazon_short_links` filter.
 
-If you choose to register (free, optional, from the box on the settings screens), Recommendation Shelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
+If you choose to register (free, optional, from the box on the settings screens or the About page), Recommendation Shelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 Nothing else is sent anywhere. The deactivation survey keeps answers on your own site.
 
@@ -124,6 +124,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.20.0 =
+* New About page, last in the Recommendation Shelf menu: links to get started, free registration, how to support development, the free add-ons and plugins that work with Recommendation Shelf, and free courses.
 
 = 0.19.0 =
 * Hide one link on one item: tick "Hide this link on this item" in the Links tab. The link stays saved, and the store's links on your other items still show.

@@ -1,8 +1,8 @@
 <?php
 /**
- * Links to the paid add-ons: a "Pro add-on" and "Templates" link on the Plugins screen, and a
+ * Links to the free add-ons: an "Affiliate Tools add-on" and "Templates" link on the Plugins screen, and a
  * short Add-ons box at the bottom of General Settings. Each one disappears once that add-on is
- * active. Nothing else in the plugin mentions them.
+ * active. The About page describes them too.
  *
  * @package BignallRS
  */
@@ -14,6 +14,9 @@ namespace BignallRS\Admin;
 use BignallRS\Vendor\Bignall\WPFoundation\Plugin;
 
 final class AddOns {
+
+	public const AFFILIATE_TOOLS = 'bignall-recommendation-shelf-affiliate-tools/bignall-recommendation-shelf-affiliate-tools.php';
+	public const TEMPLATES       = 'bignall-recommendation-shelf-templates/bignall-recommendation-shelf-templates.php';
 
 	private static string $basename = '';
 
@@ -29,13 +32,13 @@ final class AddOns {
 	 */
 	public static function all(): array {
 		return array(
-			'bignall-recommendation-shelf-affiliate-tools/bignall-recommendation-shelf-affiliate-tools.php' => array(
+			self::AFFILIATE_TOOLS => array(
 				'name'  => __( 'Recommendation Shelf Affiliate Tools', 'bignall-recommendation-shelf' ),
 				'link'  => __( 'Affiliate Tools add-on', 'bignall-recommendation-shelf' ),
 				'about' => __( 'Free. Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into items, cloaks store links from the item screen, counts clicks for each item and store, and emails you when a link stops paying.', 'bignall-recommendation-shelf' ),
 				'url'   => 'https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/',
 			),
-			'bignall-recommendation-shelf-templates/bignall-recommendation-shelf-templates.php' => array(
+			self::TEMPLATES       => array(
 				'name'  => __( 'Recommendation Shelf Templates', 'bignall-recommendation-shelf' ),
 				'link'  => __( 'Templates', 'bignall-recommendation-shelf' ),
 				'about' => __( 'Free. Ready-made item and list pages in two layouts, for Etch or any block theme.', 'bignall-recommendation-shelf' ),
