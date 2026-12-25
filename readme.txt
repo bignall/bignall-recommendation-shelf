@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.20.1
+Stable tag: 0.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,10 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.21.0 =
+* About page: each plugin shows whether it's installed or active, with a button to download or activate it. The courses have buttons too.
+* About page: a new footer with support and guide links, and a link to rate Recommendation Shelf.
 
 = 0.20.1 =
 * New About page, last in the Recommendation Shelf menu: links to get started, free registration, how to support development, the free add-ons and plugins that work with Recommendation Shelf, and free courses.

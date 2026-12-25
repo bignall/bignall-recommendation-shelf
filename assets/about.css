@@ -19,9 +19,11 @@
 .wtb-about__tag { display: inline-block; margin: 0; padding: 3px 12px; border-radius: 99px; background: #f2b84b; color: #1f2a44; font-size: 12px; font-weight: 600; }
 .wtb-about__panel h2 { margin: 14px 0 10px; color: #fff; font-size: 28px; font-weight: 600; line-height: 1.25; }
 .wtb-about__intro { max-width: 640px; margin: 0 auto 20px; font-size: 15px; line-height: 1.6; }
-.wtb-about__button { display: inline-block; padding: 11px 26px; border-radius: 4px; background: #fff; color: #1f2a44; font-size: 14px; font-weight: 600; text-decoration: none; }
+.wtb-about__button { display: inline-block; padding: 11px 26px; border-radius: 8px; background: #fff; color: #1f2a44; font-size: 14px; font-weight: 600; text-decoration: none; }
 .wtb-about__button:hover, .wtb-about__button:focus { background: #f2b84b; color: #1f2a44; }
-.wtb-about__button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: none; }
+.wtb-about__plain { margin-left: 16px; color: #fff; font-size: 14px; }
+.wtb-about__plain:hover, .wtb-about__plain:focus { color: #f2b84b; }
+.wtb-about__button:focus-visible, .wtb-about__plain:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: none; }
 
 .wtb-about__features, .wtb-about__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
 .wtb-about__features { margin-top: 32px; text-align: left; }
@@ -31,14 +33,26 @@
 
 .wtb-about__section { margin: 0 0 40px; }
 .wtb-about__section h2 { margin: 0 0 16px; font-size: 22px; font-weight: 600; line-height: 1.3; }
-.wtb-about__cards li { display: flex; flex-direction: column; margin: 0; padding: 20px; border: 1px solid #c3c4c7; border-radius: 6px; background: #fff; }
+.wtb-about__cards li { display: flex; flex-direction: column; margin: 0; overflow: hidden; border: 1px solid #c3c4c7; border-radius: 8px; background: #fff; }
+.wtb-about__body { flex: 1; padding: 20px 20px 8px; }
 .wtb-about__cards h3 { margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
 .wtb-about__cards p { margin: 0 0 12px; font-size: 14px; line-height: 1.55; }
-.wtb-about__cards .wtb-about__kind { margin: 0 0 4px; color: #646970; font-size: 12px; }
-.wtb-about__cards .wtb-about__more { margin: auto 0 0; font-weight: 600; }
-.wtb-about__active { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: #e3f4e6; color: #14532d; font-size: 12px; font-weight: 500; }
+.wtb-about__foot { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; min-height: 40px; padding: 12px 20px; border-top: 1px solid #dcdcde; background: #f6f7f7; color: #50575e; }
+.wtb-about__foot strong { color: #1d2327; }
+.wtb-about__status--active { color: #14532d; font-weight: 600; }
 .wtb-about__all { margin: 14px 0 0; text-align: right; font-size: 14px; font-weight: 600; }
-.wtb-about__credits { margin: 0; color: #50575e; }
+.wtb-about__how { margin: -20px 0 40px; color: #50575e; }
+
+/* Rounded buttons. */
+.wtb-about .button { padding-right: 18px; padding-left: 18px; border-radius: 8px; }
+
+.wtb-about__made { margin: 48px 0 24px; text-align: center; }
+.wtb-about__love { margin: 0 0 10px; color: #50575e; font-size: 14px; font-weight: 600; }
+.wtb-about__heart { color: #d63638; }
+.wtb-about__made ul { display: flex; flex-wrap: wrap; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.wtb-about__made li { margin: 0; }
+.wtb-about__made li + li::before { content: "/"; margin: 0 8px; color: #8c8f94; }
+.wtb-about__stars { color: #2271b1; letter-spacing: 1px; text-decoration: none; white-space: nowrap; }
 
 @media (max-width: 1100px) {
 	.wtb-about__features, .wtb-about__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
