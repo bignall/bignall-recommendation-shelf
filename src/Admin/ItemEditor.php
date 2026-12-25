@@ -346,7 +346,7 @@ final class ItemEditor {
 		$visit   = $entry['alc'] > 0 ? Cloaker::target( $entry['alc'] ) : $entry['url'];
 		$id      = (string) $store['id'];
 		$field   = 'bignall_rs_links[' . $id . ']';
-		$img     = Render::storeImageUrl( $store, 'thumbnail' );
+		$img     = Render::storeImageUrl( $store );
 		$state   = self::status( $store, $entry, $post->ID );
 		$name    = (string) $store['name'];
 		?>
