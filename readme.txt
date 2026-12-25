@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.18.0
+Stable tag: 0.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,11 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.19.0 =
+* Hide one link on one item: tick "Hide this link on this item" in the Links tab. The link stays saved, and the store's links on your other items still show.
+* "Visit this offer" under each link in the Links tab opens the store's page in a new tab. It goes straight there, so your own visits aren't counted as clicks on a cloaked link.
+* Fixed: the cloaked link menu stopped at 500 links, so on sites with more, some couldn't be chosen, and one already in use showed as "Link #123 (unavailable)".
 
 = 0.18.0 =
 * The Review tab has the same editor as the full description, with formatting, links and images. Reviews you've already written stay as they are.

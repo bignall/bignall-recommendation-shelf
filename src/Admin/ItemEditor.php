@@ -301,21 +301,49 @@ final class ItemEditor {
 			</div>
 		</div>
 		<?php foreach ( $stores as $id => $store ) : ?>
-			<template class="wtb-links__template" data-source="<?php echo esc_attr( (string) $id ); ?>"><?php self::linkRow( $store, array( 'url' => '', 'alc' => 0 ), $post ); ?></template>
+			<template class="wtb-links__template" data-source="<?php echo esc_attr( (string) $id ); ?>"><?php self::linkRow( $store, array( 'url' => '', 'alc' => 0, 'hidden' => false ), $post, true ); ?></template>
 		<?php endforeach; ?>
+		<template class="wtb-links__cloaked-options"><?php self::cloakedOptions( 0 ); ?></template>
 		<p class="description"><?php esc_html_e( 'A cloaked link, if chosen, is used instead of the pasted link. Whether a link shows is checked again when you save.', 'bignall-recommendation-shelf' ); ?></p>
 		<?php
 	}
 
 	/**
+	 * Every cloaked link, for the "use cloaked link" menus.
+	 *
+	 * @return array<int, string>
+	 */
+	private static function cloaked(): array {
+		static $cloaked = null;
+		return $cloaked = $cloaked ?? Cloaker::choices();
+	}
+
+	private static function cloakedOptions( int $chosen ): void {
+		foreach ( self::cloaked() as $link_id => $title ) {
+			echo '<option value="' . esc_attr( (string) $link_id ) . '"' . selected( $chosen, $link_id, false ) . '>' . esc_html( $title ) . '</option>';
+		}
+	}
+
+	/** Name for a chosen cloaked link that can't be used: its title if it still exists. */
+	private static function missingCloaked( int $link_id ): string {
+		$title = '' !== Cloaker::linksClass() && Cloaker::linksClass()::POST_TYPE === get_post_type( $link_id ) ? html_entity_decode( get_the_title( $link_id ), ENT_QUOTES ) : '';
+		return '' !== $title
+			/* translators: %s: name of a cloaked link that is a draft or in the trash */
+			? sprintf( __( '%s (not published)', 'bignall-recommendation-shelf' ), $title )
+			/* translators: %d: link ID */
+			: sprintf( __( 'Link #%d (unavailable)', 'bignall-recommendation-shelf' ), $link_id );
+	}
+
+	/**
 	 * One link in the Links tab.
 	 *
-	 * @param array<string, string|int>    $store Link source.
-	 * @param array{url: string, alc: int} $entry Saved link.
+	 * @param array<string, string|int>                  $store    Link source.
+	 * @param array{url: string, alc: int, hidden: bool} $entry    Saved link.
+	 * @param bool                                       $template For "Add a link": the script fills in the cloaked links.
 	 */
-	private static function linkRow( array $store, array $entry, \WP_Post $post ): void {
-		static $cloaked = null;
-		$cloaked = $cloaked ?? Cloaker::choices();
+	private static function linkRow( array $store, array $entry, \WP_Post $post, bool $template = false ): void {
+		$cloaked = self::cloaked();
+		$visit   = $entry['alc'] > 0 ? Cloaker::target( $entry['alc'] ) : $entry['url'];
 		$id      = (string) $store['id'];
 		$field   = 'bignall_rs_links[' . $id . ']';
 		$img     = Render::storeImageUrl( $store, 'thumbnail' );
@@ -338,11 +366,13 @@ final class ItemEditor {
 						<select name="<?php echo esc_attr( $field ); ?>[alc]">
 							<option value="0"><?php esc_html_e( '— none —', 'bignall-recommendation-shelf' ); ?></option>
 							<?php if ( $entry['alc'] > 0 && ! isset( $cloaked[ $entry['alc'] ] ) ) : ?>
-								<option value="<?php echo esc_attr( (string) $entry['alc'] ); ?>" selected><?php echo esc_html( sprintf( /* translators: %d: link ID */ __( 'Link #%d (unavailable)', 'bignall-recommendation-shelf' ), $entry['alc'] ) ); ?></option>
+								<option value="<?php echo esc_attr( (string) $entry['alc'] ); ?>" selected><?php echo esc_html( self::missingCloaked( $entry['alc'] ) ); ?></option>
 							<?php endif; ?>
-							<?php foreach ( $cloaked as $link_id => $title ) : ?>
-								<option value="<?php echo esc_attr( (string) $link_id ); ?>" <?php selected( $entry['alc'], $link_id ); ?>><?php echo esc_html( $title ); ?></option>
-							<?php endforeach; ?>
+							<?php
+							if ( ! $template ) {
+								self::cloakedOptions( $entry['alc'] );
+							}
+							?>
 						</select>
 					</label>
 				<?php endif; ?>
@@ -351,12 +381,17 @@ final class ItemEditor {
 				 * Print more fields under a link in the item editor. Field names should start with
 				 * "bignall_rs_links[<source id>]" so they arrive with the link on save.
 				 *
-				 * @param array<string, string|int>    $store Link source.
-				 * @param array{url: string, alc: int} $entry Saved link.
-				 * @param \WP_Post                     $post  Item.
+				 * @param array<string, string|int>                  $store Link source.
+				 * @param array{url: string, alc: int, hidden: bool} $entry Saved link.
+				 * @param \WP_Post                                   $post  Item.
 				 */
 				do_action( 'bignall_rs_item_link_fields', $store, $entry, $post );
 				?>
+				<div class="wtb-link__options">
+					<label><input type="checkbox" name="<?php echo esc_attr( $field ); ?>[hidden]" value="1" <?php checked( $entry['hidden'] ); ?> /> <?php esc_html_e( 'Hide this link on this item', 'bignall-recommendation-shelf' ); ?></label>
+					<?php // Straight to the store, not through the cloaked link, so your own visits aren't counted as clicks. ?>
+					<a class="wtb-link__visit" href="<?php echo esc_url( $visit ); ?>" data-alc="<?php echo esc_attr( (string) $entry['alc'] ); ?>" data-target="<?php echo esc_url( $visit ); ?>" target="_blank" rel="noopener noreferrer" <?php echo '' === esc_url( $visit ) ? 'hidden' : ''; ?>><?php esc_html_e( 'Visit this offer', 'bignall-recommendation-shelf' ); ?><span class="screen-reader-text"> <?php echo esc_html( sprintf( /* translators: %s: link source */ __( 'at %s (opens in a new tab)', 'bignall-recommendation-shelf' ), $name ) ); ?></span></a>
+				</div>
 			</div>
 			<div class="wtb-link__status">
 				<span class="wtb-status wtb-status--<?php echo esc_attr( $state['class'] ); ?>"><?php echo esc_html( $state['label'] ); ?></span>
@@ -374,13 +409,16 @@ final class ItemEditor {
 	}
 
 	/**
-	 * @param array<string, string|int>    $store Store.
-	 * @param array{url: string, alc: int} $entry Saved link.
+	 * @param array<string, string|int>                  $store Store.
+	 * @param array{url: string, alc: int, hidden: bool} $entry Saved link.
 	 * @return array{class: string, label: string, detail: string}
 	 */
 	private static function status( array $store, array $entry, int $item_id ): array {
 		if ( '' === $entry['url'] && 0 === $entry['alc'] ) {
 			return array( 'class' => 'none', 'label' => '—', 'detail' => '' );
+		}
+		if ( $entry['hidden'] ) {
+			return array( 'class' => 'off', 'label' => __( 'Hidden', 'bignall-recommendation-shelf' ), 'detail' => __( 'You’ve hidden it on this item.', 'bignall-recommendation-shelf' ) );
 		}
 		$check = Items::check( $store, $entry, $item_id );
 		if ( ! $check['ok'] ) {
@@ -426,8 +464,9 @@ final class ItemEditor {
 			$url = '' !== $url ? Items::normalizeUrl( $store, $url ) : '';
 			$raw[ $id ]['url'] = $url;
 			$links[ $id ]      = array(
-				'url' => $url,
-				'alc' => absint( $raw[ $id ]['alc'] ?? 0 ),
+				'url'    => $url,
+				'alc'    => absint( $raw[ $id ]['alc'] ?? 0 ),
+				'hidden' => ! empty( $raw[ $id ]['hidden'] ),
 			);
 		}
 		Items::saveLinks( $post_id, $links );
@@ -435,9 +474,9 @@ final class ItemEditor {
 		/**
 		 * After an item's store links are saved from the item editor.
 		 *
-		 * @param int                                          $post_id Item ID.
-		 * @param array<string, array{url: string, alc: int}> $links   Saved links by store id.
-		 * @param array<string, mixed>                         $raw     Submitted bignall_rs_links rows, for add-ons' own fields, each value sanitized as plain text.
+		 * @param int                                                        $post_id Item ID.
+		 * @param array<string, array{url: string, alc: int, hidden: bool}> $links   Saved links by store id.
+		 * @param array<string, mixed>                                       $raw     Submitted bignall_rs_links rows, for add-ons' own fields, each value sanitized as plain text.
 		 */
 		do_action( 'bignall_rs_item_links_saved', $post_id, $links, $raw );
 	}
@@ -459,6 +498,10 @@ final class ItemEditor {
 			return;
 		}
 		$names = array_map( static fn ( array $b ): string => (string) $b['store']['name'], Items::buttons( $post_id ) );
+		if ( ! $names && ! Items::shownLinks( $post_id ) && Items::links( $post_id ) ) {
+			echo '<span class="wtb-status wtb-status--off">' . esc_html__( 'Links hidden', 'bignall-recommendation-shelf' ) . '</span>';
+			return;
+		}
 		echo $names ? esc_html( implode( ', ', $names ) ) : '<span class="wtb-status wtb-status--bad">' . esc_html__( 'No valid links', 'bignall-recommendation-shelf' ) . '</span>';
 	}
 }

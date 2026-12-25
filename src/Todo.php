@@ -131,8 +131,11 @@ final class Todo {
 	 * @return list<string>
 	 */
 	public static function problems( int $item_id ): array {
-		$links    = Items::links( $item_id );
+		$links    = Items::shownLinks( $item_id );
 		$problems = array();
+		if ( ! $links && Items::links( $item_id ) ) {
+			return $problems; // Every link is hidden on purpose.
+		}
 		foreach ( Stores::enabled() as $store ) {
 			$entry = $links[ (string) $store['id'] ] ?? null;
 			if ( null === $entry ) {

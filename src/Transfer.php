@@ -92,7 +92,7 @@ final class Transfer {
 		foreach ( $posts as $post ) {
 			$links = array();
 			foreach ( Items::links( $post->ID ) as $store_id => $entry ) {
-				$link = array( 'url' => $entry['url'] );
+				$link = array( 'url' => $entry['url'] ) + ( $entry['hidden'] ? array( 'hidden' => true ) : array() );
 				if ( $entry['alc'] > 0 ) {
 					$link['cloaked'] = array(
 						'slug'   => (string) get_post_field( 'post_name', $entry['alc'] ),
@@ -395,8 +395,9 @@ final class Transfer {
 					continue;
 				}
 				$entry = array(
-					'url' => esc_url_raw( (string) ( $link['url'] ?? '' ) ),
-					'alc' => 0,
+					'url'    => esc_url_raw( (string) ( $link['url'] ?? '' ) ),
+					'alc'    => 0,
+					'hidden' => ! empty( $link['hidden'] ),
 				);
 				if ( is_array( $link['cloaked'] ?? null ) ) {
 					$alc = self::cloakedLinkHere( (string) $link['cloaked']['slug'] );

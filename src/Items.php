@@ -3,7 +3,8 @@
  * The Item post type, its categories, and each item's store links.
  *
  * An item's links are saved as one meta array: store id => [ 'url' => '', 'alc' => 0 ], where
- * `alc` is a Bignall Offer Links link id used instead of a pasted URL.
+ * `alc` is a Bignall Offer Links link id used instead of a pasted URL. A link the owner hid on
+ * this item also has 'hidden' => true.
  *
  * @package BignallRS
  */
@@ -120,7 +121,7 @@ final class Items {
 		return '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
 	}
 
-	/** @return array<string, array{url: string, alc: int}> Saved links keyed by store id. */
+	/** @return array<string, array{url: string, alc: int, hidden: bool}> Saved links keyed by store id, including hidden ones. */
 	public static function links( int $item_id ): array {
 		$raw = get_post_meta( $item_id, self::META, true );
 		$out = array();
@@ -128,8 +129,9 @@ final class Items {
 			foreach ( $raw as $store_id => $entry ) {
 				if ( is_array( $entry ) ) {
 					$out[ (string) $store_id ] = array(
-						'url' => (string) ( $entry['url'] ?? '' ),
-						'alc' => (int) ( $entry['alc'] ?? 0 ),
+						'url'    => (string) ( $entry['url'] ?? '' ),
+						'alc'    => (int) ( $entry['alc'] ?? 0 ),
+						'hidden' => ! empty( $entry['hidden'] ),
 					);
 				}
 			}
@@ -137,9 +139,34 @@ final class Items {
 		return $out;
 	}
 
-	/** @param array<string, array{url: string, alc: int}> $links */
+	/**
+	 * The links the owner hasn't hidden on this item.
+	 *
+	 * @return array<string, array{url: string, alc: int, hidden: bool}>
+	 */
+	public static function shownLinks( int $item_id ): array {
+		return array_filter( self::links( $item_id ), static fn ( array $e ): bool => ! $e['hidden'] );
+	}
+
+	/**
+	 * Links as they're stored: no empty ones, and 'hidden' only on those that are.
+	 *
+	 * @param array<string, array{url: string, alc: int, hidden?: bool}> $links
+	 * @return array<string, array{url: string, alc: int, hidden?: true}>
+	 */
+	public static function packLinks( array $links ): array {
+		$out = array();
+		foreach ( $links as $id => $e ) {
+			if ( '' !== $e['url'] || $e['alc'] > 0 ) {
+				$out[ $id ] = array( 'url' => $e['url'], 'alc' => $e['alc'] ) + ( ! empty( $e['hidden'] ) ? array( 'hidden' => true ) : array() );
+			}
+		}
+		return $out;
+	}
+
+	/** @param array<string, array{url: string, alc: int, hidden?: bool}> $links */
 	public static function saveLinks( int $item_id, array $links ): void {
-		$links = array_filter( $links, static fn ( array $e ): bool => '' !== $e['url'] || $e['alc'] > 0 );
+		$links = self::packLinks( $links );
 		if ( $links ) {
 			update_post_meta( $item_id, self::META, $links );
 		} else {
@@ -191,7 +218,8 @@ final class Items {
 	}
 
 	/**
-	 * The store buttons that should show for an item: enabled stores, in order, with valid links.
+	 * The store buttons that should show for an item: enabled stores, in order, with valid links
+	 * that aren't hidden on the item.
 	 *
 	 * @return list<array{store: array<string, string|int>, href: string}>
 	 */
@@ -199,7 +227,7 @@ final class Items {
 		// In the item's own order, as listed in its Links tab.
 		$stores = array_column( Stores::enabled(), null, 'id' );
 		$out    = array();
-		foreach ( self::links( $item_id ) as $id => $entry ) {
+		foreach ( self::shownLinks( $item_id ) as $id => $entry ) {
 			$store = $stores[ (string) $id ] ?? null;
 			if ( null === $store ) {
 				continue;

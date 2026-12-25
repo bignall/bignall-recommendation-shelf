@@ -66,6 +66,12 @@
 			return;
 		}
 		list.appendChild( template.content.cloneNode( true ) );
+		// The cloaked links are on the page once, not in every store's template.
+		var select  = list.lastElementChild.querySelector( '.wtb-links__cloaked select' );
+		var options = tab.querySelector( '.wtb-links__cloaked-options' );
+		if ( select && options ) {
+			select.appendChild( options.content.cloneNode( true ) );
+		}
 		button.hidden = true;
 		openPicker( false );
 		changed();
@@ -106,6 +112,31 @@
 			changed();
 			row.querySelector( '.wtb-link__down' ).focus();
 		}
+	} );
+
+	// "Visit this offer" follows the link as it's typed. A newly chosen cloaked link's address isn't
+	// on the page, so the link waits until the item is saved.
+	function updateVisit( row ) {
+		var visit  = row && row.querySelector( '.wtb-link__visit' );
+		if ( ! visit ) {
+			return;
+		}
+		var select = row.querySelector( '.wtb-links__cloaked select' );
+		var alc    = select ? select.value : '0';
+		var saved  = visit.getAttribute( 'data-alc' );
+		var href   = '0' !== alc && alc === saved ? visit.getAttribute( 'data-target' ) : '';
+		if ( '0' === alc ) {
+			href = row.querySelector( '.wtb-link__url' ).value.trim();
+		}
+		visit.hidden = ! /^https?:\/\/[^\s\/]+/i.test( href );
+		if ( ! visit.hidden ) {
+			visit.href = href;
+		}
+	}
+	[ 'input', 'change' ].forEach( function ( type ) {
+		list.addEventListener( type, function ( e ) {
+			updateVisit( e.target.closest( '.wtb-link' ) );
+		} );
 	} );
 
 	if ( $ && $.fn.sortable ) {

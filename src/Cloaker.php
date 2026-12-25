@@ -62,7 +62,13 @@ final class Cloaker {
 		);
 	}
 
-	/** @return array<int, string> Published cloaked links, id => title, for the item editor. */
+	/** Where a cloaked link goes, whether or not it's published or still pays; '' if it's gone. */
+	public static function target( int $link_id ): string {
+		$cls = self::linksClass();
+		return '' !== $cls && $cls::POST_TYPE === get_post_type( $link_id ) ? (string) $cls::meta( $link_id, 'target_url' ) : '';
+	}
+
+	/** @return array<int, string> Every published cloaked link, id => title, for the item editor. */
 	public static function choices(): array {
 		if ( ! self::active() ) {
 			return array();
@@ -70,12 +76,14 @@ final class Cloaker {
 		$cls   = self::linksClass();
 		$posts = get_posts(
 			array(
-				'post_type'        => $cls::POST_TYPE,
-				'post_status'      => 'publish',
-				'numberposts'      => 500,
-				'orderby'          => 'title',
-				'order'            => 'ASC',
-				'suppress_filters' => false,
+				'post_type'              => $cls::POST_TYPE,
+				'post_status'            => 'publish',
+				'numberposts'            => -1,
+				'orderby'                => 'title',
+				'order'                  => 'ASC',
+				'suppress_filters'       => false,
+				'update_post_meta_cache' => false,
+				'update_post_term_cache' => false,
 			)
 		);
 		$out = array();

@@ -124,9 +124,9 @@ final class StorePages {
 		return is_array( $terms ) ? array_column( $terms, null, 'slug' ) : array();
 	}
 
-	/** List an item on the page of each store it links to. */
+	/** List an item on the page of each store it links to, unless that link is hidden. */
 	private static function assign( int $item_id ): void {
-		$terms = array_intersect_key( self::terms(), Items::links( $item_id ) );
+		$terms = array_intersect_key( self::terms(), Items::shownLinks( $item_id ) );
 		wp_set_object_terms( $item_id, array_map( 'intval', array_values( wp_list_pluck( $terms, 'term_id' ) ) ), self::TAXONOMY );
 	}
 
