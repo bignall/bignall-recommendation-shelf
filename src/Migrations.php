@@ -12,6 +12,44 @@ namespace BignallRS;
 final class Migrations {
 
 	/**
+	 * 0.21.1: until then, each save on the edit screen escaped the short description once more, so
+	 * "don't" became "don&#039;t", then "don&amp;#039;t". Put the characters back.
+	 */
+	public static function repairDescriptions(): void {
+		global $wpdb;
+
+		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT ID, post_excerpt FROM {$wpdb->posts} WHERE post_type = %s AND post_excerpt LIKE %s", Items::POST_TYPE, '%' . $wpdb->esc_like( '&' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		foreach ( $rows as $row ) {
+			$fixed = self::unescape( (string) $row->post_excerpt );
+			if ( $fixed === $row->post_excerpt ) {
+				continue;
+			}
+			// Anything that's a tag again goes through the same check as a saved description.
+			$fixed = str_contains( $fixed, '<' ) ? wp_kses_post( $fixed ) : $fixed;
+			$wpdb->update( $wpdb->posts, array( 'post_excerpt' => $fixed ), array( 'ID' => (int) $row->ID ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			clean_post_cache( (int) $row->ID );
+		}
+	}
+
+	/**
+	 * Undo repeated escaping. Only text with something nobody types, such as &#039; or &amp;amp;, is
+	 * changed: a single &amp; or &lt; may be meant.
+	 */
+	public static function unescape( string $text ): string {
+		if ( ! preg_match( '/&(amp;)*(#039|quot);|&(amp;)+(amp|lt|gt);/', $text ) ) {
+			return $text;
+		}
+		for ( $i = 0; $i < 50; $i++ ) {
+			$next = htmlspecialchars_decode( $text, ENT_QUOTES );
+			if ( $next === $text ) {
+				break;
+			}
+			$text = $next;
+		}
+		return $text;
+	}
+
+	/**
 	 * 0.3.0: settings split into General and Store pages. The default button image moves from
 	 * the general settings option to its own option, saved with the stores.
 	 */

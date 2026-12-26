@@ -196,9 +196,12 @@ final class ItemEditor {
 
 	/** The excerpt and the main editor. Core saves the `excerpt` and `content` fields itself. */
 	public static function renderDescription( \WP_Post $post ): void {
+		// Not $post->post_excerpt: on the edit screen WordPress has already escaped that one, and
+		// escaping it again would save another layer of &amp;#039; and the like each time.
+		$short = (string) get_post_field( 'post_excerpt', $post->ID, 'raw' );
 		?>
 		<label class="wtb-description-label" for="excerpt"><?php esc_html_e( 'Short description', 'bignall-recommendation-shelf' ); ?></label>
-		<textarea rows="3" cols="40" name="excerpt" id="excerpt" class="large-text"><?php echo esc_textarea( $post->post_excerpt ); ?></textarea>
+		<textarea rows="3" cols="40" name="excerpt" id="excerpt" class="large-text"><?php echo esc_textarea( $short ); ?></textarea>
 		<p class="description"><?php esc_html_e( 'A sentence or two. Shown with the photo wherever this item is listed or placed in a post.', 'bignall-recommendation-shelf' ); ?></p>
 		<label class="wtb-description-label" for="content"><?php esc_html_e( 'Full description', 'bignall-recommendation-shelf' ); ?> <span><?php esc_html_e( '(optional, shown on the item’s own page)', 'bignall-recommendation-shelf' ); ?></span></label>
 		<?php
