@@ -112,8 +112,10 @@ final class HelpPage {
 		$groups = array(
 			__( 'Getting started', 'bignall-recommendation-shelf' )  => array(
 				__( 'What should I do first?', 'bignall-recommendation-shelf' ) => array(
+					/* translators: %s: link to the Setup Checklist */
+					sprintf( __( 'Follow the %s. It takes you through each step and ticks them off as you go.', 'bignall-recommendation-shelf' ), self::to( SetupPage::url(), __( 'Setup Checklist', 'bignall-recommendation-shelf' ) ) ),
 					/* translators: %s: Link Sources */
-					sprintf( __( 'Open %s and check the stores you link to. If you have an affiliate tag, enter it there.', 'bignall-recommendation-shelf' ), $sources ),
+					sprintf( __( 'The short version: open %s and check the stores you link to. If you have an affiliate tag, enter it there.', 'bignall-recommendation-shelf' ), $sources ),
 					/* translators: %s: add an item */
 					sprintf( __( 'Then %s: give it a name, a photo, a short description and at least one link, and publish it.', 'bignall-recommendation-shelf' ), self::to( admin_url( 'post-new.php?post_type=' . Items::POST_TYPE ), __( 'add an item', 'bignall-recommendation-shelf' ) ) ),
 				),

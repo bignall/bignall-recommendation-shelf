@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace BignallRS;
 
 use BignallRS\Admin\SettingsPage;
+use BignallRS\Admin\SetupPage;
 use BignallRS\Vendor\Bignall\WPFoundation\Plugin;
 use BignallRS\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
 use BignallRS\Vendor\Bignall\WPFoundation\Support\Support;
@@ -60,6 +61,7 @@ final class Bootstrap {
 				merge: false
 			)
 			->options( array( Todo::REVIEW_OPTION => 0 ) )
+			->options( array( SetupPage::OPTION => array() ) )
 			->cron( Todo::CRON_HOOK, 'daily' )
 			->postTypes( Items::POST_TYPE )
 			->taxonomies( Items::TAXONOMY, StorePages::TAXONOMY )

@@ -24,7 +24,7 @@ final class Footer {
 	}
 
 	/** Whether this is one of our screens: items, their categories, and every page in our menu, the add-ons' included. */
-	private static function isOurs(): bool {
+	public static function isOurs(): bool {
 		$screen = get_current_screen();
 		return null !== $screen
 			&& ( Items::POST_TYPE === $screen->post_type || str_starts_with( $screen->id, Items::POST_TYPE . '_page_' ) );

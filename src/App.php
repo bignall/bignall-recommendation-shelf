@@ -35,6 +35,7 @@ final class App {
 			Admin\ItemEditor::init();
 			Admin\SettingsPage::init( $plugin );
 			Admin\AddOns::init( $plugin );
+			Admin\SetupPage::init();
 			Admin\HelpPage::init();
 			Admin\AboutPage::init();
 			Admin\Footer::init();

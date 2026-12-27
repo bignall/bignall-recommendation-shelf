@@ -57,6 +57,7 @@ final class AboutPage {
 					<p class="wtb-about__actions">
 						<a class="button button-primary" href="<?php echo esc_url( admin_url( 'post-new.php?post_type=' . Items::POST_TYPE ) ); ?>"><?php esc_html_e( 'Add an item', 'bignall-recommendation-shelf' ); ?></a>
 						<a class="button" href="<?php echo esc_url( SettingsPage::storesUrl() ); ?>"><?php esc_html_e( 'Set up link sources', 'bignall-recommendation-shelf' ); ?></a>
+						<a class="button" href="<?php echo esc_url( SetupPage::url() ); ?>"><?php esc_html_e( 'Setup checklist', 'bignall-recommendation-shelf' ); ?></a>
 						<?php self::link( self::GUIDE, __( 'Read the guide', 'bignall-recommendation-shelf' ), 'button' ); ?>
 					</p>
 				</div>
@@ -125,7 +126,7 @@ final class AboutPage {
 	}
 
 	/** @return list<array{name: string, about: string, url: string, repo: string}> Plugins that link up with this one. */
-	private static function companions(): array {
+	public static function companions(): array {
 		return array(
 			array(
 				'name'  => __( 'Recommendation Shelf Templates', 'bignall-recommendation-shelf' ),
@@ -202,7 +203,7 @@ final class AboutPage {
 	 * @param string $main Its main file's name, such as "todo-hub.php", whatever its folder is called.
 	 * @return array{status: string, file: string} "active", "inactive" or "missing", and its plugin file.
 	 */
-	private static function pluginState( string $main ): array {
+	public static function pluginState( string $main ): array {
 		foreach ( array_keys( get_plugins() ) as $file ) {
 			if ( basename( $file ) === $main ) {
 				return array(
@@ -218,12 +219,12 @@ final class AboutPage {
 	}
 
 	/** Its newest release on GitHub, with the zip to download. */
-	private static function releaseUrl( string $repo ): string {
+	public static function releaseUrl( string $repo ): string {
 		return 'https://github.com/bignall/' . $repo . '/releases/latest';
 	}
 
 	/** How to install a downloaded plugin. WordPress can't fetch these itself: they're on GitHub. */
-	private static function howToInstall(): void {
+	public static function howToInstall(): void {
 		if ( ! current_user_can( 'upload_plugins' ) ) {
 			return;
 		}
@@ -238,7 +239,7 @@ final class AboutPage {
 	}
 
 	/** "Activate" for an installed plugin, or "" when this user can't. */
-	private static function activateButton( string $file, string $name, string $class ): string {
+	public static function activateButton( string $file, string $name, string $class ): string {
 		if ( ! current_user_can( 'activate_plugin', $file ) ) {
 			return '';
 		}
@@ -301,7 +302,7 @@ final class AboutPage {
 	}
 
 	/** "Made with ♥", and the support, guide and plugins links. */
-	private static function madeBy(): void {
+	public static function madeBy(): void {
 		?>
 		<footer class="wtb-about__made">
 			<p class="wtb-about__love">
