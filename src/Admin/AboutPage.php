@@ -344,11 +344,12 @@ final class AboutPage {
 		}
 		$url = 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/reviews/#new-post';
 		return sprintf(
-			/* translators: 1: Recommendation Shelf, 2: five stars, 3: link to WordPress.org */
-			esc_html__( 'Please rate %1$s %2$s on %3$s to help spread the word. Thank you from RB Creative Solutions!', 'bignall-recommendation-shelf' ),
+			/* translators: 1: Recommendation Shelf, 2: five stars, 3: link to WordPress.org, 4: link to RB Creative Solutions */
+			esc_html__( 'Please rate %1$s %2$s on %3$s to help spread the word. Thank you from %4$s!', 'bignall-recommendation-shelf' ),
 			'<strong>Recommendation Shelf</strong>',
 			'<a class="wtb-about__stars" href="' . esc_url( $url ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Rate Recommendation Shelf (opens in a new tab)', 'bignall-recommendation-shelf' ) . '">★★★★★</a>',
-			self::anchor( $url, 'WordPress.org' )
+			self::anchor( $url, 'WordPress.org' ),
+			self::anchor( self::SITE, 'RB Creative Solutions' )
 		);
 	}
 

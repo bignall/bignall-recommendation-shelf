@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.22.1
+Stable tag: 0.22.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.22.2 =
+* RB Creative Solutions is now a link in the line at the bottom of the Help and About pages.
 
 = 0.22.1 =
 * New: Recommendation Shelf → Help answers common questions, with links to the settings each answer is about, and gives you your version details to copy when you ask in the support forum.
