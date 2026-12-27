@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.21.1
+Stable tag: 0.22.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,10 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.22.0 =
+* New: Recommendation Shelf → Help answers common questions, with links to the settings each answer is about, and gives you your version details to copy when you ask in the support forum.
+* Fixed: the short description repair from 0.21.1 missed one way of writing an apostrophe. Updating runs it again.
 
 = 0.21.1 =
 * Fixed: saving an item turned apostrophes, quotes and & in its short description into codes such as &#039;, with more added each time. Updating also repairs descriptions this has already happened to.

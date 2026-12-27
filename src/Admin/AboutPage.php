@@ -68,12 +68,13 @@ final class AboutPage {
 
 			<?php
 			// Always here, even for someone who hid the box on the settings screens.
-			echo Bootstrap::support() // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
+			$support = Bootstrap::support()
 				->withText(
 					__( 'Help keep Recommendation Shelf free', 'bignall-recommendation-shelf' ),
 					__( 'Every feature is free, with nothing locked away. If it saves you time or earns you a commission, you can help pay for updates, fixes and new features, once or monthly.', 'bignall-recommendation-shelf' )
 				)
 				->render( App::plugin() );
+			echo $support; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in render().
 
 			self::affiliateTools();
 			self::cards( __( 'Works well with', 'bignall-recommendation-shelf' ), self::companions(), __( 'More plugins', 'bignall-recommendation-shelf' ) );
@@ -316,7 +317,8 @@ final class AboutPage {
 				?>
 			</p>
 			<ul>
-				<li><?php self::link( 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/', __( 'Support', 'bignall-recommendation-shelf' ) ); ?></li>
+				<li><a href="<?php echo esc_url( HelpPage::url() ); ?>"><?php esc_html_e( 'Help', 'bignall-recommendation-shelf' ); ?></a></li>
+				<li><?php self::link( HelpPage::FORUM, __( 'Support forum', 'bignall-recommendation-shelf' ) ); ?></li>
 				<li><?php self::link( self::GUIDE, __( 'Guide', 'bignall-recommendation-shelf' ) ); ?></li>
 				<li><?php self::link( self::SITE . 'projects/', __( 'Free plugins', 'bignall-recommendation-shelf' ) ); ?></li>
 			</ul>

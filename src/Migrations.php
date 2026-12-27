@@ -14,6 +14,7 @@ final class Migrations {
 	/**
 	 * 0.21.1: until then, each save on the edit screen escaped the short description once more, so
 	 * "don't" became "don&#039;t", then "don&amp;#039;t". Put the characters back.
+	 * Run again in 0.22.0, which also knows &#39;, as WordPress writes it when a scheduled job saves.
 	 */
 	public static function repairDescriptions(): void {
 		global $wpdb;
@@ -36,7 +37,7 @@ final class Migrations {
 	 * changed: a single &amp; or &lt; may be meant.
 	 */
 	public static function unescape( string $text ): string {
-		if ( ! preg_match( '/&(amp;)*(#039|quot);|&(amp;)+(amp|lt|gt);/', $text ) ) {
+		if ( ! preg_match( '/&(amp;)*(#0*39|quot);|&(amp;)+(amp|lt|gt);/', $text ) ) {
 			return $text;
 		}
 		for ( $i = 0; $i < 50; $i++ ) {
