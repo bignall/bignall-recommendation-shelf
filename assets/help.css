@@ -18,6 +18,8 @@
 .wtb-help__stuck label { display: block; margin: 0 0 8px; font-size: 14px; font-weight: 600; }
 .wtb-help__stuck textarea { width: 100%; font-family: Consolas, Monaco, monospace; font-size: 13px; }
 .wtb-help .button { padding-right: 18px; padding-left: 18px; border-radius: 8px; }
+/* In the footer, as on the About page. */
+.wtb-about__stars { color: #2271b1; letter-spacing: 1px; text-decoration: none; white-space: nowrap; }
 
 @media (max-width: 960px) {
 	.wtb-help__groups { columns: 1; }

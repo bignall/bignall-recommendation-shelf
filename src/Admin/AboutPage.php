@@ -326,19 +326,20 @@ final class AboutPage {
 		<?php
 	}
 
-	private static function isCurrent(): bool {
+	/** Whether this is the About or Help page, which share the footer. */
+	private static function hasFooter(): bool {
 		$screen = get_current_screen();
-		return null !== $screen && Items::POST_TYPE . '_page_' . self::SLUG === $screen->id;
+		return null !== $screen && in_array( $screen->id, array( Items::POST_TYPE . '_page_' . self::SLUG, Items::POST_TYPE . '_page_' . HelpPage::SLUG ), true );
 	}
 
 	/**
-	 * On this page, ask for a review where WordPress says "Thank you for creating with WordPress".
+	 * On these pages, ask for a review where WordPress says "Thank you for creating with WordPress".
 	 *
 	 * @param mixed $text Footer text.
 	 * @return mixed
 	 */
 	public static function footerText( $text ) {
-		if ( ! self::isCurrent() ) {
+		if ( ! self::hasFooter() ) {
 			return $text;
 		}
 		$url = 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/reviews/#new-post';
@@ -352,13 +353,13 @@ final class AboutPage {
 	}
 
 	/**
-	 * On this page, this plugin's version where WordPress shows its own.
+	 * On these pages, this plugin's version where WordPress shows its own.
 	 *
 	 * @param mixed $text Footer text.
 	 * @return mixed
 	 */
 	public static function footerVersion( $text ) {
-		return self::isCurrent() ? esc_html( 'Recommendation Shelf ' . App::version() ) : $text;
+		return self::hasFooter() ? esc_html( 'Recommendation Shelf ' . App::version() ) : $text;
 	}
 
 	/** Print a link that opens in a new tab. $about says what it's about, for screen readers. */
