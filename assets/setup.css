@@ -31,11 +31,11 @@
 .wtb-setup__optional { color: #50575e; font-weight: 400; }
 .wtb-setup__do { display: flex; flex: none; flex-direction: column; gap: 8px; align-items: flex-end; }
 
-.wtb-setup__plugins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; margin: 0; padding: 22px 24px; list-style: none; }
-.wtb-setup__plugins li { margin: 0; }
+.wtb-setup__plugins { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 24px; list-style: none; }
+.wtb-setup__plugins li { display: flex; flex-direction: column; margin: 0; padding: 18px 20px; border: 1px solid #c3c4c7; border-radius: 8px; }
 .wtb-setup__plugins h3 { margin: 0 0 5px; font-size: 15px; }
 .wtb-setup__plugins p { margin: 0; color: #50575e; font-size: 14px; line-height: 1.5; }
-.wtb-setup__plugins .wtb-setup__links { margin-top: 6px; }
+.wtb-setup__plugins .wtb-setup__links { margin-top: auto; padding-top: 10px; }
 .wtb-setup__links > * + * { margin-left: 14px; }
 .wtb-setup__card .wtb-about__how { margin: 0; padding: 0 24px 20px; }
 
@@ -44,7 +44,7 @@
 @media (max-width: 782px) {
 	.wtb-setup__card summary { padding-right: 44px; padding-left: 16px; }
 	.wtb-setup__card summary::after { right: 20px; }
-	.wtb-setup__plugins { padding-right: 16px; padding-left: 16px; }
+	.wtb-setup__plugins { padding: 16px; }
 	.wtb-setup__steps { padding: 0 16px; }
 	.wtb-setup__steps li { flex-wrap: wrap; align-items: flex-start; gap: 12px; }
 	.wtb-setup__text { flex-basis: calc(100% - 38px); }
