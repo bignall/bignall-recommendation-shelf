@@ -18,7 +18,7 @@ final class AboutPage {
 
 	public const SLUG = 'bignall-rs-about';
 
-	private const SITE = 'https://rbcreativesolutions.net/';
+	public const SITE = 'https://rbcreativesolutions.net/';
 
 	private const GUIDE = 'https://bignall.github.io/bignall-recommendation-shelf/guide.html';
 
@@ -26,8 +26,6 @@ final class AboutPage {
 		// After the add-ons' pages, so it's the last in the menu.
 		add_action( 'admin_menu', array( self::class, 'menu' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
-		add_filter( 'admin_footer_text', array( self::class, 'footerText' ), 20 );
-		add_filter( 'update_footer', array( self::class, 'footerVersion' ), 20 );
 	}
 
 	public static function url(): string {
@@ -326,49 +324,13 @@ final class AboutPage {
 		<?php
 	}
 
-	/** Whether this is the About or Help page, which share the footer. */
-	private static function hasFooter(): bool {
-		$screen = get_current_screen();
-		return null !== $screen && in_array( $screen->id, array( Items::POST_TYPE . '_page_' . self::SLUG, Items::POST_TYPE . '_page_' . HelpPage::SLUG ), true );
-	}
-
-	/**
-	 * On these pages, ask for a review where WordPress says "Thank you for creating with WordPress".
-	 *
-	 * @param mixed $text Footer text.
-	 * @return mixed
-	 */
-	public static function footerText( $text ) {
-		if ( ! self::hasFooter() ) {
-			return $text;
-		}
-		$url = 'https://wordpress.org/support/plugin/bignall-recommendation-shelf/reviews/#new-post';
-		return sprintf(
-			/* translators: 1: Recommendation Shelf, 2: five stars, 3: link to WordPress.org, 4: link to RB Creative Solutions */
-			esc_html__( 'Please rate %1$s %2$s on %3$s to help spread the word. Thank you from %4$s!', 'bignall-recommendation-shelf' ),
-			'<strong>Recommendation Shelf</strong>',
-			'<a class="wtb-about__stars" href="' . esc_url( $url ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr__( 'Rate Recommendation Shelf (opens in a new tab)', 'bignall-recommendation-shelf' ) . '">★★★★★</a>',
-			self::anchor( $url, 'WordPress.org' ),
-			self::anchor( self::SITE, 'RB Creative Solutions' )
-		);
-	}
-
-	/**
-	 * On these pages, this plugin's version where WordPress shows its own.
-	 *
-	 * @param mixed $text Footer text.
-	 * @return mixed
-	 */
-	public static function footerVersion( $text ) {
-		return self::hasFooter() ? esc_html( 'Recommendation Shelf ' . App::version() ) : $text;
-	}
-
 	/** Print a link that opens in a new tab. $about says what it's about, for screen readers. */
 	private static function link( string $url, string $text, string $class = '', string $about = '' ): void {
 		echo self::anchor( $url, $text, $class, $about ) . ' '; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in anchor().
 	}
 
-	private static function anchor( string $url, string $text, string $class = '', string $about = '' ): string {
+	/** A link that opens in a new tab. */
+	public static function anchor( string $url, string $text, string $class = '', string $about = '' ): string {
 		return sprintf(
 			'<a href="%1$s"%2$s target="_blank" rel="noopener">%3$s<span class="screen-reader-text"> %4$s</span></a>',
 			esc_url( $url ),
