@@ -140,7 +140,7 @@ HTML;
 <h2 class="wp-block-heading alignwide">%PICKS%</h2>
 <!-- /wp:heading -->
 HTML;
-		return self::page( 'store', str_replace( '%PICKS%', esc_html__( 'Picks from this store', 'bignall-recommendation-shelf' ), $top ), 3 );
+		return self::page( 'store', str_replace( '%PICKS%', esc_html__( 'Recommendations from this store', 'bignall-recommendation-shelf' ), $top ), 3 );
 	}
 
 	/** Header, a top section, the grid of items and footer. */

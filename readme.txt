@@ -127,6 +127,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 = 0.23.2 =
 * The All Items screen is now headed Recommendations instead of Picks. So is your list page, unless you've given it a title in General Settings → List page. Addresses stay the same.
+* The heading above the items on store pages is now "Recommendations from this store" in the basic block theme template.
 
 = 0.23.1 =
 * New: a Setup Checklist, first in the Recommendation Shelf menu, with a progress bar. Steps tick themselves as you finish them, and ones that aren't for you can be skipped. It leaves the menu when everything is done, or when you hide it, and you can open it again from Help or About.
