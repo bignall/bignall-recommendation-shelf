@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.23.2
+Stable tag: 0.23.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,9 +17,9 @@ Website and guide: https://bignall.github.io/bignall-recommendation-shelf/
 
 Bignall Recommendation Shelf keeps your recommendations in one place: the books, gear and tools you'd point a friend to. Each pick has its own page, they're listed together on a list page, and you can place any of them in a post.
 
-* A Recommendation Shelf menu with its own items at /picks/your-item/, a list page at /picks/ and categories at /picks/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
+* A Recommendation Shelf menu with its own items at /recommendations/your-item/, a list page at /recommendations/ and categories at /recommendations/category/name/. The address can be changed in settings. Each item has a title, your photo (featured image), a short description and optional longer notes.
 * Link sources are set up once in Recommendation Shelf → Link Sources: the stores, marketplaces and sites your links go to, each with a name, a button image and the domains its links must go to. Mark the ones that are affiliate links, and add an affiliate tag (such as Amazon's tag=you-20, added to links that don't have it) and an extra disclosure (Amazon's "As an Amazon Associate I earn from qualifying purchases." comes filled in).
-* Store pages: give a link source a description or a review and it gets its own page at /picks/store/name/, with its link and every item that links to it. Each source also has private notes and a link to its affiliate page, which only you see.
+* Store pages: give a link source a description or a review and it gets its own page at /recommendations/store/name/, with its link and every item that links to it. Each source also has private notes and a link to its affiliate page, which only you see.
 * On each item, choose Add a link, pick where it goes, and paste the link. Drag the links into the order they should show. A link only shows when it's a full web address on one of its source's domains, and the editor says which links show and why the others don't.
 * The item editor is in tabs: Links, Description, Review and Social posts, with add-ons adding their own.
 * Buttons use the source's image. Sources without one use the default image with the name beside it, or a text button when there's no default image either.
@@ -125,8 +125,9 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 
 == Changelog ==
 
-= 0.23.2 =
-* The All Items screen is now headed Recommendations instead of Picks. So is your list page, unless you've given it a title in General Settings → List page. Addresses stay the same.
+= 0.23.3 =
+* The All Items screen is now headed Recommendations instead of Picks. So is your list page, unless you've given it a title in General Settings → List page.
+* New sites start with the address /recommendations/ instead of /picks/. If the site already has a page there, it starts with /picks/, so that page keeps working. Sites already using the plugin keep their address.
 * The heading above the items on store pages is now "Recommendations from this store" in the basic block theme template.
 
 = 0.23.1 =

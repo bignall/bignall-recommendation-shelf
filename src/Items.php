@@ -114,7 +114,7 @@ final class Items {
 		/**
 		 * Filter the URL base for items and the item list page.
 		 *
-		 * @param string $slug From settings; default "where-to-buy".
+		 * @param string $slug From settings; default "recommendations".
 		 */
 		$slug = '' !== $slug ? $slug : Settings::DEFAULT_SLUG;
 		$slug = sanitize_title( (string) apply_filters( 'bignall_rs_item_slug', $slug ) );

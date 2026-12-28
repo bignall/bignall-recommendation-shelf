@@ -274,7 +274,7 @@ final class SettingsPage {
 					<tr>
 						<th><label for="bignall_rs_moved_to"><?php esc_html_e( 'Moved to', 'bignall-recommendation-shelf' ); ?></label></th>
 						<td>
-							<input type="url" id="bignall_rs_moved_to" class="regular-text" placeholder="https://example.com/picks/" name="<?php echo esc_attr( $name ); ?>[moved_to]" value="<?php echo esc_attr( (string) $s['moved_to'] ); ?>" />
+							<input type="url" id="bignall_rs_moved_to" class="regular-text" placeholder="https://example.com/recommendations/" name="<?php echo esc_attr( $name ); ?>[moved_to]" value="<?php echo esc_attr( (string) $s['moved_to'] ); ?>" />
 							<p class="description"><?php esc_html_e( 'Only after moving Recommendation Shelf to another site (see the Move or back up tab): its list page address there. Visitors to item, list and category pages here are then sent to the same item there. Leave empty otherwise.', 'bignall-recommendation-shelf' ); ?></p>
 						</td>
 					</tr>

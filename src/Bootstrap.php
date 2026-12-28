@@ -50,6 +50,9 @@ final class Bootstrap {
 	}
 
 	public static function plugin( string $file ): Plugin {
+		// Here rather than in Settings::init(), which hasn't run yet when the plugin is activated.
+		add_action( 'add_option_' . Settings::OPTION, array( Settings::class, 'onAdd' ), 10, 2 );
+
 		return Plugin::create( $file, self::PREFIX )
 			->requires( php: '8.1', wp: '6.4' )
 			->options(

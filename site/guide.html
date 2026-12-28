@@ -53,7 +53,7 @@
 		<ol>
 			<li>In WordPress, go to <strong>Plugins → Add New</strong> and search for <strong>Bignall Recommendation Shelf</strong>. You can also <a href="https://wordpress.org/plugins/bignall-recommendation-shelf/">download it from WordPress.org</a> and upload the zip there.</li>
 			<li>Click <strong>Install Now</strong>, then <strong>Activate</strong>.</li>
-			<li>Under <strong>Settings → Permalinks</strong>, choose anything except "Plain", so items get addresses like <code>yoursite.com/picks/item-name/</code>.</li>
+			<li>Under <strong>Settings → Permalinks</strong>, choose anything except "Plain", so items get addresses like <code>yoursite.com/recommendations/item-name/</code>.</li>
 		</ol>
 		<p>You need PHP 8.1 or newer and WordPress 6.4 or newer. A <strong>Recommendation Shelf</strong> menu appears in the WordPress admin, with All Items, Add Item, Categories, General Settings, Link Sources, Help and About. <strong>Help</strong> answers common questions and has your version details to copy when you ask in the support forum. <strong>About</strong> has links to get started, free registration for email updates, and the add-ons and plugins that work with Recommendation Shelf.</p>
 
@@ -82,7 +82,7 @@
 		<div class="note"><p>Store logos are trademarks. Check each store's brand guidelines before using its logo, or use text buttons.</p></div>
 
 		<h2 id="store-pages">Store pages</h2>
-		<p>Add a description or a review to a link source and save, and that store gets its own page, such as <code>/picks/store/amazon/</code>. It shows the store's featured image, button image, description, a button to its main link, your review, and every item that links to it. The page's address is shown under <strong>Store page</strong> when you open the source.</p>
+		<p>Add a description or a review to a link source and save, and that store gets its own page, such as <code>/recommendations/store/amazon/</code>. It shows the store's featured image, button image, description, a button to its main link, your review, and every item that links to it. The page's address is shown under <strong>Store page</strong> when you open the source.</p>
 		<ul>
 			<li>Items are added and removed as you edit their links.</li>
 			<li>A store with no description or review has no page. Neither does one with <strong>Show links from this source</strong> unticked.</li>
@@ -91,7 +91,7 @@
 
 		<h2 id="general">General settings</h2>
 		<table class="plain">
-			<tr><th>URL slug</th><td>The address of your items and list page. The default <code>picks</code> gives <code>/picks/</code> for the list and <code>/picks/item-name/</code> for each item. Changing it breaks links you've already shared.</td></tr>
+			<tr><th>URL slug</th><td>The address of your items and list page. The default <code>recommendations</code> gives <code>/recommendations/</code> for the list and <code>/recommendations/item-name/</code> for each item. If your site already had a page at <code>/recommendations/</code> when you installed the plugin, yours starts as <code>picks</code> instead, so that page keeps working. Changing it breaks links you've already shared.</td></tr>
 			<tr><th>Heading</th><td>The small heading above the store buttons. Empty hides it.</td></tr>
 			<tr><th>Disclosure note</th><td>Shown under the buttons whenever at least one button shows. The default is "Note: Commissions may be earned from the links above."</td></tr>
 			<tr><th>Links</th><td>Whether store links open in a new tab, and whether to <strong>Shorten Amazon links</strong> (on to start with). When you save an item, an Amazon product link copied from your browser, such as <code>amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299/ref=sr_1_1?crid=…&amp;keywords=…&amp;tag=yourname-20</code>, is trimmed to <code>amazon.com/dp/0735211299/?tag=yourname-20</code>. The tag in the link is kept; if it has none, your Amazon tag from Link Sources is used. Other Amazon sites, such as amazon.co.uk, keep their own domain, and <code>amzn.to</code> and <code>a.co</code> links are followed to find the product. Links that aren't to one product, like search pages, are left as they are.</td></tr>
@@ -127,7 +127,7 @@
 		<h2 id="placing">Placing items</h2>
 		<ul>
 			<li><strong>Item pages:</strong> each item has its own page, with the buy box after the content.</li>
-			<li><strong>List page:</strong> <code>/picks/</code> lists all your items, and <code>/picks/category/name/</code> lists a category.</li>
+			<li><strong>List page:</strong> <code>/recommendations/</code> lists all your items, and <code>/recommendations/category/name/</code> lists a category.</li>
 			<li><strong>In posts and pages:</strong> add the <strong>Recommendation Shelf</strong> block, choose the item, and choose whether to show the photo and description too or just the buttons.</li>
 		</ul>
 		<p>Or use a shortcode:</p>
@@ -170,7 +170,7 @@
 		</ul>
 
 		<h2 id="paging">Long lists</h2>
-		<p>Once you have a lot of items, you can split the list into pages. The <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">list paging snippet</a> is a separate download that adds a <strong>Show more</strong> button, which loads the next items onto the same page, and gives each page its own address, such as <code>/picks/page/2/</code>, so search engines can index them all. Category and store pages work the same way. Nothing shows until there's more than one page of items.</p>
+		<p>Once you have a lot of items, you can split the list into pages. The <a href="https://github.com/bignall/bignall-recommendation-shelf/releases/latest/download/bignall-recommendation-shelf-list-paging.zip">list paging snippet</a> is a separate download that adds a <strong>Show more</strong> button, which loads the next items onto the same page, and gives each page its own address, such as <code>/recommendations/page/2/</code>, so search engines can index them all. Category and store pages work the same way. Nothing shows until there's more than one page of items.</p>
 		<p>The plugin's own block theme list page already has separate pages with number links. Use the snippet there if you want the button too, or on any site where the list page comes from Etch, a page builder or your own theme.</p>
 		<ol>
 			<li><strong>Add the snippet.</strong> Unzip the download. With the Code Snippets plugin, go to <strong>Snippets → Import</strong>, choose <code>list-paging.code-snippets.json</code>, then turn the snippet on. Otherwise, copy everything after the first line of <code>list-paging.php</code> into your snippets plugin or your child theme's <code>functions.php</code>.</li>
@@ -206,7 +206,7 @@
 			<li>On the old site, press <strong>Export everything</strong>. You get one <code>.json</code> file. It holds your stores (with their affiliate tags, disclosures and button images), your settings, your categories, and every item with its links and images. The images are inside the file, so this works even if the old site is private.</li>
 			<li>On the new site, install Recommendation Shelf, set its <strong>URL slug</strong>, and save. Then choose the file under <strong>Import a file</strong> and press <strong>Import</strong>. Stores are matched by name, so nothing is doubled up, and items whose address already exists are skipped. You can safely import the same file twice. The new site keeps its own URL slug.</li>
 			<li>Read the report. It lists anything to check, such as choosing the disclosure page again, or items that used a cloaked link the new site doesn't have. Those link straight to the store until you add a matching cloaked link.</li>
-			<li>On the old site, set <strong>Web address → Moved to</strong> to the new list page, for example <code>https://example.com/picks/</code>. Item, list and category pages there then send visitors to the same page on the new site, with a permanent (301) redirect, so links you've shared keep working.</li>
+			<li>On the old site, set <strong>Web address → Moved to</strong> to the new list page, for example <code>https://example.com/recommendations/</code>. Item, list and category pages there then send visitors to the same page on the new site, with a permanent (301) redirect, so links you've shared keep working.</li>
 		</ol>
 		<p>If the file is bigger than the new site accepts (the import form shows the limit), ask your host to raise the upload limit. Images over 8 MB are left out of the export and listed, so you can add them again by hand.</p>
 

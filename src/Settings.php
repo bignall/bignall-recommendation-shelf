@@ -13,7 +13,10 @@ final class Settings {
 
 	public const OPTION       = 'bignall_rs_settings';
 	public const GROUP        = 'bignall-rs-settings';
-	public const DEFAULT_SLUG = 'picks';
+	public const DEFAULT_SLUG = 'recommendations';
+
+	/** Used on a new site that already has a page at the default address. */
+	public const SPARE_SLUG = 'picks';
 
 	/**
 	 * Defaults. Plain strings, not translated: this runs when the plugin file loads (to seed the
@@ -53,6 +56,20 @@ final class Settings {
 	public static function init(): void {
 		add_action( 'admin_init', array( self::class, 'register' ) );
 		add_action( 'update_option_' . self::OPTION, array( self::class, 'onUpdate' ), 10, 2 );
+	}
+
+	/**
+	 * First install: when the site already has a page at the default address, start with the spare
+	 * one, so the list page doesn't take that page over.
+	 *
+	 * @param string $option Option name.
+	 * @param mixed  $value  The settings just saved.
+	 */
+	public static function onAdd( $option, $value ): void {
+		if ( is_array( $value ) && self::DEFAULT_SLUG === ( $value['slug'] ?? '' ) && get_page_by_path( self::DEFAULT_SLUG ) ) {
+			$value['slug'] = self::SPARE_SLUG;
+			update_option( self::OPTION, $value );
+		}
 	}
 
 	public static function register(): void {

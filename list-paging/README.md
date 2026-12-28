@@ -3,7 +3,7 @@
 For when your recommendations list gets long. It splits the list into pages:
 
 - **For visitors:** a **Show more** button loads the next items onto the same page.
-- **For search engines:** each page also has its own address, such as `/picks/page/2/`, linked by page numbers under the button.
+- **For search engines:** each page also has its own address, such as `/recommendations/page/2/`, linked by page numbers under the button.
 
 Category and store pages work the same way. Nothing shows until there are more items than fit on one page.
 
@@ -51,7 +51,7 @@ The button and numbers use your theme's font and text color. To restyle them, us
 
 1. Set `$per_page` (and your template's number) to something small, like 3, and clear your site's cache.
 2. Open your list page and click **Show more**. The next items should appear under the others.
-3. Open `/picks/page/2/`, with your own list address in place of `picks`. It should show the second set of items.
+3. Open `/recommendations/page/2/`, with your own list address in place of `recommendations`. It should show the second set of items.
 4. Put the numbers back and clear the cache again.
 
 If **Show more** opens the next page instead of adding to this one, the list wasn't found: set the `list` option.
