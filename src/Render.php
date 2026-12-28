@@ -179,7 +179,7 @@ final class Render {
 			return $title;
 		}
 		$type = get_post_type_object( Items::POST_TYPE );
-		return $type ? (string) $type->labels->name : __( 'Picks', 'bignall-recommendation-shelf' );
+		return $type ? (string) $type->labels->name : __( 'Recommendations', 'bignall-recommendation-shelf' );
 	}
 
 	/**

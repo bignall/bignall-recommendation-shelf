@@ -292,7 +292,7 @@ final class SettingsPage {
 				<table class="form-table">
 					<tr>
 						<th><label for="bignall_rs_archive_title"><?php esc_html_e( 'Title', 'bignall-recommendation-shelf' ); ?></label></th>
-						<td><input type="text" id="bignall_rs_archive_title" class="regular-text" name="<?php echo esc_attr( $name ); ?>[archive_title]" value="<?php echo esc_attr( (string) $s['archive_title'] ); ?>" placeholder="<?php esc_attr_e( 'Picks', 'bignall-recommendation-shelf' ); ?>" /></td>
+						<td><input type="text" id="bignall_rs_archive_title" class="regular-text" name="<?php echo esc_attr( $name ); ?>[archive_title]" value="<?php echo esc_attr( (string) $s['archive_title'] ); ?>" placeholder="<?php esc_attr_e( 'Recommendations', 'bignall-recommendation-shelf' ); ?>" /></td>
 					</tr>
 					<tr>
 						<th><label for="bignall_rs_archive_intro"><?php esc_html_e( 'Introduction', 'bignall-recommendation-shelf' ); ?></label></th>

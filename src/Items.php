@@ -50,7 +50,7 @@ final class Items {
 			self::POST_TYPE,
 			array(
 				'labels'        => array(
-					'name'               => __( 'Picks', 'bignall-recommendation-shelf' ),
+					'name'               => __( 'Recommendations', 'bignall-recommendation-shelf' ),
 					'singular_name'      => __( 'Item', 'bignall-recommendation-shelf' ),
 					'add_new_item'       => __( 'Add Item', 'bignall-recommendation-shelf' ),
 					'edit_item'          => __( 'Edit Item', 'bignall-recommendation-shelf' ),
@@ -60,7 +60,7 @@ final class Items {
 					'search_items'       => __( 'Search Items', 'bignall-recommendation-shelf' ),
 					'not_found'          => __( 'No items found.', 'bignall-recommendation-shelf' ),
 					'all_items'          => __( 'All Items', 'bignall-recommendation-shelf' ),
-					'archives'           => __( 'Picks', 'bignall-recommendation-shelf' ),
+					'archives'           => __( 'Recommendations', 'bignall-recommendation-shelf' ),
 					'featured_image'     => __( 'Item photo', 'bignall-recommendation-shelf' ),
 					'set_featured_image' => __( 'Set item photo', 'bignall-recommendation-shelf' ),
 					'menu_name'          => __( 'Recommendation Shelf', 'bignall-recommendation-shelf' ),
