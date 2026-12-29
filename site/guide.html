@@ -151,6 +151,8 @@
 		</ul>
 		<p>Your affiliate tag isn't added to cloaked links; put it in the cloaked link's destination instead.</p>
 
+		<p>From Offer Links 0.9.0, you can also make an item from any of its links with <strong>Create item</strong> in the Offer Links list, and copy categories and link sources between the two plugins under <strong>Offer Links → Shelf Sync</strong>. <a href="https://bignall.github.io/bignall-offer-links/guide.html#shelf">How that works</a>.</p>
+
 		<h2 id="todo">To-do Hub</h2>
 		<p>With <a href="https://github.com/bignall/todo-hub">To-do Hub</a> active, Recommendation Shelf adds tasks to your to-do list when something needs attention:</p>
 		<ul>
@@ -193,6 +195,7 @@
 			<tr><th><code>bignall_rs_box_html</code>, <code>bignall_rs_card_html</code></th><td>Filter the buy box and card markup: <code>( $html, $item_id )</code>.</td></tr>
 			<tr><th><code>bignall_rs_review_html</code></th><td>Filter an item's review: <code>( $html, $item_id )</code>.</td></tr>
 			<tr><th><code>bignall_rs_store_html</code></th><td>Filter a store's section on its page: <code>( $html, $store, $show )</code>.</td></tr>
+			<tr><th><code>bignall_rs_link_sources_top</code></th><td>Action: print something at the top of Link Sources.</td></tr>
 			<tr><th><code>bignall_rs_item_slug</code></th><td>Filter the URL slug.</td></tr>
 			<tr><th><code>bignall_rs_normalize_store_url</code></th><td>Filter a store link as an item is saved: <code>( $url, $pasted_url, $store )</code>. Return <code>$pasted_url</code> to keep links exactly as pasted.</td></tr>
 			<tr><th><code>bignall_rs_resolve_amazon_short_links</code></th><td>Return <code>false</code> to leave <code>amzn.to</code> and <code>a.co</code> links unshortened instead of following them.</td></tr>

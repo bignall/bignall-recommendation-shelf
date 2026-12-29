@@ -437,7 +437,13 @@ final class SettingsPage {
 		?>
 		<div class="wrap wtb-settings">
 			<h1><?php esc_html_e( 'Recommendation Shelf: Link Sources', 'bignall-recommendation-shelf' ); ?></h1>
-			<?php settings_errors(); ?>
+			<?php
+			settings_errors();
+			/**
+			 * Print something at the top of Link Sources, above the form.
+			 */
+			do_action( 'bignall_rs_link_sources_top' );
+			?>
 			<form method="post" action="options.php">
 				<?php settings_fields( Stores::GROUP ); ?>
 

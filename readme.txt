@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.23.3
+Stable tag: 0.23.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,7 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_review_html( $html, $item_id )`: filter an item's review.
 * `bignall_rs_store_html( $html, $store, $show )`: filter a store's section on its page.
 * `bignall_rs_block_templates` (default true): register the basic block theme templates.
+* `bignall_rs_link_sources_top`: print something at the top of Link Sources.
 * `bignall_rs_review_box_bottom( $post )`: add to the end of the Review tab.
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
 * `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
@@ -124,6 +125,10 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.23.4 =
+* With Bignall Offer Links 0.9.0 or newer active, Link Sources and Categories have a link to its Shelf Sync page, where you can copy categories and link sources between the two plugins.
+* New action `bignall_rs_link_sources_top`: print something at the top of Link Sources.
 
 = 0.23.3 =
 * The All Items screen is now headed Recommendations instead of Picks. So is your list page, unless you've given it a title in General Settings → List page.
