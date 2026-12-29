@@ -127,7 +127,7 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 == Changelog ==
 
 = 0.23.4 =
-* With Bignall Offer Links 0.9.0 or newer active, Link Sources and Categories have a link to its Shelf Sync page, where you can copy categories and link sources between the two plugins.
+* With Bignall Offer Links 0.9.1 or newer active, Link Sources and Categories have a link to its Shelf Sync page, where you can copy categories and link sources between the two plugins.
 * New action `bignall_rs_link_sources_top`: print something at the top of Link Sources.
 
 = 0.23.3 =
