@@ -60,7 +60,10 @@ final class SettingsPage {
 			return;
 		}
 		wp_enqueue_media();
-		Tabs::enqueue();
+		$tabs = Tabs::enqueue();
+		if ( Items::POST_TYPE . '_page_' . self::SLUG === $hook ) {
+			wp_enqueue_script( 'bignall-rs-uninstall-warning', App::url( 'assets/uninstall-warning.js' ), array( $tabs ), App::version(), true );
+		}
 		wp_enqueue_style( 'bignall-rs-admin', App::url( 'assets/admin.css' ), array(), App::version() );
 		wp_enqueue_script( 'bignall-rs-settings', App::url( 'assets/settings.js' ), array( 'jquery', 'jquery-ui-sortable' ), App::version(), true );
 		wp_localize_script(
@@ -241,7 +244,7 @@ final class SettingsPage {
 		<div class="wrap wtb-settings">
 			<h1><?php esc_html_e( 'Recommendation Shelf: General Settings', 'bignall-recommendation-shelf' ); ?></h1>
 			<?php settings_errors(); ?>
-			<form method="post" action="options.php">
+			<form method="post" action="options.php" id="wtb-settings-form">
 				<?php
 				settings_fields( Settings::GROUP );
 				$tabs = ( new Tabs( 'wtb-settings-tabs', __( 'Settings sections', 'bignall-recommendation-shelf' ) ) )
@@ -380,29 +383,6 @@ final class SettingsPage {
 				}
 			)
 			->tab(
-				'wtb-more',
-				__( 'To-do and uninstall', 'bignall-recommendation-shelf' ),
-				static function () use ( $s, $name, $flag ): void {
-					?>
-				<table class="form-table">
-					<?php if ( function_exists( 'todo_hub_add' ) ) : ?>
-						<tr>
-							<th><?php esc_html_e( 'To-do list', 'bignall-recommendation-shelf' ); ?></th>
-							<td>
-								<?php $flag( 'todo_tasks', __( 'Add tasks to To-do Hub when items need attention', 'bignall-recommendation-shelf' ) ); ?>
-								<p class="description"><?php esc_html_e( 'A task for each published item whose links don’t all show, and one for items waiting for review. They’re marked done when fixed. Checked when items are saved and once a day.', 'bignall-recommendation-shelf' ); ?></p>
-							</td>
-						</tr>
-					<?php endif; ?>
-					<tr>
-						<th><?php esc_html_e( 'Uninstall', 'bignall-recommendation-shelf' ); ?></th>
-						<td><?php $flag( 'remove_data', __( 'Delete all items, their categories and these settings when the plugin is deleted', 'bignall-recommendation-shelf' ) ); ?></td>
-					</tr>
-				</table>
-					<?php
-				}
-			)
-			->tab(
 				'wtb-transfer',
 				__( 'Move or back up', 'bignall-recommendation-shelf' ),
 				static function (): void {
@@ -419,6 +399,43 @@ final class SettingsPage {
 						}
 					);
 				}
+				if ( function_exists( 'todo_hub_add' ) ) {
+					$tabs->tab(
+						'wtb-todo',
+						__( 'To-do', 'bignall-recommendation-shelf' ),
+						static function () use ( $flag ): void {
+							?>
+							<table class="form-table">
+								<tr>
+									<th><?php esc_html_e( 'To-do list', 'bignall-recommendation-shelf' ); ?></th>
+									<td>
+										<?php $flag( 'todo_tasks', __( 'Add tasks to To-do Hub when items need attention', 'bignall-recommendation-shelf' ) ); ?>
+										<p class="description"><?php esc_html_e( 'A task for each published item whose links don’t all show, and one for items waiting for review. They’re marked done when fixed. Checked when items are saved and once a day.', 'bignall-recommendation-shelf' ); ?></p>
+									</td>
+								</tr>
+							</table>
+							<?php
+						}
+					);
+				}
+				$tabs->tab(
+					'wtb-uninstall',
+					__( 'Uninstall', 'bignall-recommendation-shelf' ),
+					static function () use ( $flag ): void {
+						?>
+						<table class="form-table">
+							<tr>
+								<th><?php esc_html_e( 'Uninstall', 'bignall-recommendation-shelf' ); ?></th>
+								<td>
+									<?php $flag( 'remove_data', __( 'Delete all items, their categories and these settings when the plugin is deleted', 'bignall-recommendation-shelf' ) ); ?>
+									<p class="description"><?php esc_html_e( 'Turning the plugin off always keeps everything. Deleting it does too, unless you tick this box.', 'bignall-recommendation-shelf' ); ?></p>
+								</td>
+							</tr>
+						</table>
+						<?php
+					},
+					attention: (bool) $s['remove_data']
+				);
 				$tabs->footer(
 				static function (): void {
 					submit_button();
@@ -429,7 +446,39 @@ final class SettingsPage {
 				?>
 			</form>
 			<?php TransferPage::form(); ?>
+			<?php self::uninstallWarning(); ?>
 		</div>
+		<?php
+	}
+
+	/** Asked by uninstall-warning.js before saving with the uninstall box ticked. */
+	private static function uninstallWarning(): void {
+		$count = array_sum( array_map( 'intval', array_diff_key( (array) wp_count_posts( Items::POST_TYPE ), array( 'auto-draft' => 0 ) ) ) );
+		?>
+		<dialog id="wtb-uninstall-warning" class="wtb-warning" aria-labelledby="wtb-uninstall-warning-title" data-mark="<?php esc_attr_e( 'Deleting the plugin will delete your items', 'bignall-recommendation-shelf' ); ?>">
+			<h2 id="wtb-uninstall-warning-title"><?php esc_html_e( 'Are you sure you want your items deleted?', 'bignall-recommendation-shelf' ); ?></h2>
+			<p><?php esc_html_e( 'You ticked “Delete all items, their categories and these settings”. If you save this and later delete Recommendation Shelf from this site, you’ll lose:', 'bignall-recommendation-shelf' ); ?></p>
+			<ul>
+				<?php if ( $count ) : ?>
+					<li>
+						<?php
+						/* translators: %s: number of items */
+						echo esc_html( sprintf( _n( '%s item, with its descriptions, review, links and categories', 'All %s items, with their descriptions, reviews, links and categories', $count, 'bignall-recommendation-shelf' ), number_format_i18n( $count ) ) );
+						?>
+					</li>
+				<?php endif; ?>
+				<li><?php esc_html_e( 'Your link sources, with your affiliate tags, store descriptions and store reviews', 'bignall-recommendation-shelf' ); ?></li>
+				<li><?php esc_html_e( 'Your settings', 'bignall-recommendation-shelf' ); ?></li>
+			</ul>
+			<p><strong><?php esc_html_e( 'Your item, list and store pages will be gone, and this can’t be undone.', 'bignall-recommendation-shelf' ); ?></strong></p>
+			<p><?php esc_html_e( 'Nothing is deleted today, and turning the plugin off never deletes anything. To save a copy first, go back and use Export everything on the Move or back up tab.', 'bignall-recommendation-shelf' ); ?></p>
+			<p class="wtb-warning__buttons">
+				<button type="button" class="button button-primary" data-answer="keep" autofocus><?php esc_html_e( 'Keep my data', 'bignall-recommendation-shelf' ); ?></button>
+				<button type="button" class="button wtb-warning__delete" data-answer="delete"><?php esc_html_e( 'Yes, delete it all with the plugin', 'bignall-recommendation-shelf' ); ?></button>
+				<button type="button" class="button-link" data-answer="back"><?php esc_html_e( 'Go back', 'bignall-recommendation-shelf' ); ?></button>
+			</p>
+			<p class="description"><?php esc_html_e( '“Keep my data” unticks the box and saves your other changes. “Go back” saves nothing.', 'bignall-recommendation-shelf' ); ?></p>
+		</dialog>
 		<?php
 	}
 

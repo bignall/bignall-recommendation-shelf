@@ -122,3 +122,14 @@
 .wtb-store-row:has(.wtb-store-row__enabled input:checked) .wtb-store-row__is-off { display: none; }
 .wtb-store-row__heading { margin: 20px 0 4px; padding-top: 16px; border-top: 1px solid #dcdcde; font-size: 14px; }
 .wtb-store-row__heading + .description { margin-bottom: 12px; overflow-wrap: anywhere; }
+
+/* The question before saving with the uninstall box ticked. */
+.wtb-warning { width: calc(100% - 32px); max-width: 520px; box-sizing: border-box; padding: 24px 28px; border: 0; border-top: 4px solid #d63638; border-radius: 6px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); }
+.wtb-warning::backdrop { background: rgba(0, 0, 0, 0.6); }
+.wtb-warning h2 { margin-top: 0; }
+.wtb-warning ul { margin-left: 20px; list-style: disc; }
+.wtb-warning__buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 20px 0 12px; }
+.wp-core-ui .button.wtb-warning__delete { border-color: #b32d2e; background: #fff; color: #b32d2e; }
+.wp-core-ui .button.wtb-warning__delete:hover, .wp-core-ui .button.wtb-warning__delete:focus { border-color: #8a2424; background: #b32d2e; color: #fff; }
+
+.wpf-tabs__frame > .submit { margin: 0; padding: 0 24px 24px; }

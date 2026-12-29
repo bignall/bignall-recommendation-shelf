@@ -137,6 +137,10 @@ final class Settings {
 		foreach ( array( 'new_tab', 'auto_append', 'auto_review', 'shorten_amazon', 'todo_tasks', 'remove_data' ) as $flag ) {
 			$out[ $flag ] = empty( $input[ $flag ] ) ? 0 : 1;
 		}
+		// Its box is only on the page while To-do Hub is active: no answer then means no change.
+		if ( ! isset( $input['todo_tasks'] ) && ! function_exists( 'todo_hub_add' ) ) {
+			$out['todo_tasks'] = (int) self::get( 'todo_tasks' );
+		}
 
 		return $out;
 	}

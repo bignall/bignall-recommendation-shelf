@@ -196,8 +196,8 @@ final class HelpPage {
 					sprintf( __( 'Export on the old site and import the file on the new one. Your old item addresses can then send visitors to the new site. %s.', 'bignall-recommendation-shelf' ), self::out( self::GUIDE . '#moving', __( 'Follow the steps', 'bignall-recommendation-shelf' ) ) ),
 				),
 				__( 'Will I lose my items if I deactivate or delete the plugin?', 'bignall-recommendation-shelf' ) => array(
-					/* translators: %s: link to the To-do and uninstall settings */
-					sprintf( __( 'No. They’re kept, and come back when you install it again. They’re only deleted if you delete the plugin after ticking <strong>Delete all items, their categories and these settings</strong> in %s.', 'bignall-recommendation-shelf' ), self::settings( 'wtb-more', __( 'General Settings → To-do and uninstall', 'bignall-recommendation-shelf' ) ) ),
+					/* translators: %s: link to the Uninstall settings */
+					sprintf( __( 'No. They’re kept, and come back when you install it again. They’re only deleted if you delete the plugin after ticking <strong>Delete all items, their categories and these settings</strong> in %s.', 'bignall-recommendation-shelf' ), self::settings( 'wtb-uninstall', __( 'General Settings → Uninstall', 'bignall-recommendation-shelf' ) ) ),
 				),
 				__( 'I changed the URL slug and my old links stopped working. What now?', 'bignall-recommendation-shelf' ) => array(
 					/* translators: %s: link to the Web address settings */

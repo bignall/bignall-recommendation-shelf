@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.23.4
+Stable tag: 0.23.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,10 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.23.5 =
+* General Settings: the uninstall option has a tab of its own. If you choose to delete your data with the plugin, the tab shows a red mark, and saving asks you to confirm first.
+* Fixed: saving General Settings while To-do Hub was off also turned off adding tasks to it.
 
 = 0.23.4 =
 * With Bignall Offer Links 0.9.2 or newer active, Link Sources and Categories have a link to its Shelf Sync page, where you can copy categories and link sources between the two plugins.
