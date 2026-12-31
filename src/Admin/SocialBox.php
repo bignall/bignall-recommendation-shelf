@@ -14,6 +14,7 @@ namespace BignallRS\Admin;
 
 use BignallRS\App;
 use BignallRS\Items;
+use BignallRS\Shares;
 use BignallRS\Social;
 
 final class SocialBox {
@@ -136,6 +137,15 @@ final class SocialBox {
 		} else {
 			echo '<span class="wtb-status wtb-status--warn">' . esc_html__( 'Needs review', 'bignall-recommendation-shelf' ) . '</span>';
 		}
+		$shares = Shares::get( $post_id );
+		if ( $shares ) {
+			$date  = Shares::dateLabel( $shares[0]['date'] );
+			$count = count( $shares );
+			/* translators: %s: number of times the item was shared */
+			$times = sprintf( _n( 'Shared %s time', 'Shared %s times', $count, 'bignall-recommendation-shelf' ), number_format_i18n( $count ) );
+			/* translators: 1: "Shared 3 times", 2: date */
+			echo '<span class="wtb-shared-on">' . esc_html( '' !== $date ? sprintf( __( '%1$s, last on %2$s', 'bignall-recommendation-shelf' ), $times, $date ) : $times ) . '</span>';
+		}
 	}
 
 	public static function filterMenu( string $post_type ): void {
@@ -149,6 +159,8 @@ final class SocialBox {
 			'ready'        => __( 'Ready for social', 'bignall-recommendation-shelf' ),
 			'needs_review' => __( 'Needs review', 'bignall-recommendation-shelf' ),
 			'none'         => __( 'No social posts', 'bignall-recommendation-shelf' ),
+			'shared'       => __( 'Shared', 'bignall-recommendation-shelf' ),
+			'not_shared'   => __( 'Not shared yet', 'bignall-recommendation-shelf' ),
 		);
 		echo '<label class="screen-reader-text" for="wtb-social-filter">' . esc_html__( 'Filter by social posts', 'bignall-recommendation-shelf' ) . '</label>';
 		echo '<select name="' . esc_attr( self::FILTER ) . '" id="wtb-social-filter">';
@@ -179,6 +191,11 @@ final class SocialBox {
 			$meta[] = array(
 				'key'     => Social::SHORT,
 				'compare' => 'NOT EXISTS',
+			);
+		} elseif ( 'shared' === $filter || 'not_shared' === $filter ) {
+			$meta[] = array(
+				'key'     => Shares::META,
+				'compare' => 'shared' === $filter ? 'EXISTS' : 'NOT EXISTS',
 			);
 		} else {
 			return;

@@ -41,6 +41,7 @@ final class App {
 			Admin\Footer::init();
 			Admin\TransferPage::init();
 			Admin\SocialBox::init();
+			Admin\SharedTab::init();
 		}
 	}
 

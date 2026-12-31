@@ -111,6 +111,7 @@ final class Transfer {
 				'excerpt'      => $post->post_excerpt,
 				'review'       => self::embedContentImages( Reviews::get( $post->ID ) ),
 				'review_links' => Reviews::linksText( Reviews::links( $post->ID ) ),
+				'shares'       => Shares::get( $post->ID ),
 				'categories'   => wp_get_post_terms( $post->ID, Items::TAXONOMY, array( 'fields' => 'slugs' ) ),
 				'links'        => $links,
 				'image'        => self::embedAttachment( (int) get_post_thumbnail_id( $post ) ),
@@ -375,6 +376,7 @@ final class Transfer {
 			$content = $images( PrefixMigration::newNames( (string) ( $row['content'] ?? '' ) ) );
 			Reviews::save( $id, $images( (string) ( $row['review'] ?? '' ) ) );
 			Reviews::saveLinks( $id, (string) ( $row['review_links'] ?? '' ) );
+			Shares::save( $id, (array) ( $row['shares'] ?? array() ) );
 			wp_update_post(
 				array(
 					'ID'           => $id,

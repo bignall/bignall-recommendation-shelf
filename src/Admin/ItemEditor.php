@@ -14,6 +14,7 @@ use BignallRS\Cloaker;
 use BignallRS\Items;
 use BignallRS\Render;
 use BignallRS\Reviews;
+use BignallRS\Shares;
 use BignallRS\Stores;
 use BignallRS\Vendor\Bignall\WPFoundation\Admin\Tabs;
 
@@ -124,7 +125,8 @@ final class ItemEditor {
 			$bad   = $bad || ( null !== $store && 'bad' === self::status( $store, $entry, $post->ID )['class'] );
 		}
 
-		$tabs = ( new Tabs( self::TABS, __( 'Item sections', 'bignall-recommendation-shelf' ) ) )
+		$shares = count( Shares::get( $post->ID ) );
+		$tabs   = ( new Tabs( self::TABS, __( 'Item sections', 'bignall-recommendation-shelf' ) ) )
 			->tab(
 				self::TABS . '-links',
 				__( 'Links', 'bignall-recommendation-shelf' ),
@@ -158,10 +160,19 @@ final class ItemEditor {
 					self::tabTitle( __( 'Social posts', 'bignall-recommendation-shelf' ) );
 					SocialBox::render( $post );
 				}
+			)
+			->tab(
+				self::TABS . '-shared',
+				__( 'Shared', 'bignall-recommendation-shelf' ),
+				static function () use ( $post ): void {
+					self::tabTitle( __( 'Shared', 'bignall-recommendation-shelf' ) );
+					SharedTab::render( $post );
+				},
+				badge: $shares ? (string) $shares : ''
 			);
 
 		/**
-		 * Add tabs to the item editor, after Links, Description, Review and Social posts.
+		 * Add tabs to the item editor, after Links, Description, Review, Social posts and Shared.
 		 *
 		 * @param list<array{id: string, label: string, render: callable, badge?: string, attention?: bool}> $extra Tabs. render() gets the item.
 		 * @param \WP_Post $post Item.

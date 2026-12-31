@@ -133,3 +133,20 @@
 .wp-core-ui .button.wtb-warning__delete:hover, .wp-core-ui .button.wtb-warning__delete:focus { border-color: #8a2424; background: #b32d2e; color: #fff; }
 
 .wpf-tabs__frame > .submit { margin: 0; padding: 0 24px 24px; }
+
+/* The item editor's Shared tab. */
+.wtb-shares__list { margin: 0; padding: 0; list-style: none; }
+.wtb-shares__list.is-empty::before { content: attr(data-empty); display: block; padding: 12px; color: #646970; background: #f6f7f7; border: 1px dashed #c3c4c7; border-radius: 4px; }
+.wtb-share { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "date place place actions" "url url note note"; gap: 12px; margin: 0 0 8px; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
+.wtb-share label { display: block; font-weight: 600; }
+.wtb-share input { display: block; width: 100%; max-width: none; margin: 4px 0 0; font-weight: 400; }
+.wtb-share__date { grid-area: date; }
+.wtb-share__place { grid-area: place; }
+.wtb-share__url { grid-area: url; }
+.wtb-share__note { grid-area: note; }
+.wtb-share__actions { grid-area: actions; display: flex; gap: 14px; align-self: end; padding-bottom: 8px; }
+.wtb-shared-on { display: block; margin-top: 4px; color: #646970; }
+@media (max-width: 600px) {
+	.wtb-share { grid-template-columns: minmax(0, 1fr); grid-template-areas: "date" "place" "url" "note" "actions"; }
+	.wtb-share__actions { padding: 0; }
+}
