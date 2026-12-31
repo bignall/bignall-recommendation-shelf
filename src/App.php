@@ -24,6 +24,7 @@ final class App {
 		Settings::init();
 		Render::init();
 		Reviews::init();
+		SharedPosts::init();
 		Shortcodes::init();
 		Block::init();
 		Templates::init();

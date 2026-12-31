@@ -268,3 +268,55 @@
 .wtb-about .wtb-about__link:focus-visible { outline: 3px solid var(--wtb-accent); outline-offset: 2px; }
 .wtb-about__review { margin-top: 2em; }
 .wtb-template--store .wp-block-query-title { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+
+/* Posts an item was shared in */
+.wtb-shared {
+	--wtb-ink: var(--text-dark, #16302a);
+	--wtb-muted: color-mix(in srgb, var(--wtb-ink) 70%, transparent);
+	--wtb-accent: var(--primary, #0e3b30);
+	--wtb-surface: var(--white, #fff);
+	--wtb-line: color-mix(in srgb, var(--wtb-ink) 16%, transparent);
+	--wtb-radius: 0.75rem;
+	margin-block: 2em;
+}
+.wtb-shared__heading { margin-block: 0 0.75em; }
+.wtb-shared .wtb-shared__list {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.wtb-shared .wtb-post {
+	display: flex;
+	flex-direction: column;
+	gap: 0.6rem;
+	max-width: 30rem;
+	margin: 0;
+	padding: 1.25rem;
+	border: 1px solid var(--wtb-line);
+	border-radius: calc(var(--wtb-radius) * 1.4);
+	background: var(--wtb-surface);
+	color: var(--wtb-ink);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.wtb-shared .wtb-post p { margin: 0; font-size: inherit; line-height: inherit; }
+.wtb-shared .wtb-post__place { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; }
+.wtb-post__icon { flex: none; color: var(--wtb-accent); }
+.wtb-shared .wtb-post__author { color: var(--wtb-muted); font-size: 0.85rem; overflow-wrap: anywhere; }
+.wtb-post__text { overflow-wrap: anywhere; }
+.wtb-shared .wtb-post__text p + p { margin-top: 0.75em; }
+.wtb-shared .wtb-post__foot {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+	margin-top: auto;
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--wtb-line);
+	font-size: 0.85rem;
+}
+.wtb-post__foot time { color: var(--wtb-muted); }
+.wtb-post__foot a { color: var(--wtb-accent); text-decoration: underline; text-underline-offset: 0.2em; }

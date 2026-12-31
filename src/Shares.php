@@ -1,7 +1,7 @@
 <?php
 /**
  * Where an item has been shared, and when: social posts, groups, newsletters and anywhere else.
- * It's the owner's own record and isn't shown on the site.
+ * It's the owner's own record. Shares with a link can also show as cards on the item's page (see SharedPosts).
  *
  * @package BignallRS
  */
@@ -17,7 +17,7 @@ final class Shares {
 	/**
 	 * An item's shares, newest first.
 	 *
-	 * @return list<array{date: string, place: string, url: string, note: string}> date is Y-m-d, or '' if it isn't known.
+	 * @return list<array{date: string, place: string, url: string, note: string, show: bool}> date is Y-m-d, or '' if it isn't known. show: whether it may show on the item's page.
 	 */
 	public static function get( int $item_id ): array {
 		$saved = get_post_meta( $item_id, self::META, true );
@@ -37,7 +37,7 @@ final class Shares {
 	/**
 	 * Add one share, for other plugins that post items. The same post (by its address) isn't added twice.
 	 *
-	 * @param array{date?: string, place?: string, url?: string, note?: string} $share Without a date, it's today.
+	 * @param array{date?: string, place?: string, url?: string, note?: string, show?: bool} $share Without a date, it's today. Shown on the item's page unless show is false.
 	 */
 	public static function add( int $item_id, array $share ): void {
 		$new = self::clean( array( $share + array( 'date' => wp_date( 'Y-m-d' ) ) ) );
@@ -49,13 +49,17 @@ final class Shares {
 			return;
 		}
 		self::save( $item_id, array_merge( $new, $rows ) );
+		if ( $new[0]['show'] && '' !== $new[0]['url'] ) {
+			SharedPosts::flush( $item_id );
+			SharedPosts::schedule( $item_id );
+		}
 	}
 
 	/**
 	 * Tidy rows: valid dates and addresses, plain text, no empty rows, newest first.
 	 *
 	 * @param array<mixed> $rows Rows.
-	 * @return list<array{date: string, place: string, url: string, note: string}>
+	 * @return list<array{date: string, place: string, url: string, note: string, show: bool}>
 	 */
 	public static function clean( array $rows ): array {
 		$clean = array();
@@ -73,6 +77,7 @@ final class Shares {
 				'place' => sanitize_text_field( $text( 'place' ) ),
 				'url'   => '' !== $url ? sanitize_url( $url, array( 'http', 'https' ) ) : '',
 				'note'  => sanitize_text_field( $text( 'note' ) ),
+				'show'  => ! array_key_exists( 'show', $row ) || ! empty( $row['show'] ),
 			);
 			if ( '' !== $share['place'] . $share['url'] . $share['note'] ) {
 				$clean[] = $share;

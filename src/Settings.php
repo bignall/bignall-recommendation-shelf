@@ -36,6 +36,7 @@ final class Settings {
 			'new_tab'          => 1,
 			'auto_append'      => 1,
 			'auto_review'      => 1,
+			'auto_shared'      => 1,
 			'shorten_amazon'   => 1,
 			'todo_tasks'       => 1,
 			'remove_data'      => 0,
@@ -134,7 +135,7 @@ final class Settings {
 		// Not this site's own list page, which would redirect to itself.
 		$out['moved_to'] = '' !== $moved && untrailingslashit( $moved ) !== untrailingslashit( home_url( '/' . $out['slug'] ) ) ? $moved : '';
 
-		foreach ( array( 'new_tab', 'auto_append', 'auto_review', 'shorten_amazon', 'todo_tasks', 'remove_data' ) as $flag ) {
+		foreach ( array( 'new_tab', 'auto_append', 'auto_review', 'auto_shared', 'shorten_amazon', 'todo_tasks', 'remove_data' ) as $flag ) {
 			$out[ $flag ] = empty( $input[ $flag ] ) ? 0 : 1;
 		}
 		// Its box is only on the page while To-do Hub is active: no answer then means no change.

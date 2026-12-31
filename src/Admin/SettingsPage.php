@@ -376,6 +376,8 @@ final class SettingsPage {
 							<p class="description"><?php echo wp_kses_post( __( 'Turn off if your template places it with the <code>[bignall_rs_buttons]</code> shortcode or the Recommendation Shelf Buttons block.', 'bignall-recommendation-shelf' ) ); ?></p>
 							<?php $flag( 'auto_review', __( 'Add the review after the full description on each item’s page', 'bignall-recommendation-shelf' ) ); ?>
 							<p class="description"><?php echo wp_kses_post( __( 'Turn off if your template places it with the <code>[bignall_rs_review]</code> shortcode.', 'bignall-recommendation-shelf' ) ); ?></p>
+							<?php $flag( 'auto_shared', __( 'Add the posts you’ve shared it in after the review on each item’s page', 'bignall-recommendation-shelf' ) ); ?>
+							<p class="description"><?php echo wp_kses_post( __( 'Choose which ones in the item’s Shared tab. Turn off if your template places them with the <code>[bignall_rs_shared]</code> shortcode.', 'bignall-recommendation-shelf' ) ); ?></p>
 						</td>
 					</tr>
 				</table>
