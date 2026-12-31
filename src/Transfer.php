@@ -377,7 +377,6 @@ final class Transfer {
 			Reviews::save( $id, $images( (string) ( $row['review'] ?? '' ) ) );
 			Reviews::saveLinks( $id, (string) ( $row['review_links'] ?? '' ) );
 			Shares::save( $id, (array) ( $row['shares'] ?? array() ) );
-			SharedPosts::schedule( $id );
 			wp_update_post(
 				array(
 					'ID'           => $id,

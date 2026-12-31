@@ -17,14 +17,14 @@ final class Shares {
 	/**
 	 * An item's shares, newest first.
 	 *
-	 * @return list<array{date: string, place: string, url: string, note: string, show: bool}> date is Y-m-d, or '' if it isn't known. show: whether it may show on the item's page.
+	 * @return list<array{date: string, place: string, url: string, note: string, text: string, author: string, show: bool}> date is Y-m-d, or '' if it isn't known. text: what the post says. author: who posted it, as the network shows it. show: whether it may show on the item's page.
 	 */
 	public static function get( int $item_id ): array {
 		$saved = get_post_meta( $item_id, self::META, true );
 		return self::clean( is_array( $saved ) ? $saved : array() );
 	}
 
-	/** @param array<mixed> $rows Rows with date, place, url and note, unslashed. Empty rows are left out. */
+	/** @param array<mixed> $rows Rows with date, place, url, note, text, author and show, unslashed. Empty rows are left out. */
 	public static function save( int $item_id, array $rows ): void {
 		$rows = self::clean( $rows );
 		if ( $rows ) {
@@ -37,7 +37,7 @@ final class Shares {
 	/**
 	 * Add one share, for other plugins that post items. The same post (by its address) isn't added twice.
 	 *
-	 * @param array{date?: string, place?: string, url?: string, note?: string, show?: bool} $share Without a date, it's today. Shown on the item's page unless show is false.
+	 * @param array{date?: string, place?: string, url?: string, note?: string, text?: string, author?: string, show?: bool} $share Without a date, it's today. text is what the post says, for its card. Shown on the item's page unless show is false.
 	 */
 	public static function add( int $item_id, array $share ): void {
 		$new = self::clean( array( $share + array( 'date' => wp_date( 'Y-m-d' ) ) ) );
@@ -51,7 +51,6 @@ final class Shares {
 		self::save( $item_id, array_merge( $new, $rows ) );
 		if ( $new[0]['show'] && '' !== $new[0]['url'] ) {
 			SharedPosts::flush( $item_id );
-			SharedPosts::schedule( $item_id );
 		}
 	}
 
@@ -59,7 +58,7 @@ final class Shares {
 	 * Tidy rows: valid dates and addresses, plain text, no empty rows, newest first.
 	 *
 	 * @param array<mixed> $rows Rows.
-	 * @return list<array{date: string, place: string, url: string, note: string, show: bool}>
+	 * @return list<array{date: string, place: string, url: string, note: string, text: string, author: string, show: bool}>
 	 */
 	public static function clean( array $rows ): array {
 		$clean = array();
@@ -73,13 +72,15 @@ final class Shares {
 				$url = 'https://' . ltrim( $url, '/' );
 			}
 			$share = array(
-				'date'  => self::isDate( $text( 'date' ) ) ? $text( 'date' ) : '',
-				'place' => sanitize_text_field( $text( 'place' ) ),
-				'url'   => '' !== $url ? sanitize_url( $url, array( 'http', 'https' ) ) : '',
-				'note'  => sanitize_text_field( $text( 'note' ) ),
-				'show'  => ! array_key_exists( 'show', $row ) || ! empty( $row['show'] ),
+				'date'   => self::isDate( $text( 'date' ) ) ? $text( 'date' ) : '',
+				'place'  => sanitize_text_field( $text( 'place' ) ),
+				'url'    => '' !== $url ? sanitize_url( $url, array( 'http', 'https' ) ) : '',
+				'note'   => sanitize_text_field( $text( 'note' ) ),
+				'text'   => mb_substr( trim( sanitize_textarea_field( str_replace( "\r\n", "\n", $text( 'text' ) ) ) ), 0, 5000 ),
+				'author' => sanitize_text_field( $text( 'author' ) ),
+				'show'   => ! array_key_exists( 'show', $row ) || ! empty( $row['show'] ),
 			);
-			if ( '' !== $share['place'] . $share['url'] . $share['note'] ) {
+			if ( '' !== $share['place'] . $share['url'] . $share['note'] . $share['text'] ) {
 				$clean[] = $share;
 			}
 		}

@@ -48,5 +48,12 @@
 		( near ? near.querySelector( '.wtb-share__remove' ) : addBtn ).focus();
 	} );
 
+	// A different post may be by someone else.
+	list.addEventListener( 'change', function ( e ) {
+		if ( e.target.closest( '.wtb-share__url' ) ) {
+			e.target.closest( '.wtb-share' ).querySelector( '[name$="[author]"]' ).value = '';
+		}
+	} );
+
 	list.classList.toggle( 'is-empty', 0 === list.children.length );
 } )();

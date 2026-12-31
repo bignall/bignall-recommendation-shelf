@@ -137,21 +137,23 @@
 /* The item editor's Shared tab. */
 .wtb-shares__list { margin: 0; padding: 0; list-style: none; }
 .wtb-shares__list.is-empty::before { content: attr(data-empty); display: block; padding: 12px; color: #646970; background: #f6f7f7; border: 1px dashed #c3c4c7; border-radius: 4px; }
-.wtb-share { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "date place place actions" "url url note note" "show show show show"; gap: 12px; margin: 0 0 8px; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
+.wtb-share { display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1fr) auto; grid-template-areas: "date place place actions" "url url note note" "text text text text" "show show show show"; gap: 12px; margin: 0 0 8px; padding: 12px; background: #fff; border: 1px solid #dcdcde; border-radius: 4px; }
 .wtb-share label { display: block; font-weight: 600; }
 .wtb-share input:not([type="checkbox"]) { display: block; width: 100%; max-width: none; margin: 4px 0 0; font-weight: 400; }
 .wtb-share__date { grid-area: date; }
 .wtb-share__place { grid-area: place; }
 .wtb-share__url { grid-area: url; }
 .wtb-share__note { grid-area: note; }
+.wtb-share__text { grid-area: text; }
+.wtb-share textarea { display: block; width: 100%; margin: 4px 0 0; font-weight: 400; }
 .wtb-share__show { grid-area: show; display: flex; flex-wrap: wrap; gap: 2px 14px; align-items: baseline; }
 .wtb-share .wtb-share__show label { font-weight: 400; }
 .wtb-share__needs { display: none; }
 .wtb-share:has(.wtb-share__url input:placeholder-shown) .wtb-share__needs { display: inline; }
-.wtb-share:has(.wtb-share__url input:placeholder-shown) .wtb-share__show label, .wtb-share:has(.wtb-share__url input:placeholder-shown) .wtb-share__status { opacity: 0.6; }
+.wtb-share:has(.wtb-share__url input:placeholder-shown) .wtb-share__show label { opacity: 0.6; }
 .wtb-share__actions { grid-area: actions; display: flex; gap: 14px; align-self: end; padding-bottom: 8px; }
 .wtb-shared-on { display: block; margin-top: 4px; color: #646970; }
 @media (max-width: 600px) {
-	.wtb-share { grid-template-columns: minmax(0, 1fr); grid-template-areas: "date" "place" "url" "note" "show" "actions"; }
+	.wtb-share { grid-template-columns: minmax(0, 1fr); grid-template-areas: "date" "place" "url" "note" "text" "show" "actions"; }
 	.wtb-share__actions { padding: 0; }
 }

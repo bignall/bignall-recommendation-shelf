@@ -73,6 +73,7 @@ final class Bootstrap {
 			->migration( '0.3.0', array( Migrations::class, 'moveDefaultImage' ) )
 			->migration( '0.21.1', array( Migrations::class, 'repairDescriptions' ) )
 			->migration( '0.22.0', array( Migrations::class, 'repairDescriptions' ) )
+			->migration( '0.26.0', array( Migrations::class, 'keepSharedWords' ) )
 			->deactivationSurvey()
 			->deleteDataOnUninstall( static fn (): bool => (bool) Settings::get( 'remove_data' ) )
 			->onReady( static fn ( Plugin $plugin ) => App::boot( $plugin ) )

@@ -12,6 +12,33 @@ namespace BignallRS;
 final class Migrations {
 
 	/**
+	 * 0.26.0: what a shared post says is now part of the share. 0.25.0 looked it up on the network and
+	 * kept it apart; move those words over. Nothing is looked up any more.
+	 */
+	public static function keepSharedWords(): void {
+		$old   = '_bignall_rs_shared_posts';
+		$items = get_posts( array( 'post_type' => Items::POST_TYPE, 'post_status' => 'any', 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => $old ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- once, on update.
+		foreach ( $items as $id ) {
+			$found = get_post_meta( $id, $old, true );
+			$rows  = Shares::get( $id );
+			foreach ( $rows as $i => $row ) {
+				$post = is_array( $found ) ? ( $found[ $row['url'] ] ?? null ) : null;
+				if ( ! is_array( $post ) || '' !== $row['text'] ) {
+					continue;
+				}
+				$rows[ $i ]['text']   = (string) ( $post['text'] ?? '' );
+				$rows[ $i ]['author'] = (string) ( $post['author'] ?? '' );
+				if ( 'gone' === ( $post['status'] ?? '' ) ) {
+					$rows[ $i ]['show'] = false; // Deleted on the network, so it wasn't showing.
+				}
+			}
+			Shares::save( $id, $rows );
+			delete_post_meta( $id, $old );
+		}
+		wp_unschedule_hook( 'bignall_rs_shared_posts' );
+	}
+
+	/**
 	 * 0.21.1: until then, each save on the edit screen escaped the short description once more, so
 	 * "don't" became "don&#039;t", then "don&amp;#039;t". Put the characters back.
 	 * Run again in 0.22.0, which also knows &#39;, as WordPress writes it when a scheduled job saves.

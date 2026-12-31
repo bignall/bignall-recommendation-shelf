@@ -25,11 +25,15 @@ final class SharedPostsTest extends TestCase {
 		$this->assertSame( array( true, false, true, false ), array_column( $rows, 'show' ) );
 	}
 
-	public function test_an_answer_without_a_post_is_not_a_post(): void {
-		$this->assertSame( 'failed', SharedPosts::readBluesky( null )['status'] );
-		$this->assertSame( 'missing', SharedPosts::readBluesky( array( 'posts' => array() ) )['status'] );
-		$this->assertSame( 'failed', SharedPosts::readMastodon( null, 'm.example' )['status'] );
-		$this->assertSame( 'none', SharedPosts::readMastodon( array( 'content' => '<p>Hi</p>', 'visibility' => 'private' ), 'm.example' )['status'] );
-		$this->assertSame( 'none', SharedPosts::readBluesky( array( 'posts' => array( array( 'author' => array( 'labels' => array( array( 'val' => '!no-unauthenticated' ) ) ), 'record' => array( 'text' => 'Hi' ) ) ) ) )['status'] );
+	public function test_words_leave_out_this_sites_own_address(): void {
+		$text = "Hello.\n\n#One #Two\n\nhttps://example.com/items/lamp/";
+		$this->assertSame( "Hello.\n\n#One #Two", SharedPosts::words( $text, 'https://www.example.com' ) );
+		$this->assertSame( 'See notexample.com/a', SharedPosts::words( 'See notexample.com/a', 'https://example.com' ) );
+		$this->assertSame( 'See https://other.test/a', SharedPosts::words( 'See https://other.test/a', 'https://example.com' ) );
+	}
+
+	public function test_a_share_keeps_what_the_post_says(): void {
+		$row = Shares::clean( array( array( 'text' => "One\r\n\r\nTwo", 'author' => '@me' ) ) )[0];
+		$this->assertSame( array( "One\n\nTwo", '@me' ), array( $row['text'], $row['author'] ) );
 	}
 }

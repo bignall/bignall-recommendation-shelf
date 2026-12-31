@@ -5,7 +5,7 @@ Tags: recommendations, affiliate, product, amazon, disclosure
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.25.0
+Stable tag: 0.26.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -100,7 +100,6 @@ Colours follow Automatic.css tokens (--primary, --text-dark, --text-light) when 
 * `bignall_rs_block_templates` (default true): register the basic block theme templates.
 * `bignall_rs_link_sources_top`: print something at the top of Link Sources.
 * `bignall_rs_shared_html( $html, $item_id )`: filter an item's shared posts.
-* `bignall_rs_look_up_shared_post( $allowed, $url )`: return false to leave a shared post's words off its card, and not ask its network for them.
 * `bignall_rs_review_box_bottom( $post )`: add to the end of the Review tab.
 * `bignall_rs_social_box_top( $post )`, `bignall_rs_social_box_saved( $post_id, $submitted )`: add fields to the Social posts tab and save them.
 * `bignall_rs_normalize_store_url( $url, $pasted_url, $source )`, `bignall_rs_resolve_amazon_short_links` (default true), `bignall_rs_item_block_editor` (default false).
@@ -115,13 +114,7 @@ The names from before 0.15.0 (`where_to_buy_…` and `wtb_…`) no longer work: 
 
 == External services ==
 
-Recommendation Shelf makes these outside requests. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `bignall_rs_resolve_amazon_short_links` filter.
-
-When you save an item whose Shared tab has a link that's set to show on the item's page, it looks up that post's public text and author on the network the link is for, so its card can show them. It does the same shortly after another plugin records a share, or after an import. Only the post's address or id is sent, by your site and never by visitors' browsers. Untick "Show on the item's page" to stop it for a post, or use the `bignall_rs_look_up_shared_post` filter to stop it altogether. The networks it can ask:
-
-* Bluesky, at public.api.bsky.app. Terms: https://bsky.social/about/support/tos and privacy policy: https://bsky.social/about/support/privacy-policy
-* The Mastodon site the link is on, such as mastodon.social. Each has its own terms and privacy policy, at /about and /privacy-policy on that site.
-* Sites WordPress itself can embed, such as X, TikTok, YouTube, Pinterest and Reddit, in the same way as when you paste their address into a post. WordPress lists them, and each one's own terms and privacy policy apply: https://wordpress.org/documentation/article/embeds/
+Recommendation Shelf makes one kind of outside request. When you save an Amazon short link (amzn.to or a.co) on an item, it asks that address where it redirects, so it can save the full Amazon link with your tag. Only the short link is sent, and only when you save an item. Amazon's terms: https://www.amazon.com/gp/help/customer/display.html?nodeId=508088 and privacy notice: https://www.amazon.com/gp/help/customer/display.html?nodeId=468496. Turn this off with the `bignall_rs_resolve_amazon_short_links` filter.
 
 If you choose to register (free, optional, from the box on the settings screens or the About page), Recommendation Shelf sends your name, email address, site address, plugin version, WordPress version and language to RB Creative Solutions at rbcreativesolutions.net, and only when you submit the form. Nothing is sent if you don't register, and the plugin works the same either way. You confirm your address by email first. Registering means occasional emails about plugin updates; regular tips and news need their own tick box. Every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
@@ -134,6 +127,11 @@ Nothing else is sent anywhere. The deactivation survey keeps answers on your own
 3. Link Sources: each source opens to its domains, links, button image, affiliate tag and extra disclosure.
 
 == Changelog ==
+
+= 0.26.0 =
+* Shared tab: a "What the post says" box on each share. Paste the post's words there and its card on the item's page shows them, whichever network it's on.
+* The plugin no longer looks posts up on social networks. The words it had found are kept with each share, so cards look the same.
+* For other plugins: `BignallRS\Shares::add()` also takes `text` (what the post says) and `author`. The `bignall_rs_look_up_shared_post` filter is gone.
 
 = 0.25.0 =
 * Item pages can show the posts you've shared an item in, as cards after the review. Each card has the post's own words where the network allows it (Bluesky, Mastodon, X and others), the date and a link to it. Nothing from the networks loads in your visitors' browsers.

@@ -35,3 +35,10 @@ if ( ! function_exists( 'sanitize_text_field' ) ) {
 		return trim( (string) preg_replace( array( '/%[a-f0-9]{2}/i', '/\s+/' ), array( '', ' ' ), strip_tags( $text ) ) );
 	}
 }
+
+if ( ! function_exists( 'sanitize_textarea_field' ) ) {
+	/** The parts of WordPress's version that matter here: no tags, line breaks kept. */
+	function sanitize_textarea_field( $text ) {
+		return trim( strip_tags( $text ) );
+	}
+}
